@@ -4,5 +4,16 @@
 	"projectType": "library",
 	"sourceRoot": "libs/api/core/src",
 	"tags": ["side:api", "type:shared"],
-	"targets": {}
+	"targets": {
+		"test": {
+			"executor": "nx:run-commands",
+			"cache": true,
+			"inputs": ["default", "^default"],
+			"options": {
+				"cwd": "{projectRoot}",
+				"commands": ["tsc -p tsconfig.json", "vitest run"],
+				"parallel": false
+			}
+		}
+	}
 }
