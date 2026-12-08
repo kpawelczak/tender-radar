@@ -27,12 +27,12 @@ import { ScoreLabel } from './tender-labels.vm';
 				<div class="tr-relative tr-mt-4 tr-bg-track tr-rounded-md tr-overflow-hidden">
 					<div class="tr-h-8" [class]="classes.bar" [style.width.%]="score.value"></div>
 					@for (limit of limits; track limit.value) {
-						<div class="limit tr-bg-marker" [style.left.%]="limit.value"></div>
+						<div class="limit tr-absolute tr-bg-marker" [style.left.%]="limit.value"></div>
 					}
 				</div>
 				<div class="tr-relative tr-mt-2 tr-h-5 tr-text-xs tr-color-muted">
 					@for (limit of limits; track limit.value) {
-						<span class="limit-label tr-whitespace-nowrap" [style.left.%]="limit.value">
+						<span class="limit-label tr-absolute tr-whitespace-nowrap" [style.left.%]="limit.value">
 							{{ limit.label }} {{ limit.value }}
 						</span>
 					}
@@ -45,13 +45,11 @@ import { ScoreLabel } from './tender-labels.vm';
 	styles: `
 		tr-score-panel {
 			.limit {
-				position: absolute;
 				inset-block: 0;
 				width: 2px;
 			}
 
 			.limit-label {
-				position: absolute;
 				transform: translateX(-50%);
 			}
 		}
