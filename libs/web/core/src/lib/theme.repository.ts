@@ -1,4 +1,4 @@
-import { DOCUMENT, inject, Injectable, signal } from '@angular/core';
+import { computed, DOCUMENT, inject, Injectable, signal } from '@angular/core';
 
 export enum Theme {
 	DARK = 'dark',
@@ -17,9 +17,11 @@ export class ThemeRepository {
 	);
 
 	readonly theme = this.current.asReadonly();
+	/** The one that `toggle` switches to. */
+	readonly otherTheme = computed(() => (this.current() === Theme.DARK ? Theme.LIGHT : Theme.DARK));
 
 	toggle(): void {
-		const theme = this.current() === Theme.DARK ? Theme.LIGHT : Theme.DARK;
+		const theme = this.otherTheme();
 		this.current.set(theme);
 		this.page.dataset['theme'] = theme;
 		localStorage.setItem(STORAGE_KEY, theme);
