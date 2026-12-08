@@ -7,9 +7,9 @@ import { ScoringSettings } from './scoring-settings';
 
 /** Why a tender needs a score. */
 enum Cause {
-	New = 'new',
-	ContentChanged = 'contentChanged',
-	VersionOrModelChanged = 'versionOrModelChanged',
+	NEW = 'new',
+	CONTENT_CHANGED = 'contentChanged',
+	VERSION_OR_MODEL_CHANGED = 'versionOrModelChanged',
 }
 
 export interface ScoreTendersDependencies {
@@ -30,9 +30,9 @@ export async function scoreTenders(
 	const queue = scoringQueue(await storage.list(), model, now);
 	const { usage } = scorer;
 	const scored: Record<Cause, number> = {
-		[Cause.New]: 0,
-		[Cause.ContentChanged]: 0,
-		[Cause.VersionOrModelChanged]: 0,
+		[Cause.NEW]: 0,
+		[Cause.CONTENT_CHANGED]: 0,
+		[Cause.VERSION_OR_MODEL_CHANGED]: 0,
 	};
 	let failed = 0;
 
@@ -52,10 +52,10 @@ export async function scoreTenders(
 			}
 		}
 	} finally {
-		const total = scored.new + scored.contentChanged + scored.versionOrModelChanged;
+		const total = Object.values(scored).reduce((sum, count) => sum + count);
 		logger.info(
-			`Scored ${total} tenders: ${scored.new} new, ${scored.contentChanged} with changed content, ` +
-				`${scored.versionOrModelChanged} after a change of version or model. ` +
+			`Scored ${total} tenders: ${scored[Cause.NEW]} new, ${scored[Cause.CONTENT_CHANGED]} with changed content, ` +
+				`${scored[Cause.VERSION_OR_MODEL_CHANGED]} after a change of version or model. ` +
 				`Failed ${failed}. ${queue.length - total} are left for the next run. ` +
 				`Used ${usage.calls} calls, ${usage.inputTokens} input and ${usage.outputTokens} output tokens.`,
 		);
@@ -63,6 +63,6 @@ export async function scoreTenders(
 }
 
 function causeOf({ score, hadScore }: Tender): Cause {
-	if (score) return Cause.VersionOrModelChanged;
-	return hadScore ? Cause.ContentChanged : Cause.New;
+	if (score) return Cause.VERSION_OR_MODEL_CHANGED;
+	return hadScore ? Cause.CONTENT_CHANGED : Cause.NEW;
 }
