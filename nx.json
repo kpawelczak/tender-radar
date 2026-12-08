@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/nx/schemas/nx-schema.json",
+	"defaultBase": "master",
+	"analytics": false,
+	"neverConnectToCloud": true,
+	"namedInputs": {
+		"default": ["{projectRoot}/**/*", "sharedGlobals"],
+		"sharedGlobals": ["{workspaceRoot}/.nvmrc", "{workspaceRoot}/.github/workflows/ci.yml"]
+	},
+	"targetDefaults": {
+		"@angular/build:application": {
+			"cache": true,
+			"dependsOn": ["^build"],
+			"inputs": ["default", "^default"]
+		},
+		"@angular/build:unit-test": {
+			"cache": true,
+			"inputs": ["default", "^default"]
+		}
+	},
+	"plugins": [
+		{
+			"plugin": "@nx/eslint/plugin",
+			"options": { "targetName": "lint" }
+		},
+		{
+			"plugin": "@nx/playwright/plugin",
+			"options": { "targetName": "e2e" }
+		}
+	]
+}
