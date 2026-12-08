@@ -58,7 +58,7 @@ A library without tags can't be imported by a tagged project.
 
 ## Testing
 
-Unit tests run in Vitest, for the web app and the backend. Playwright tests what a visitor does in the web app, at a desktop and a phone size. The issue that builds a screen also adds its Playwright tests and accessibility checks.
+Unit tests run in Vitest, for the web app and the backend. Playwright tests what a visitor does in the web app, at a desktop and a phone size. The Playwright tests and accessibility checks of a new screen have their own issue, which comes right after it.
 
 Backend code is handed its storage, HTTP and Claude clients instead of creating them, so a test can pass in a fake one. Only the entry points in `apps/api` create the real ones.
 
