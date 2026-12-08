@@ -1,0 +1,9 @@
+*.md
+package-lock.json
+dist/
+coverage/
+.angular/
+.nx/
+.claude/
+playwright-report/
+test-results/

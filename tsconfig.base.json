@@ -1,0 +1,22 @@
+{
+	"compileOnSave": false,
+	"compilerOptions": {
+		"rootDir": ".",
+		"target": "es2022",
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"lib": ["es2023"],
+		"types": [],
+		"strict": true,
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"isolatedModules": true,
+		"importHelpers": true,
+		"sourceMap": true,
+		"skipLibCheck": true,
+		"paths": {}
+	},
+	"exclude": ["node_modules", "dist"]
+}
