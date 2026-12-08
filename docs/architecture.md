@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 1. The daily job fetches new Polish notices from TED and saves them as tenders. A correction updates the tender it belongs to.
-2. Claude compares each notice with the office profile and returns a score, a reason and the key requirements. The job checks the response against a schema before saving it.
+2. Claude compares each notice with the office profile and returns a score, a reason and the key requirements, the last two in Polish and in English. The job checks the response against a schema before saving it.
 3. The API serves the saved results, and the web app shows them.
 
 On AWS, the job and the API run on Lambda, the data is in DynamoDB, and the web app is on S3 behind CloudFront.
@@ -84,7 +84,10 @@ Automated tests never call TED, Claude or AWS.
 | Our own `tr-*` utility classes instead of Tailwind | They work like Tailwind's, but the names, the scale and the theme colors are ours, in plain SCSS with no extra dependency |
 | Page views never call the model | Visitors only read saved results, so the number of model calls doesn't depend on traffic |
 | Every score has a reason and a link to the notice | The model suggests, a person decides. They need to be able to check the score |
-| The model and prompt version are saved with each score | Scoring quality is measured, so a result has to be traceable to what produced it |
+| The model and the version of the prompt and profile are saved with each score | Scoring quality is measured, so a result has to be traceable to what produced it. When either one changes, the open tenders are scored again, so the list doesn't mix scores that mean different things |
+| A score stays until the text it's based on changes | Every run reads the same notices again, and most corrections only move the deadline. Neither should cost another call |
+| The prompt doesn't include the deadline | It moves, and then the saved reason would be wrong |
+| Fetching and scoring are two commands | Fetching is free and needs no key. Scoring costs money |
 | Text from a notice is data, never instructions | Other people write it, and it goes into the prompt |
 | Storage sits behind an interface | Development uses a local file, and AWS uses DynamoDB |
 | Marks are kept in the browser | No account is needed |

@@ -8,6 +8,7 @@
 	"scripts": {
 		"start": "nx serve web",
 		"fetch-tenders": "nx run api:fetch-tenders",
+		"score-tenders": "nx run api:score-tenders",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
 	},
@@ -17,6 +18,7 @@
 		"@angular/core": "~22.2.0",
 		"@angular/platform-browser": "~22.2.0",
 		"@angular/router": "~22.2.0",
+		"@anthropic-ai/sdk": "^1.18.0",
 		"rxjs": "~7.8.0",
 		"tslib": "^2.3.0",
 		"zod": "^4.6.7"
