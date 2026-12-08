@@ -1,5 +1,5 @@
 ---
-description: Review a PR's structure, meaning where code lives, what it reuses, layering, config in code, docs and contracts kept in step, signals, feature file roles and `px-*` styling. Then fix comments that restate the code and literal codes that should be enums, one commit each. Doesn't look for bugs.
+description: Review a PR's structure, meaning where code lives, what it reuses, layering, config in code, docs and contracts kept in step, signals, feature file roles and `tr-*` styling. Then fix comments that restate the code and literal codes that should be enums, one commit each. Doesn't look for bugs.
 argument-hint: "[PR number], or omit to review the current branch"
 disable-model-invocation: true
 ---
@@ -84,16 +84,16 @@ Only when the PR touches `libs/web/**`. `CLAUDE.md` says what each file in a fea
 - a presentational component that injects an infra service or a repository instead of taking inputs;
 - filter or sort state kept anywhere but the URL.
 
-### S9: Styles use the `px-*` classes
-Only when the PR touches templates or styles. Read the SCSS files in `libs/styles` first, so you know which classes exist. Flag:
-- a CSS declaration or inline style that an existing `px-*` class covers;
-- a value off the scale where a step is close (`0.6rem` → `px-p-2`);
-- a raw color (`#…`, `rgb(…)`) outside `libs/styles/theme`. Colors come from the theme's variables and color classes, so both themes follow;
-- a color added to one theme and not the other;
-- a new class in `libs/styles` that repeats an existing one, sets several properties, or belongs to a single component;
-- a `px-*` class used in a template that `libs/styles` doesn't define. It does nothing, and no tool reports it.
+### S9: Styles use the `tr-*` classes
+Only when the PR touches templates or styles. Read `.claude/commands/style-guide.md` and the SCSS files in `libs/styles` first. Flag:
+- a CSS declaration or inline style that an existing `tr-*` class covers;
+- a declaration in component CSS that has no class yet but fits the library. The fix is to add the class, as the guide's Step 3 says;
+- a value off the scale where a step is close (`0.6rem` → `tr-p-2`);
+- a raw color outside `libs/styles/theme`, or a color added to one theme and not the other;
+- a class the PR adds to `libs/styles` that repeats an existing one, isn't used, or is made for one component;
+- a `tr-*` class in a template that `libs/styles` doesn't define. It does nothing, and no tool reports it. Elements such as `<tr-score-bar>` are components, not classes.
 
-Don't flag component CSS for `:host`, pseudo-classes, media queries, animations, one-off grid layouts or overrides of third-party elements. If a missing class would fit the library, suggest it in the report, and don't add it during the review.
+Don't flag what the guide leaves to component CSS. Only report here: the review doesn't add classes itself.
 
 <!--
 Adding a check: append a `### S<n>: <name>` section above this comment.

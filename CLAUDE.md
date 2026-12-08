@@ -6,7 +6,7 @@ The workspace is set up in issue #2. Until that is merged, the layout below is t
 
 ## Stack
 
-Nx, TypeScript in strict mode, Angular with signals, SCSS with our own `px-*` utility classes, Node.js on AWS Lambda, the Claude API, Playwright.
+Nx, TypeScript in strict mode, Angular with signals, SCSS with our own `tr-*` utility classes, Node.js on AWS Lambda, the Claude API, Playwright.
 
 ## Layout
 
@@ -18,7 +18,7 @@ Apps are thin: they start up, wire things together and define routes. Everything
 | `apps/api` | The backend's entry points: Lambda handlers and the daily job |
 | `libs/common/interface` | Types and enums that the web app and the backend share |
 | `libs/common/utils` | Pure helpers for both sides, including all date and deadline arithmetic |
-| `libs/styles` | The `px-*` utility classes and the two themes, in SCSS |
+| `libs/styles` | The `tr-*` utility classes and the two themes, in SCSS |
 | `libs/web/core` | What several web features need: app config, theme |
 | `libs/web/components` | Generic UI components that know nothing about tenders |
 | `libs/web/<feature>` | One library per feature, such as `libs/web/tenders` for the list and the details |
@@ -54,14 +54,12 @@ State lives in signals:
 
 ## Styling
 
-Styling uses our own utility classes in `libs/styles`. They work like Tailwind's, but Tailwind itself is not installed. The web app loads `libs/styles/_index.scss` through the `styles` list in its `project.json`.
+**Before creating or editing a component's styles, follow `.claude/commands/style-guide.md`** (`/style-guide`). It has the scale, the naming and the steps. In short:
 
-- Classes are named `px-<property>-<value>` and set one property each: `px-d-flex`, `px-items-center`, `px-gap-2`, `px-p-4`, `px-text-sm`, `px-rounded-lg`. A few shared elements, such as `px-button`, are the exception.
-- Spacing goes in steps of 0.25rem: `px-p-1` is 0.25rem and `px-p-4` is 1rem. The suffix `-tab` applies a class only up to 1024px wide.
-- Before writing a style, read `libs/styles` and use the class that's there. If a value is close to a step, use the step.
-- If a class is missing but would be useful elsewhere too, add it to the file for its property, following the pattern there. A new file also goes into `_index.scss`.
-- Write component CSS only for what a utility can't express: animations, `:host`, pseudo-classes, media queries and one-off grid layouts.
-- Colors are CSS variables, with one set of values for each theme in `libs/styles/theme`, switched by `data-theme` on `<html>`. Components use the color classes (`px-color-muted`, `px-bg-card`), never a raw color, so both themes follow.
+- Styling uses our own utility classes in `libs/styles`, named `tr-<property>-<value>`: `tr-d-flex`, `tr-gap-2`, `tr-p-4`. They work like Tailwind's, but Tailwind itself is not installed. The web app loads `libs/styles/_index.scss` through the `styles` list in its `project.json`.
+- The library grows on first use. When a class is missing and fits the library, add it there and use it. Don't add classes in advance.
+- Component CSS is only for what a utility can't express.
+- Colors are CSS variables with a value for the dark and the light theme. Components use color classes, never raw colors.
 - The design is in `docs/mockups/`. Every screen works on a phone, with a keyboard only, and in both themes.
 
 ## Conventions
@@ -83,6 +81,7 @@ npx nx affected -t lint test build --base=origin/master
 | Command | What it does |
 |---|---|
 | `/samepage` | Shows how Claude understood a request, and waits for a yes before doing it |
+| `/style-guide` | How to style a component with the `tr-*` classes, and how to add a missing one |
 | `/ship-issue <n>` | Takes an issue to a reviewed PR |
 | `/pr-review [n]` | Reviews a PR's structure against the rules above |
 | `/merge <n>` | Merges a PR once every review comment is handled |
