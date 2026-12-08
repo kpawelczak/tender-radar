@@ -77,6 +77,9 @@ You wrote this code, so act on the review rather than just relaying it:
 - **Smells:** decide each one. Make the change, or keep the code and say why in the PR body.
 - Run the Stage 1 checks again, then push.
 - Rebuild the PR body from its current text (`gh pr edit <n> --body-file <path>`) and add a `## Structure review` section: the verdict, what was fixed with commit hashes, and each smell's decision. Update `## Rollout` if the fixes changed it.
+- In the desktop app, turn on Auto-fix for the PR (`set_monitor` with `auto_fix`). Running this command is the user's go-ahead for that. If it can't be turned on, say so in the report. When it wakes the session:
+  - **A failed check or a conflict:** fix the cause, run the Stage 1 checks and push. Never skip or weaken a check to make it pass.
+  - **A review comment:** make the change if it's clear and within the issue, then push. Otherwise ask the user. Don't reply on GitHub or resolve threads unless the user asks.
 
 ## Stage 5: Settle the tests
 
