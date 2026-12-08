@@ -7,7 +7,8 @@ export interface TenderStorage {
 	/**
 	 * Adds new tenders and replaces the saved ones with the same ID. A saved tender stays when it
 	 * comes from a newer notice, so the order in which notices arrive doesn't matter. A saved
-	 * score stays too, as long as the tender's `ScoredContent` is the same.
+	 * score stays too, as long as the tender's `ScoredContent` is the same. Otherwise it's removed,
+	 * and `hadScore` is set until the next score.
 	 */
 	save(tenders: readonly Tender[]): Promise<SaveResult>;
 

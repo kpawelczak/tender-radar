@@ -44,6 +44,7 @@ export class FileTenderStorage implements TenderStorage {
 		if (!tender) throw new Error(`There is no tender with the ID ${tenderId}`);
 
 		tender.score = score;
+		delete tender.hadScore;
 		await this.write(tenders);
 	}
 

@@ -17,10 +17,12 @@ export interface Tender {
 	place: TenderPlace;
 	/** Missing until the tender is scored. */
 	score?: TenderScore;
+	/** Its score was removed because the content changed, and there is no new one yet. */
+	hadScore?: true;
 }
 
 /** What a list needs, without the long texts. */
-export type TenderListItem = Omit<Tender, 'description' | 'lots' | 'categories'>;
+export type TenderListItem = Omit<Tender, 'description' | 'lots' | 'categories' | 'hadScore'>;
 
 /** How well the tender fits the office, as Claude suggests. */
 export interface TenderScore {

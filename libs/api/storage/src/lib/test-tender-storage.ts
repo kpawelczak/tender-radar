@@ -146,6 +146,31 @@ export function testTenderStorage(openEmpty: () => Promise<TenderStorage>): void
 
 			await storage.save([correction]);
 
+			expect(await storage.list()).toEqual([{ ...correction, hadScore: true }]);
+		});
+
+		it('remembers that a tender had a score until it gets a new one', async () => {
+			const storage = await openEmpty();
+			const correction = tender({ publicationNumber: '200-2026', title: 'Projekt i budowa' });
+			await storage.save([tender()]);
+			await storage.saveScore('procedure-1', tenderScore());
+			await storage.save([correction]);
+
+			await storage.save([correction]);
+			const beforeNewScore = await storage.list();
+			await storage.saveScore('procedure-1', tenderScore({ value: 55 }));
+
+			expect(beforeNewScore).toEqual([{ ...correction, hadScore: true }]);
+			expect(await storage.list()).toEqual([{ ...correction, score: tenderScore({ value: 55 }) }]);
+		});
+
+		it('does not count a tender as scored before when it changes without a score', async () => {
+			const storage = await openEmpty();
+			const correction = tender({ publicationNumber: '200-2026', title: 'Projekt i budowa' });
+			await storage.save([tender()]);
+
+			await storage.save([correction]);
+
 			expect(await storage.list()).toEqual([correction]);
 		});
 	});

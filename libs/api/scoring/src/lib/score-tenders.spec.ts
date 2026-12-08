@@ -133,8 +133,47 @@ describe('scoreTenders', () => {
 		await scoreTenders(settings(3), { scorer, storage, logger, now });
 
 		expect(logger.info).toHaveBeenCalledExactlyOnceWith(
-			'Scored 2 tenders, failed 1. 2 are left for the next run. ' +
+			'Scored 2 tenders: 2 new, 0 with changed content, 0 after a change of version or model. ' +
+				'Failed 1. 2 are left for the next run. ' +
 				'Used 3 calls, 300 input and 30 output tokens.',
+		);
+	});
+
+	it('reports why the tenders were scored', async () => {
+		const olderScore = tenderScore({ version: 0 });
+		const otherModel = tenderScore({ model: 'claude-haiku-5-5' });
+		const storage = fakeStorage([
+			tender({ id: 'new' }),
+			tender({ id: 'changed-1', hadScore: true }),
+			tender({ id: 'changed-2', hadScore: true }),
+			tender({ id: 'older-version-1', score: olderScore }),
+			tender({ id: 'older-version-2', score: olderScore }),
+			tender({ id: 'other-model', score: otherModel }),
+		]);
+		const logger = fakeLogger();
+
+		await scoreTenders(settings(50), { scorer: fakeScorer(), storage, logger, now });
+
+		expect(logger.info).toHaveBeenCalledExactlyOnceWith(
+			expect.stringContaining(
+				'Scored 6 tenders: 1 new, 2 with changed content, 3 after a change of version or model.',
+			),
+		);
+	});
+
+	it('reports what it used even when it stops early', async () => {
+		const storage = fakeStorage(tenders('1', '2', '3'));
+		const scorer = fakeScorer((id) => {
+			if (id === '2') throw new ClaudeSetupError('The account has no credit');
+			return tenderScore();
+		});
+		const logger = fakeLogger();
+
+		const result = scoreTenders(settings(50), { scorer, storage, logger, now });
+
+		await expect(result).rejects.toThrow('The account has no credit');
+		expect(logger.info).toHaveBeenCalledExactlyOnceWith(
+			expect.stringMatching(/^Scored 1 tenders: .* 2 are left .* Used 2 calls, 200 input/),
 		);
 	});
 });
