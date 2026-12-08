@@ -2,11 +2,11 @@ import { costOf, modelPrice } from './model-price';
 
 describe('modelPrice', () => {
 	it('knows the models that are compared', () => {
-		const models = ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'];
+		const models = ['claude-haiku-5-5', 'claude-sonnet-5-5'];
 
 		const prices = models.map((model) => modelPrice(model).input);
 
-		expect(prices).toEqual([0.1, 2, 4]);
+		expect(prices).toEqual([0.1, 2]);
 	});
 
 	it('names a model without a price, before anything is paid', () => {

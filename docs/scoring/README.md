@@ -23,11 +23,13 @@ Both are given for "good" (80 and up) and for "worth reading" (40 and up).
 ## What they don't mean
 
 - **The labels are not an expert's.** Claude Opus 5.5 made them from the [office profile](../../libs/api/scoring/src/lib/office-profile.json), before any model scored these notices. They show whether the scoring follows the profile, not what a real office would choose.
-- **They may favour Opus 5.5**, which is also one of the models compared. The quotes are there so that anyone can check a label.
+- **A model made them, and models are measured against them.** Mistakes that Claude models share don't show up here. The quotes are there so that anyone can check a label.
 - **Precision looks better here than in the daily list.** A third of this set is a good fit, and far fewer notices are in real life, so more of the daily high scores are mistakes.
 - **The set is small.** One notice is 10% of its group, and the same model can score a notice a little differently the next time.
 
 ## Choosing the model
+
+Haiku 5.5 and Sonnet 5.5 are compared. Opus 5.5 isn't, because it costs twice as much as Sonnet.
 
 The rule was set before the first run: **the cheapest model that scores no good fit below 40, and gets at most two more notices wrong than the best model.**
 
