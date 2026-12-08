@@ -1,0 +1,8 @@
+{
+	"name": "common-utils",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "library",
+	"sourceRoot": "libs/common/utils/src",
+	"tags": ["side:common", "type:shared"],
+	"targets": {}
+}

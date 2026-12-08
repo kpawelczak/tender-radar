@@ -15,6 +15,18 @@ export interface Tender {
 	lots: TenderLot[];
 	deadline: TenderDeadline | null;
 	place: TenderPlace;
+	/** Missing until the tender is scored. */
+	score?: TenderScore;
+}
+
+/** What a list needs, without the long texts. */
+export type TenderListItem = Omit<Tender, 'description' | 'lots' | 'categories'>;
+
+/** How well the tender fits the office. */
+export interface TenderScore {
+	/** From 0 to 100. */
+	value: number;
+	reason: string;
 }
 
 /** A part of a tender that can be bid on separately. A tender that isn't divided has one. */

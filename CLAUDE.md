@@ -14,7 +14,7 @@ The layout, the import rules and the reasons for the main decisions are in `docs
 
 ## Angular
 
-Components are standalone and use `OnPush`. Both are Angular's defaults, so don't set them. Selectors start with `tr-`.
+Components are standalone, which is Angular's default, so don't set it. Every component sets `ChangeDetectionStrategy.OnPush` and `ViewEncapsulation.None`. Without encapsulation its styles are global, so nest them under its selector: `tr-tender-card { … }`, not `:host`. Selectors start with `tr-`.
 
 Each file in a feature has one job:
 
@@ -63,7 +63,7 @@ State lives in signals:
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm start` serves the web app on http://localhost:4200. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`.
+Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm start` serves the web app on http://localhost:4200, with the tenders that the job saved in `data/tenders.json`.
 
 | Check | Command |
 |---|---|

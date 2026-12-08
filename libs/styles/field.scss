@@ -1,0 +1,14 @@
+.tr-field {
+	width: 100%;
+	height: 2.75rem;
+	padding-inline: 0.75rem;
+	border: 1px solid var(--tr-field-border);
+	border-radius: 4px;
+	background: var(--tr-field);
+	color: var(--tr-text);
+
+	&::placeholder {
+		color: var(--tr-muted);
+		opacity: 1;
+	}
+}

@@ -1,0 +1,17 @@
+.tr-icon {
+	display: block;
+	width: 1.25rem;
+	height: 1.25rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.tr-icon-logo {
+	width: 1.875rem;
+	height: 0.8125rem;
+	border-radius: 4px;
+	background: linear-gradient(to right, var(--tr-logo-on) 62%, var(--tr-logo-off) 62%);
+}

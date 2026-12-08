@@ -1,0 +1,12 @@
+.tr-line-clamp-3 {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+@media (max-width: 1024px) {
+	.tr-line-clamp-5-tab {
+		-webkit-line-clamp: 5;
+	}
+}

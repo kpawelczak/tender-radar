@@ -1,0 +1,8 @@
+{
+	"name": "web-core",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "library",
+	"sourceRoot": "libs/web/core/src",
+	"tags": ["side:web", "type:shared"],
+	"targets": {}
+}

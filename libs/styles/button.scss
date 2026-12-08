@@ -1,0 +1,21 @@
+.tr-button,
+.tr-button-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	border: 1px solid var(--tr-field-border);
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.tr-button {
+	padding-inline: 1rem;
+}
+
+.tr-button-icon {
+	width: 2.75rem;
+	padding: 0;
+}

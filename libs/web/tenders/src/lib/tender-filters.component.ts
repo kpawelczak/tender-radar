@@ -1,0 +1,98 @@
+import {
+	ChangeDetectionStrategy,
+	Component,
+	input,
+	output,
+	ViewEncapsulation,
+} from '@angular/core';
+import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
+
+@Component({
+	selector: 'tr-tender-filters',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
+	template: `
+		<div
+			class="filters tr-d-grid tr-gap-4 tr-border-y tr-border-rule tr-py-4"
+			role="search"
+			aria-label="Filter the tenders"
+		>
+			<label class="wide tr-d-grid tr-gap-2">
+				<span class="tr-text-sm">Search</span>
+				<input
+					#search
+					type="search"
+					class="tr-field"
+					placeholder="Title, buyer or place"
+					data-testid="search"
+					[value]="filters().search"
+					(input)="changed.emit({ search: search.value })"
+				/>
+			</label>
+			<label class="wide tr-d-grid tr-gap-2">
+				<span class="tr-text-sm">Minimum score: {{ filters().minScore }}</span>
+				<input
+					#minScore
+					type="range"
+					class="tr-m-0 tr-h-11 tr-w-full"
+					min="0"
+					max="100"
+					data-testid="min-score"
+					[step]="scoreStep"
+					[value]="filters().minScore"
+					(input)="changed.emit({ minScore: minScore.valueAsNumber })"
+				/>
+			</label>
+			<label class="tr-d-grid tr-gap-2">
+				<span class="tr-text-sm">Sort by</span>
+				<select
+					#sort
+					class="tr-field"
+					data-testid="sort"
+					(change)="changed.emit({ sort: sortOptions[sort.selectedIndex].value })"
+				>
+					@for (option of sortOptions; track option.value) {
+						<option [value]="option.value" [selected]="option.value === filters().sort">
+							{{ option.label }}
+						</option>
+					}
+				</select>
+			</label>
+			<label class="tr-self-end tr-h-11 tr-d-flex tr-items-center tr-gap-2">
+				<input
+					#openOnly
+					type="checkbox"
+					class="tr-m-0 tr-h-5 tr-w-5"
+					data-testid="open-only"
+					[checked]="filters().openOnly"
+					(change)="changed.emit({ openOnly: openOnly.checked })"
+				/>
+				Open only
+			</label>
+		</div>
+	`,
+	styles: `
+		tr-tender-filters {
+			.filters {
+				grid-template-columns: 2fr 1.3fr 1fr auto;
+			}
+
+			@media (max-width: 1024px) {
+				.filters {
+					grid-template-columns: 1fr auto;
+				}
+
+				.wide {
+					grid-column: 1 / -1;
+				}
+			}
+		}
+	`,
+})
+export class TenderFiltersComponent {
+	readonly filters = input.required<TenderFilters>();
+	readonly changed = output<Partial<TenderFilters>>();
+
+	protected readonly scoreStep = SCORE_STEP;
+	protected readonly sortOptions = SORT_OPTIONS;
+}

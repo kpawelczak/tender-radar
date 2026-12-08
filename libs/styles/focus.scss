@@ -1,0 +1,4 @@
+/* The light theme's accent is too dark for the header, which is dark in both themes. */
+.tr-focus-header:focus-visible {
+	outline-color: var(--tr-logo-on);
+}

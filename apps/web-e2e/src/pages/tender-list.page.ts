@@ -1,0 +1,48 @@
+import { Locator, Page } from '@playwright/test';
+import { Header } from '../components/header.component';
+import { TenderCard } from '../components/tender-card.component';
+import { TenderFilters } from '../components/tender-filters.component';
+
+export class TenderListPage {
+	/** Empty until the app starts. */
+	readonly app: Locator;
+	readonly background: Locator;
+	readonly header: Header;
+	readonly filters: TenderFilters;
+	readonly titles: Locator;
+	readonly status: Locator;
+	readonly error: Locator;
+	private readonly cards: Locator;
+	private readonly clear: Locator;
+	private readonly retry: Locator;
+
+	constructor(private readonly page: Page) {
+		const root = page.locator('tr-tender-list-page');
+		this.app = page.locator('tr-root');
+		this.background = page.locator('body');
+		this.header = new Header(page.locator('tr-header'));
+		this.filters = new TenderFilters(root.locator('tr-tender-filters'));
+		this.cards = root.locator('tr-tender-card');
+		this.titles = this.cards.getByTestId('title');
+		this.status = root.getByTestId('status');
+		this.error = root.getByTestId('error');
+		this.clear = root.getByTestId('clear');
+		this.retry = root.getByTestId('retry');
+	}
+
+	card(title: string): TenderCard {
+		return new TenderCard(this.cards.filter({ hasText: title }));
+	}
+
+	async open(): Promise<void> {
+		await this.page.goto('/');
+	}
+
+	async clearFilters(): Promise<void> {
+		await this.clear.click();
+	}
+
+	async tryAgain(): Promise<void> {
+		await this.retry.click();
+	}
+}
