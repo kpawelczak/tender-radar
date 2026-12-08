@@ -1,4 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	inject,
+	ViewEncapsulation,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toPolishTime } from '@tender-radar/common/utils';
@@ -16,6 +22,8 @@ const CLOCK_INTERVAL_MS = 60_000;
 
 @Component({
 	selector: 'tr-tender-list-page',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
 	imports: [TenderCardComponent, TenderFiltersComponent],
 	template: `
 		@let view = vm();

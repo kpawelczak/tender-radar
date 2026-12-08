@@ -1,8 +1,10 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 import { Fit, TenderCard } from './tender-card.vm';
 
 @Component({
 	selector: 'tr-tender-card',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
 	template: `
 		@let tender = card();
 		<article

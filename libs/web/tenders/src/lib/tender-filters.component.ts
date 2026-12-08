@@ -1,8 +1,16 @@
-import { Component, input, output } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	input,
+	output,
+	ViewEncapsulation,
+} from '@angular/core';
 import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 
 @Component({
 	selector: 'tr-tender-filters',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
 	template: `
 		<div
 			class="filters tr-d-grid tr-gap-4 tr-border-y tr-border-rule tr-py-4"
@@ -64,17 +72,19 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 		</div>
 	`,
 	styles: `
-		.filters {
-			grid-template-columns: 2fr 1.3fr 1fr auto;
-		}
-
-		@media (max-width: 1024px) {
+		tr-tender-filters {
 			.filters {
-				grid-template-columns: 1fr auto;
+				grid-template-columns: 2fr 1.3fr 1fr auto;
 			}
 
-			.wide {
-				grid-column: 1 / -1;
+			@media (max-width: 1024px) {
+				.filters {
+					grid-template-columns: 1fr auto;
+				}
+
+				.wide {
+					grid-column: 1 / -1;
+				}
 			}
 		}
 	`,

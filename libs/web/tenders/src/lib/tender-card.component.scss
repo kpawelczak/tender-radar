@@ -1,39 +1,37 @@
 /* The browser skips a card that is off screen, and remembers its height once drawn. */
-:host {
+tr-tender-card {
 	display: block;
 	content-visibility: auto;
 	contain-intrinsic-size: auto 8.5rem;
-}
-
-.layout {
-	grid-template-columns: 12rem 1fr 8.5rem;
-}
-
-a {
-	text-decoration-color: var(--tr-field-border);
-	text-underline-offset: 0.2em;
-}
-
-a:hover {
-	text-decoration-color: currentColor;
-}
-
-/* The heading cuts off long titles, and would cut off the link's outline too. */
-a:focus-visible {
-	outline: none;
-}
-
-h2:has(a:focus-visible) {
-	outline: 2px solid var(--tr-accent);
-	outline-offset: 2px;
-}
-
-@media (max-width: 1024px) {
-	:host {
-		contain-intrinsic-size: auto 17rem;
-	}
 
 	.layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: 12rem 1fr 8.5rem;
+	}
+
+	a {
+		text-decoration-color: var(--tr-field-border);
+		text-underline-offset: 0.2em;
+
+		&:hover {
+			text-decoration-color: currentColor;
+		}
+
+		/* The heading cuts off long titles, and would cut off the link's outline too. */
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	h2:has(a:focus-visible) {
+		outline: 2px solid var(--tr-accent);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 1024px) {
+		contain-intrinsic-size: auto 17rem;
+
+		.layout {
+			grid-template-columns: 1fr;
+		}
 	}
 }

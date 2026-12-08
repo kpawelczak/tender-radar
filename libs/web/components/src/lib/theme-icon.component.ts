@@ -1,9 +1,11 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 import { Theme } from '@tender-radar/web/core';
 
 /** A sun for the light theme, and a moon for the dark one. */
 @Component({
 	selector: 'tr-theme-icon',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
 	template: `
 		<svg class="tr-icon" viewBox="0 0 24 24" aria-hidden="true">
 			@switch (theme()) {

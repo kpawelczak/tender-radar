@@ -1,10 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeIconComponent } from '@tender-radar/web/components';
 import { ThemeRepository } from '@tender-radar/web/core';
 
 @Component({
 	selector: 'tr-header',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
 	imports: [RouterLink, ThemeIconComponent],
 	template: `
 		@let otherTheme = themes.otherTheme();
