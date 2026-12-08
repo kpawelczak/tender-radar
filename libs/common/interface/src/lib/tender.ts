@@ -1,0 +1,39 @@
+/** One procurement procedure, as its latest notice describes it. */
+export interface Tender {
+	/** TED's procedure identifier. It stays the same when a correction is published. */
+	id: string;
+	/** The latest notice's number, such as `851976-2026`. Every correction gets a new one. */
+	publicationNumber: string;
+	/** `YYYY-MM-DD` */
+	publishedOn: string;
+	link: string;
+	title: string;
+	buyers: string[];
+	description: string | null;
+	/** CPV codes, the main one first. */
+	categories: string[];
+	lots: TenderLot[];
+	deadline: TenderDeadline | null;
+	place: TenderPlace;
+}
+
+/** A part of a tender that can be bid on separately. A tender that isn't divided has one. */
+export interface TenderLot {
+	title: string;
+	description: string | null;
+}
+
+/** The last moment to send a bid, or a request to participate. In Polish time. */
+export interface TenderDeadline {
+	/** `YYYY-MM-DD` */
+	date: string;
+	/** `HH:mm:ss` */
+	time: string | null;
+}
+
+/** Where the work is done, which is often not where the buyer is. */
+export interface TenderPlace {
+	cities: string[];
+	/** NUTS codes, such as `PL22A`. */
+	regions: string[];
+}
