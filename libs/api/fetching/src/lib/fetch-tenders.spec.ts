@@ -1,4 +1,5 @@
 import { SaveResult } from '@tender-radar/api/core';
+import { fakeLogger } from '@tender-radar/api/core/testing';
 import { FetchSettings } from './fetch-settings';
 import { fetchTenders, FetchTendersDependencies } from './fetch-tenders';
 import { TED_NOTICE_FIELDS } from './ted-notice';
@@ -36,10 +37,6 @@ function fakeStorage(...results: SaveResult[]): Storage & { saved: string[] } {
 			return results.shift() ?? { added: tenders.length, updated: 0 };
 		},
 	};
-}
-
-function fakeLogger() {
-	return { info: vi.fn<Console['info']>(), warn: vi.fn<Console['warn']>() };
 }
 
 describe('fetchTenders', () => {

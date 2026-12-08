@@ -18,6 +18,7 @@
 		"skipLibCheck": true,
 		"paths": {
 			"@tender-radar/api/core": ["./libs/api/core/src/index.ts"],
+			"@tender-radar/api/core/testing": ["./libs/api/core/src/testing/index.ts"],
 			"@tender-radar/api/fetching": ["./libs/api/fetching/src/index.ts"],
 			"@tender-radar/api/scoring": ["./libs/api/scoring/src/index.ts"],
 			"@tender-radar/api/storage": ["./libs/api/storage/src/index.ts"],

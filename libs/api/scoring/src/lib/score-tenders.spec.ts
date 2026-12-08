@@ -1,3 +1,4 @@
+import { fakeLogger } from '@tender-radar/api/core/testing';
 import { Tender, TenderScore } from '@tender-radar/common/interface';
 import { tender, tenderScore } from '@tender-radar/common/interface/testing';
 import { ClaudeSetupError } from './claude-scorer';
@@ -43,10 +44,6 @@ function fakeStorage(saved: Tender[]): Storage & { scores: Map<string, TenderSco
 		list: async () => saved,
 		saveScore: async (id, score) => void scores.set(id, score),
 	};
-}
-
-function fakeLogger() {
-	return { info: vi.fn<Console['info']>(), warn: vi.fn<Console['warn']>() };
 }
 
 describe('scoreTenders', () => {
