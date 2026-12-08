@@ -1,18 +1,11 @@
-import { TenderDeadline, TenderListItem, TenderListScore } from '@tender-radar/common/interface';
 import {
-	daysUntil,
-	GOOD_SCORE,
-	isPast,
-	PolishTime,
-	POSSIBLE_SCORE,
-} from '@tender-radar/common/utils';
+	Fit,
+	TenderDeadline,
+	TenderListItem,
+	TenderListScore,
+} from '@tender-radar/common/interface';
+import { daysUntil, isPast, PolishTime, toFit } from '@tender-radar/common/utils';
 import { provinces } from './place.vm';
-
-export enum Fit {
-	GOOD = 'good',
-	POSSIBLE = 'possible',
-	POOR = 'poor',
-}
 
 export interface TenderCard {
 	id: string;
@@ -72,11 +65,6 @@ function firstAndMore(names: string[]): string {
 function toScoreLabel({ value, reason }: TenderListScore): ScoreLabel {
 	const fit = toFit(value);
 	return { value, reason: reason.en, fit, label: FIT_LABELS[fit] };
-}
-
-function toFit(score: number): Fit {
-	if (score >= GOOD_SCORE) return Fit.GOOD;
-	return score >= POSSIBLE_SCORE ? Fit.POSSIBLE : Fit.POOR;
 }
 
 function toDeadlineLabel(deadline: TenderDeadline | null, now: PolishTime): DeadlineLabel {

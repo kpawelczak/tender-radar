@@ -16,7 +16,12 @@ function settings(maxCalls: number) {
 /** The newest one is scored first. */
 function tenders(...ids: string[]): Tender[] {
 	return ids.map((id, index) =>
-		tender({ id, publicationNumber: `${id}-2026`, publishedOn: `2026-12-0${9 - index}` }),
+		tender({
+			id,
+			title: id,
+			publicationNumber: `${id}-2026`,
+			publishedOn: `2026-12-0${9 - index}`,
+		}),
 	);
 }
 
@@ -28,7 +33,7 @@ function fakeScorer(
 	const usage = { calls: 0, inputTokens: 0, outputTokens: 0 };
 	return {
 		usage,
-		score: async ({ id }, maxCalls) => {
+		score: async ({ title: id }, maxCalls) => {
 			usage.calls += Math.min(callsFor(id), maxCalls);
 			usage.inputTokens += 100;
 			usage.outputTokens += 10;
