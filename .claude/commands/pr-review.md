@@ -22,7 +22,7 @@ List every added or moved file, every new function, type, constant or setting th
 ## Step 2: Learn the current homes
 
 Find out what exists before judging where something belongs:
-- the layout and conventions in `CLAUDE.md`;
+- the layout in `docs/architecture.md`, and the conventions in `CLAUDE.md`;
 - the aliases in `tsconfig.base.json`, and what each shared library exports from its `index.ts`;
 - how two or three neighbours of the changed files are laid out.
 

@@ -2,33 +2,15 @@
 
 Finds public tenders worth an environmental engineering office's time. A daily job fetches notices from TED, Claude scores how well each one fits the office, and an Angular app shows the ranked list. The goal, the principles and what is out of scope are in issue #1.
 
-The workspace is set up in issue #2. Until that is merged, the layout below is the target, not what is in the repo.
-
 ## Stack
 
 Nx, TypeScript in strict mode, Angular with signals, SCSS with our own `tr-*` utility classes, Node.js on AWS Lambda, the Claude API, Playwright.
 
-## Layout
+## Architecture
 
-Apps are thin: they start up, wire things together and define routes. Everything else lives in `libs/`.
+The layout, the import rules and the reasons for the main decisions are in `docs/architecture.md`. Update it in the same PR when a change alters them.
 
-| Folder | What goes in it |
-|---|---|
-| `apps/web` | The Angular app: bootstrap, routes, header, environment config |
-| `apps/api` | The backend's entry points: Lambda handlers and the daily job |
-| `libs/common/interface` | Types and enums that the web app and the backend share |
-| `libs/common/utils` | Pure helpers for both sides, including all date and deadline arithmetic |
-| `libs/styles` | The `tr-*` utility classes and the two themes, in SCSS |
-| `libs/web/core` | What several web features need: app config, theme |
-| `libs/web/components` | Generic UI components that know nothing about tenders |
-| `libs/web/<feature>` | One library per feature, such as `libs/web/tenders` for the list and the details |
-| `libs/api/<feature>` | One library per backend feature, such as fetching, scoring and storage |
-
-- `libs/common` depends on nothing but itself, and on no Angular, RxJS, AWS or Claude package.
-- `libs/web` and `libs/api` never import each other. Both may import `libs/common`.
-- Features don't import each other. What two of them need moves to `core`, `components` or `common`.
-- Libraries are imported by their alias in `tsconfig.base.json` (`@tender-radar/web/tenders`), and export their public files from `index.ts`.
-- Nx tags (`side:web`, `side:api`, `side:common`) and `@nx/enforce-module-boundaries` make lint fail when a side is crossed.
+@docs/architecture.md
 
 ## Angular
 

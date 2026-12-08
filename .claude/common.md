@@ -4,7 +4,9 @@
 
 ## Before starting
 
-Read `CLAUDE.md`: the layout, the conventions, and the build, lint and test commands. If it doesn't say how to do something, look at how the repo already does it (`git log`, recent PRs, `package.json`). Ask only when that doesn't settle it.
+Read `CLAUDE.md`: the conventions, and the build, lint and test commands. Read `docs/architecture.md`: the layout, the import rules and the reasons for them. If a command disagrees with it about where code belongs, follow the doc and report the mismatch.
+
+If they don't say how to do something, look at how the repo already does it (`git log`, recent PRs, `package.json`). Ask only when that doesn't settle it.
 
 ## Safety rules
 
