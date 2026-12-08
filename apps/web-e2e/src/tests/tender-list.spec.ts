@@ -51,7 +51,6 @@ test.describe('Tender list', () => {
 		await expect(card.origin).toHaveText('Katowickie Inwestycje S.A. +2 more, Katowice');
 		await expect(card.deadline).toContainText('9 days left');
 		await expect(card.deadline).toContainText('17 Dec 2026');
-		await expect(card.title).toHaveAttribute('href', STORM_DRAINS.link);
 	});
 
 	test('says when a tender has no score yet', async ({ listPage }) => {
@@ -79,6 +78,18 @@ test.describe('Tender list', () => {
 		await listPage.filters.requireScore(55);
 
 		await expect(listPage.titles).toHaveText([FLOOD_PROTECTION.title, STORM_DRAINS.title]);
+	});
+
+	test('shows only the tenders with the chosen mark', async ({ page, listPage }) => {
+		await listPage.card(STORM_DRAINS.title).marks.toggleInteresting();
+		await listPage.card(SCHOOL_PARK.title).marks.toggleNotInteresting();
+
+		await listPage.filters.showMarked('interesting');
+		await expect(listPage.titles).toHaveText([STORM_DRAINS.title]);
+		await listPage.filters.showMarked('notInteresting');
+
+		await expect(listPage.titles).toHaveText([SCHOOL_PARK.title]);
+		await expect(page).toHaveURL('/?mark=notInteresting');
 	});
 
 	test('shows closed tenders on request', async ({ listPage }) => {
@@ -150,6 +161,7 @@ test.describe('Tender list', () => {
 		await page.keyboard.press('ArrowRight');
 		await page.keyboard.press('Tab');
 		await page.keyboard.press('Tab');
+		await page.keyboard.press('Tab');
 		await page.keyboard.press('Space');
 		await expect(listPage.titles).toHaveText([
 			FLOOD_PROTECTION.title,
@@ -184,6 +196,8 @@ test.describe('Tender list', () => {
 			await listPage.open();
 			await listPage.filters.includeClosed();
 			await expect(listPage.titles).toHaveCount(6);
+			await listPage.card(STORM_DRAINS.title).marks.toggleInteresting();
+			await listPage.card(SCHOOL_PARK.title).marks.toggleNotInteresting();
 
 			const { violations } = await new AxeBuilder({ page }).analyze();
 

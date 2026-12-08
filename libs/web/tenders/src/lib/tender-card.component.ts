@@ -1,11 +1,24 @@
-import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
-import { Fit } from '@tender-radar/common/interface';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	ElementRef,
+	input,
+	output,
+	viewChild,
+	ViewEncapsulation,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { FitBadgeComponent } from './fit-badge.component';
+import { FIT_CLASSES } from './fit-classes';
+import { Mark } from './mark.vm';
+import { MarkButtonsComponent } from './mark-buttons.component';
 import { TenderCard } from './tender-card.vm';
 
 @Component({
 	selector: 'tr-tender-card',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
+	imports: [FitBadgeComponent, MarkButtonsComponent, RouterLink],
 	template: `
 		@let tender = card();
 		<article
@@ -19,12 +32,7 @@ import { TenderCard } from './tender-card.vm';
 							<span class="tr-sr-only">Score</span>
 							{{ score.value }}
 						</span>
-						<span
-							class="tr-tracking-wide tr-rounded tr-px-2 tr-py-1 tr-text-xs tr-font-bold tr-uppercase"
-							[class]="classes.badge"
-						>
-							{{ score.label }}
-						</span>
+						<tr-fit-badge [score]="score" />
 					</div>
 					<div class="tr-mt-2 tr-bg-track tr-rounded-md tr-overflow-hidden">
 						<div class="tr-h-4" [class]="classes.bar" [style.width.%]="score.value"></div>
@@ -35,9 +43,15 @@ import { TenderCard } from './tender-card.vm';
 			</div>
 			<div class="tr-break-words">
 				<h2 class="tr-font-bold tr-line-clamp-3 tr-line-clamp-5-tab">
-					<a class="tr-color-strong" lang="pl" data-testid="title" [href]="tender.link">{{
-						tender.title
-					}}</a>
+					<a
+						#link
+						lang="pl"
+						data-testid="title"
+						[class]="tender.isDimmed ? 'tr-color-muted' : 'tr-color-strong'"
+						[routerLink]="['/tenders', tender.id]"
+						queryParamsHandling="preserve"
+						>{{ tender.title }}</a
+					>
 				</h2>
 				<p class="tr-mt-1 tr-text-sm tr-color-muted" lang="pl" data-testid="origin">
 					{{ tender.origin }}
@@ -46,13 +60,20 @@ import { TenderCard } from './tender-card.vm';
 					<p class="tr-mt-2 tr-max-w-160" data-testid="reason">{{ score.reason }}</p>
 				}
 			</div>
-			<div class="tr-whitespace-nowrap" data-testid="deadline">
-				<p class="tr-font-bold" [class.tr-color-urgent]="tender.deadline.isUrgent">
-					{{ tender.deadline.label }}
-				</p>
-				@if (tender.deadline.date; as date) {
-					<p class="tr-text-sm tr-color-muted">{{ date }}</p>
-				}
+			<div class="tr-d-flex tr-justify-between tr-gap-2">
+				<div class="tr-whitespace-nowrap" data-testid="deadline">
+					<p class="tr-font-bold" [class.tr-color-urgent]="tender.deadline.isUrgent">
+						{{ tender.deadline.label }}
+					</p>
+					@if (tender.deadline.date; as date) {
+						<p class="tr-text-sm tr-color-muted">{{ date }}</p>
+					}
+				</div>
+				<tr-mark-buttons
+					[mark]="tender.mark"
+					[isCompact]="true"
+					(toggled)="markToggled.emit($event)"
+				/>
 			</div>
 		</article>
 	`,
@@ -60,22 +81,14 @@ import { TenderCard } from './tender-card.vm';
 })
 export class TenderCardComponent {
 	readonly card = input.required<TenderCard>();
+	readonly markToggled = output<Mark>();
 
-	protected readonly fitClasses = {
-		[Fit.GOOD]: {
-			number: 'tr-color-good',
-			bar: 'tr-bg-good',
-			badge: 'tr-bg-good-badge tr-color-good-badge',
-		},
-		[Fit.POSSIBLE]: {
-			number: 'tr-color-possible',
-			bar: 'tr-bg-possible',
-			badge: 'tr-bg-possible-badge tr-color-possible-badge',
-		},
-		[Fit.POOR]: {
-			number: 'tr-color-poor',
-			bar: 'tr-bg-poor',
-			badge: 'tr-bg-poor-badge tr-color-poor-badge',
-		},
-	};
+	private readonly link = viewChild.required<ElementRef<HTMLElement>>('link');
+
+	protected readonly fitClasses = FIT_CLASSES;
+
+	/** Moves to the title, and scrolls to it. */
+	focus(): void {
+		this.link().nativeElement.focus();
+	}
 }

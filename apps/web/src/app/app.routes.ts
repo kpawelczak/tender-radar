@@ -1,4 +1,7 @@
 import { Routes } from '@angular/router';
-import { TenderListPageComponent } from '@tender-radar/web/tenders';
+import { TenderDetailsPageComponent, TenderListPageComponent } from '@tender-radar/web/tenders';
 
-export const appRoutes: Routes = [{ path: '', component: TenderListPageComponent }];
+export const appRoutes: Routes = [
+	{ path: '', component: TenderListPageComponent, title: 'Tender Radar' },
+	{ path: 'tenders/:id', component: TenderDetailsPageComponent, title: 'Tender Radar' },
+];
