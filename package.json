@@ -7,6 +7,7 @@
 	},
 	"scripts": {
 		"start": "nx serve web",
+		"start:dev": "node apps/web/start-dev.mjs",
 		"fetch-tenders": "nx run api:fetch-tenders",
 		"score-tenders": "nx run api:score-tenders",
 		"measure-scoring": "nx run api:measure-scoring",
