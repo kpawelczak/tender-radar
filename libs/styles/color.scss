@@ -1,3 +1,7 @@
+.tr-color-accent {
+	color: var(--tr-accent);
+}
+
 .tr-color-good {
 	color: var(--tr-good);
 }
@@ -10,8 +14,16 @@
 	color: var(--tr-header-text);
 }
 
+.tr-color-interesting {
+	color: var(--tr-interesting-text);
+}
+
 .tr-color-muted {
 	color: var(--tr-muted);
+}
+
+.tr-color-not-interesting {
+	color: var(--tr-not-interesting-text);
 }
 
 .tr-color-poor {

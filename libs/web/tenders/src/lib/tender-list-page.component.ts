@@ -1,24 +1,25 @@
 import {
+	afterNextRender,
 	ChangeDetectionStrategy,
 	Component,
 	computed,
 	inject,
+	viewChildren,
 	ViewEncapsulation,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { toPolishTime } from '@tender-radar/common/utils';
-import { catchError, interval, map, of, scan, startWith, Subject, switchMap } from 'rxjs';
+import { Subject, tap } from 'rxjs';
+import { load } from './load-state';
+import { MarksRepository } from './marks.repository';
+import { polishClock } from './polish-clock';
 import { TenderCardComponent } from './tender-card.component';
 import { toCard } from './tender-card.vm';
 import { TenderFiltersComponent } from './tender-filters.component';
 import { DEFAULT_FILTERS, readFilters, TenderFilters, toQueryParams } from './tender-filters.vm';
-import { LoadState, selectTenders, statusLabel, updatedLabel } from './tender-list.vm';
+import { TenderListRepository } from './tender-list.repository';
+import { selectTenders, statusLabel, updatedLabel } from './tender-list.vm';
 import { TendersInfra } from './tenders.infra';
-
-const LOADING: LoadState = { list: null, isLoading: true, hasFailed: false };
-
-const CLOCK_INTERVAL_MS = 60_000;
 
 @Component({
 	selector: 'tr-tender-list-page',
@@ -57,11 +58,14 @@ const CLOCK_INTERVAL_MS = 60_000;
 			</div>
 			<ul class="tr-d-grid tr-gap-3">
 				@for (card of view.cards; track card.id) {
-					<li><tr-tender-card [card]="card" /></li>
+					<li>
+						<tr-tender-card [card]="card" (markToggled)="marks.toggle(card.id, $event)" />
+					</li>
 				}
 			</ul>
 			<p class="tr-mt-6 tr-text-sm tr-color-muted">
-				Claude suggests the scores. Source: TED, the EU's public procurement journal.
+				Claude suggests the scores. Your marks are saved in this browser only. Source: TED, the EU's
+				public procurement journal.
 			</p>
 		</main>
 	`,
@@ -70,48 +74,52 @@ export class TenderListPageComponent {
 	private readonly infra = inject(TendersInfra);
 	private readonly route = inject(ActivatedRoute);
 	private readonly router = inject(Router);
+	private readonly lastVisit = inject(TenderListRepository);
+	private readonly cards = viewChildren(TenderCardComponent);
 
+	protected readonly marks = inject(MarksRepository);
 	protected readonly retries = new Subject<void>();
 
 	private readonly load = toSignal(
-		this.retries.pipe(
-			startWith(undefined),
-			switchMap(() =>
-				this.infra.list().pipe(
-					map((list): Partial<LoadState> => ({ list, isLoading: false })),
-					startWith({ isLoading: true, hasFailed: false }),
-					catchError(() => of({ isLoading: false, hasFailed: true })),
-				),
-			),
-			scan((state, change): LoadState => ({ ...state, ...change }), LOADING),
+		load(
+			() => this.infra.list().pipe(tap((list) => this.lastVisit.keepList(list))),
+			this.retries,
+			this.lastVisit.list(),
 		),
-		{ initialValue: LOADING },
+		{ requireSync: true },
 	);
-
-	/** Moves on while the page stays open, so a tender closes on time. */
-	private readonly now = toSignal(
-		interval(CLOCK_INTERVAL_MS).pipe(map(() => toPolishTime(new Date()))),
-		{ initialValue: toPolishTime(new Date()) },
-	);
+	private readonly now = polishClock();
 
 	private readonly queryParams = toSignal(this.route.queryParams, { requireSync: true });
 	private readonly filters = computed(() => readFilters(this.queryParams()));
 
 	protected readonly vm = computed(() => {
 		const load = this.load();
-		const tenders = load.list?.tenders ?? [];
+		const tenders = load.content?.tenders ?? [];
 		const filters = this.filters();
 		const now = this.now();
-		const cards = selectTenders(tenders, filters, now).map((tender) => toCard(tender, now));
+		const marks = this.marks.marks();
+		const cards = selectTenders(tenders, marks, filters, now).map((tender) =>
+			toCard(tender, marks.get(tender.id) ?? null, now),
+		);
 		return {
 			filters,
 			cards,
 			hasFailed: load.hasFailed,
 			status: statusLabel(load, cards.length),
-			updated: updatedLabel(load),
+			updated: updatedLabel(load.content),
 			canClear: !!tenders.length && !cards.length,
 		};
 	});
+
+	constructor() {
+		const openedId = this.lastVisit.openedId();
+		afterNextRender(() =>
+			this.cards()
+				.find(({ card }) => card().id === openedId)
+				?.focus(),
+		);
+	}
 
 	/** Typing and dragging change the filters many times, so they don't add steps to go back to. */
 	protected changeFilters(change: Partial<TenderFilters>): void {

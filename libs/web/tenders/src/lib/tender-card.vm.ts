@@ -1,86 +1,38 @@
+import { TenderListItem } from '@tender-radar/common/interface';
+import { PolishTime } from '@tender-radar/common/utils';
+import { Mark } from './mark.vm';
 import {
-	Fit,
-	TenderDeadline,
-	TenderListItem,
-	TenderListScore,
-} from '@tender-radar/common/interface';
-import { daysUntil, isPast, PolishTime, toFit } from '@tender-radar/common/utils';
-import { provinces } from './place.vm';
+	DeadlineLabel,
+	placeNames,
+	ScoreLabel,
+	toDeadlineLabel,
+	toScoreLabel,
+} from './tender-labels.vm';
 
 export interface TenderCard {
 	id: string;
 	title: string;
-	link: string;
 	/** The buyer and the place in one line. */
 	origin: string;
 	score: ScoreLabel | null;
 	deadline: DeadlineLabel;
+	mark: Mark | null;
+	isDimmed: boolean;
 }
 
-export interface ScoreLabel {
-	value: number;
-	reason: string;
-	fit: Fit;
-	label: string;
-}
-
-export interface DeadlineLabel {
-	label: string;
-	date: string | null;
-	isUrgent: boolean;
-}
-
-const URGENT_DAYS = 10;
-
-const FIT_LABELS: Readonly<Record<Fit, string>> = {
-	[Fit.GOOD]: 'Good fit',
-	[Fit.POSSIBLE]: 'Possible fit',
-	[Fit.POOR]: 'Not a fit',
-};
-
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
-	day: 'numeric',
-	month: 'short',
-	year: 'numeric',
-	timeZone: 'UTC',
-});
-
-export function toCard(tender: TenderListItem, now: PolishTime): TenderCard {
-	const { buyers, place } = tender;
-	const places = place.cities.length ? place.cities : provinces(place);
+export function toCard(tender: TenderListItem, mark: Mark | null, now: PolishTime): TenderCard {
+	const origin = [firstAndMore(tender.buyers), firstAndMore(placeNames(tender.place))];
 	return {
 		id: tender.id,
 		title: tender.title,
-		link: tender.link,
-		origin: [firstAndMore(buyers), firstAndMore(places)].filter(Boolean).join(', '),
+		origin: origin.filter(Boolean).join(', '),
 		score: tender.score ? toScoreLabel(tender.score) : null,
 		deadline: toDeadlineLabel(tender.deadline, now),
+		mark,
+		isDimmed: mark === Mark.NOT_INTERESTING,
 	};
 }
 
 function firstAndMore(names: string[]): string {
 	return names.length > 1 ? `${names[0]} +${names.length - 1} more` : (names[0] ?? '');
-}
-
-function toScoreLabel({ value, reason }: TenderListScore): ScoreLabel {
-	const fit = toFit(value);
-	return { value, reason: reason.en, fit, label: FIT_LABELS[fit] };
-}
-
-function toDeadlineLabel(deadline: TenderDeadline | null, now: PolishTime): DeadlineLabel {
-	if (!deadline) return { label: 'No deadline given', date: null, isUrgent: false };
-
-	const date = DATE_FORMAT.format(new Date(deadline.date));
-	if (isPast(deadline, now)) return { label: 'Closed', date, isUrgent: false };
-
-	const days = daysUntil(deadline, now);
-	if (days === 0) {
-		const time = deadline.time ? `, ${deadline.time.slice(0, 5)}` : '';
-		return { label: 'Closes today', date: date + time, isUrgent: true };
-	}
-	return {
-		label: days === 1 ? '1 day left' : `${days} days left`,
-		date,
-		isUrgent: days <= URGENT_DAYS,
-	};
 }

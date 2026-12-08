@@ -1,6 +1,11 @@
 import { Page } from '@playwright/test';
-import { TenderList, TenderListItem, TenderScore } from '@tender-radar/common/interface';
-import { tenderScore } from '@tender-radar/common/interface/testing';
+import {
+	TenderDetails,
+	TenderList,
+	TenderListItem,
+	TenderScore,
+} from '@tender-radar/common/interface';
+import { tender as tenderDetails, tenderScore } from '@tender-radar/common/interface/testing';
 
 /** 9:00 in Poland. */
 const NOW = new Date('2026-12-08T08:00:00Z');
@@ -80,15 +85,27 @@ const LIST: TenderList = {
 };
 
 const TENDERS_URL = '**/api/tenders';
+const DETAILS_URL = '**/api/tenders/*';
 
 export async function serveTenders(page: Page): Promise<void> {
 	await page.clock.setFixedTime(NOW);
 	await page.route(TENDERS_URL, (route) => route.fulfill({ json: LIST }));
+	await page.route(DETAILS_URL, (route) => {
+		const id = route.request().url().split('/').pop();
+		const item = LIST.tenders.find((tender) => tender.id === id);
+		return route.fulfill(item ? { json: details(item) } : { status: 404, json: {} });
+	});
 }
 
 export async function failToServeTenders(page: Page): Promise<void> {
 	await page.clock.setFixedTime(NOW);
 	await page.route(TENDERS_URL, (route) => route.fulfill({ status: 500 }));
+	await page.route(DETAILS_URL, (route) => route.fulfill({ status: 500 }));
+}
+
+function details(item: TenderListItem): TenderDetails {
+	const score = item.score && tenderScore(item.score);
+	return { ...tenderDetails(), ...item, score };
 }
 
 function score(value: number, reason: string): TenderScore {

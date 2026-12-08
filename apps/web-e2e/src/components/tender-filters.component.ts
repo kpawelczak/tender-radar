@@ -3,12 +3,14 @@ import { Locator } from '@playwright/test';
 export class TenderFilters {
 	readonly search: Locator;
 	readonly minScore: Locator;
+	readonly mark: Locator;
 	readonly sort: Locator;
 	readonly openOnly: Locator;
 
 	constructor(root: Locator) {
 		this.search = root.getByTestId('search');
 		this.minScore = root.getByTestId('min-score');
+		this.mark = root.getByTestId('mark');
 		this.sort = root.getByTestId('sort');
 		this.openOnly = root.getByTestId('open-only');
 	}
@@ -23,6 +25,10 @@ export class TenderFilters {
 
 	async requireScore(score: number): Promise<void> {
 		await this.minScore.fill(String(score));
+	}
+
+	async showMarked(value: 'interesting' | 'notInteresting'): Promise<void> {
+		await this.mark.selectOption(value);
 	}
 
 	async sortBy(value: 'score' | 'deadline' | 'published'): Promise<void> {

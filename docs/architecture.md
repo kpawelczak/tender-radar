@@ -99,3 +99,4 @@ Automated tests never call TED, Claude or AWS.
 | Marks are kept in the browser | No account is needed |
 | The browser filters and sorts the list | Marks exist only in the browser, and without the long texts the whole list is small enough to load at once |
 | Filters and sorting live in the URL | A view can be shared, and survives a reload |
+| CloudFront sends `index.html` for the pages of the app | Only the addresses of the pages are rewritten. An error page for the whole site would also replace the 404 responses of the API |

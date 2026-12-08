@@ -5,7 +5,7 @@ import {
 	output,
 	ViewEncapsulation,
 } from '@angular/core';
-import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
+import { MARK_OPTIONS, SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 
 @Component({
 	selector: 'tr-tender-filters',
@@ -29,7 +29,7 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 					(input)="changed.emit({ search: search.value })"
 				/>
 			</label>
-			<label class="wide tr-d-grid tr-gap-2">
+			<label class="tr-d-grid tr-gap-2">
 				<span class="tr-text-sm">Minimum score: {{ filters().minScore }}</span>
 				<input
 					#minScore
@@ -42,6 +42,21 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 					[value]="filters().minScore"
 					(input)="changed.emit({ minScore: minScore.valueAsNumber })"
 				/>
+			</label>
+			<label class="tr-d-grid tr-gap-2">
+				<span class="tr-text-sm">Marked</span>
+				<select
+					#mark
+					class="tr-field"
+					data-testid="mark"
+					(change)="changed.emit({ mark: markOptions[mark.selectedIndex].value })"
+				>
+					@for (option of markOptions; track option.value) {
+						<option [value]="option.value ?? ''" [selected]="option.value === filters().mark">
+							{{ option.label }}
+						</option>
+					}
+				</select>
 			</label>
 			<label class="tr-d-grid tr-gap-2">
 				<span class="tr-text-sm">Sort by</span>
@@ -74,7 +89,7 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 	styles: `
 		tr-tender-filters {
 			.filters {
-				grid-template-columns: 2fr 1.3fr 1fr auto;
+				grid-template-columns: 2fr 1.3fr 1fr 1fr auto;
 			}
 
 			@media (max-width: 1024px) {
@@ -94,5 +109,6 @@ export class TenderFiltersComponent {
 	readonly changed = output<Partial<TenderFilters>>();
 
 	protected readonly scoreStep = SCORE_STEP;
+	protected readonly markOptions = MARK_OPTIONS;
 	protected readonly sortOptions = SORT_OPTIONS;
 }
