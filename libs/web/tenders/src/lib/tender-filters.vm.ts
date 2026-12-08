@@ -21,6 +21,12 @@ export const DEFAULT_FILTERS: TenderFilters = {
 
 export const SCORE_STEP = 5;
 
+export const SORT_OPTIONS: readonly { value: TenderSort; label: string }[] = [
+	{ value: TenderSort.SCORE, label: 'Best score' },
+	{ value: TenderSort.DEADLINE, label: 'Nearest deadline' },
+	{ value: TenderSort.PUBLISHED, label: 'Newest' },
+];
+
 /** Anyone can edit the URL, so a value that makes no sense becomes the default. */
 export function readFilters(params: Readonly<Record<string, unknown>>): TenderFilters {
 	const { q, minScore, sort, closed } = params;

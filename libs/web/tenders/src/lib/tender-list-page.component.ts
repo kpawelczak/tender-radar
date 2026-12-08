@@ -1,22 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TenderListItem } from '@tender-radar/common/interface';
 import { toPolishTime } from '@tender-radar/common/utils';
 import { catchError, interval, map, of, scan, startWith, Subject, switchMap } from 'rxjs';
 import { TenderCardComponent } from './tender-card.component';
 import { toCard } from './tender-card.vm';
 import { TenderFiltersComponent } from './tender-filters.component';
 import { DEFAULT_FILTERS, readFilters, TenderFilters, toQueryParams } from './tender-filters.vm';
-import { countLabel, selectTenders } from './tender-list.vm';
+import { LoadState, selectTenders, statusLabel } from './tender-list.vm';
 import { TendersInfra } from './tenders.infra';
-
-interface LoadState {
-	/** The last tenders that were loaded. They stay when a later request fails. */
-	tenders: TenderListItem[] | null;
-	isLoading: boolean;
-	hasFailed: boolean;
-}
 
 const LOADING: LoadState = { tenders: null, isLoading: true, hasFailed: false };
 
@@ -100,16 +92,16 @@ export class TenderListPageComponent {
 	private readonly filters = computed(() => readFilters(this.queryParams()));
 
 	protected readonly vm = computed(() => {
-		const { tenders, isLoading, hasFailed } = this.load();
+		const load = this.load();
+		const { tenders, hasFailed } = load;
 		const filters = this.filters();
 		const now = this.now();
 		const cards = selectTenders(tenders ?? [], filters, now).map((tender) => toCard(tender, now));
-		const loadedStatus = tenders ? countLabel(cards.length, tenders.length) : '';
 		return {
 			filters,
 			cards,
 			hasFailed,
-			status: isLoading ? 'Loading the tenders…' : loadedStatus,
+			status: statusLabel(load, cards.length),
 			canClear: !!tenders?.length && !cards.length,
 		};
 	});

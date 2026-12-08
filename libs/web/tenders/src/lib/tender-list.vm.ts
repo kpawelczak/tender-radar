@@ -3,6 +3,13 @@ import { compareDeadlines, isPast, PolishTime } from '@tender-radar/common/utils
 import { provinces } from './place.vm';
 import { TenderFilters, TenderSort } from './tender-filters.vm';
 
+export interface LoadState {
+	/** The last tenders that were loaded. They stay when a later request fails. */
+	tenders: TenderListItem[] | null;
+	isLoading: boolean;
+	hasFailed: boolean;
+}
+
 type Compare = (a: TenderListItem, b: TenderListItem) => number;
 
 export function selectTenders(
@@ -21,8 +28,11 @@ export function selectTenders(
 		.sort(compareBy(filters.sort, now));
 }
 
-export function countLabel(shown: number, all: number): string {
-	if (all === 0) return 'There are no tenders yet.';
+/** Empty when there is nothing to count, because the tenders could not be loaded. */
+export function statusLabel({ tenders, isLoading }: LoadState, shown: number): string {
+	if (isLoading) return 'Loading the tenders…';
+	if (!tenders) return '';
+	if (!tenders.length) return 'There are no tenders yet.';
 	if (shown === 0) return 'No tenders match these filters.';
 	return shown === 1 ? '1 tender' : `${shown} tenders`;
 }

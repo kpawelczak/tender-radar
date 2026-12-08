@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { SCORE_STEP, TenderFilters, TenderSort } from './tender-filters.vm';
+import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 
 @Component({
 	selector: 'tr-tender-filters',
@@ -102,9 +102,5 @@ export class TenderFiltersComponent {
 	readonly changed = output<Partial<TenderFilters>>();
 
 	protected readonly scoreStep = SCORE_STEP;
-	protected readonly sortOptions = [
-		{ value: TenderSort.SCORE, label: 'Best score' },
-		{ value: TenderSort.DEADLINE, label: 'Nearest deadline' },
-		{ value: TenderSort.PUBLISHED, label: 'Newest' },
-	];
+	protected readonly sortOptions = SORT_OPTIONS;
 }
