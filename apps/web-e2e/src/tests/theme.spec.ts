@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { serveTenders } from '../fixtures/tenders';
+import { DARK_PAGE, LIGHT_PAGE } from '../fixtures/themes';
 import { TenderListPage } from '../pages/tender-list.page';
-
-const DARK_PAGE = 'rgb(27, 31, 35)';
-const LIGHT_PAGE = 'rgb(244, 244, 248)';
 
 test.describe('Theme', () => {
 	for (const { colorScheme, background } of [

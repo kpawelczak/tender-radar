@@ -1,7 +1,10 @@
 import { Locator, Page } from '@playwright/test';
+import { Header } from '../components/header.component';
 import { MarkButtons } from '../components/mark-buttons.component';
+import { Language, LANGUAGE_PATHS } from './language';
 
 export class TenderDetailsPage {
+	readonly header: Header;
 	readonly title: Locator;
 	readonly origin: Locator;
 	readonly score: Locator;
@@ -18,6 +21,7 @@ export class TenderDetailsPage {
 
 	constructor(private readonly page: Page) {
 		const root = page.locator('tr-tender-details-page');
+		this.header = new Header(page.locator('tr-header'));
 		this.title = root.getByTestId('title');
 		this.origin = root.getByTestId('origin');
 		this.score = root.locator('tr-score-panel');
@@ -33,8 +37,8 @@ export class TenderDetailsPage {
 		this.retry = root.getByTestId('retry');
 	}
 
-	async open(id: string): Promise<void> {
-		await this.page.goto(`/tenders/${id}`);
+	async open(id: string, language = Language.POLISH): Promise<void> {
+		await this.page.goto(`${LANGUAGE_PATHS[language]}/tenders/${id}`);
 	}
 
 	async goToList(): Promise<void> {
