@@ -1,15 +1,16 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { SaveResult, TenderStorage } from '@tender-radar/api/core';
-import { Tender } from '@tender-radar/common/interface';
+import { Tender, TenderScore } from '@tender-radar/common/interface';
 import { comparePublicationNumbers } from './compare-publication-numbers';
+import { keepScore } from './keep-score';
 
 /** Keeps the tenders in one JSON file, for development. Only one process may write to it. */
 export class FileTenderStorage implements TenderStorage {
 	constructor(private readonly path: string) {}
 
 	async save(tenders: readonly Tender[]): Promise<SaveResult> {
-		const saved = new Map((await this.read()).map((tender) => [tender.id, tender]));
+		const saved = new Map((await this.list()).map((tender) => [tender.id, tender]));
 		const result: SaveResult = { added: 0, updated: 0 };
 
 		for (const tender of tenders) {
@@ -19,7 +20,7 @@ export class FileTenderStorage implements TenderStorage {
 				: 0;
 			if (order < 0) continue;
 
-			saved.set(tender.id, tender);
+			saved.set(tender.id, keepScore(tender, current));
 			if (!current) result.added++;
 			else if (order > 0) result.updated++;
 		}
@@ -28,13 +29,22 @@ export class FileTenderStorage implements TenderStorage {
 		return result;
 	}
 
-	private async read(): Promise<Tender[]> {
+	async list(): Promise<Tender[]> {
 		try {
 			return JSON.parse(await readFile(this.path, 'utf8'));
 		} catch (error) {
 			if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
 			throw new Error(`Cannot read the saved tenders from ${this.path}`, { cause: error });
 		}
+	}
+
+	async saveScore(tenderId: string, score: TenderScore): Promise<void> {
+		const tenders = await this.list();
+		const tender = tenders.find(({ id }) => id === tenderId);
+		if (!tender) throw new Error(`There is no tender with the ID ${tenderId}`);
+
+		tender.score = score;
+		await this.write(tenders);
 	}
 
 	/** Writes to a second file first, so a run that is interrupted doesn't leave half a file. */
