@@ -10,6 +10,7 @@ import {
 	serveTenders,
 	STORM_DRAINS,
 } from '../fixtures/tenders';
+import { Language } from '../pages/language';
 import { TenderListPage } from '../pages/tender-list.page';
 
 const test = base.extend<{ listPage: TenderListPage }>({
@@ -188,20 +189,24 @@ test.describe('Tender list', () => {
 		await expect(listPage.error).toBeHidden();
 	});
 
-	for (const colorScheme of ['dark', 'light'] as const) {
-		test(`has no accessibility issues in the ${colorScheme} theme`, async ({ page }) => {
-			await page.emulateMedia({ colorScheme });
-			await serveTenders(page);
-			const listPage = new TenderListPage(page);
-			await listPage.open();
-			await listPage.filters.includeClosed();
-			await expect(listPage.titles).toHaveCount(6);
-			await listPage.card(STORM_DRAINS.title).marks.toggleInteresting();
-			await listPage.card(SCHOOL_PARK.title).marks.toggleNotInteresting();
+	for (const language of Object.values(Language)) {
+		for (const colorScheme of ['dark', 'light'] as const) {
+			test(`has no accessibility issues in ${language} in the ${colorScheme} theme`, async ({
+				page,
+			}) => {
+				await page.emulateMedia({ colorScheme });
+				await serveTenders(page);
+				const listPage = new TenderListPage(page);
+				await listPage.open(language);
+				await listPage.filters.includeClosed();
+				await expect(listPage.titles).toHaveCount(6);
+				await listPage.card(STORM_DRAINS.title).marks.toggleInteresting();
+				await listPage.card(SCHOOL_PARK.title).marks.toggleNotInteresting();
 
-			const { violations } = await new AxeBuilder({ page }).analyze();
+				const { violations } = await new AxeBuilder({ page }).analyze();
 
-			expect(violations).toEqual([]);
-		});
+				expect(violations).toEqual([]);
+			});
+		}
 	}
 });

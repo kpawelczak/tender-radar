@@ -8,6 +8,7 @@ import {
 	serveTenders,
 	STORM_DRAINS,
 } from '../fixtures/tenders';
+import { Language } from '../pages/language';
 import { TenderDetailsPage } from '../pages/tender-details.page';
 import { TenderListPage } from '../pages/tender-list.page';
 
@@ -42,6 +43,21 @@ test.describe('Tender details', () => {
 		await expect(detailsPage.facts).toContainText('claude-sonnet-5-5, wersja promptu 1');
 		await expect(detailsPage.notice).toHaveAttribute('href', STORM_DRAINS.link);
 		await expect(page).toHaveTitle(`${STORM_DRAINS.title} - Tender Radar`);
+	});
+
+	test('open directly in English, with the notice as it was published', async ({ page }) => {
+		await serveTenders(page);
+		const detailsPage = new TenderDetailsPage(page);
+
+		await detailsPage.open(STORM_DRAINS.id, Language.ENGLISH);
+
+		await expect(detailsPage.title).toHaveText(STORM_DRAINS.title);
+		await expect(detailsPage.score).toContainText('55 of 100');
+		await expect(detailsPage.score).toContainText('Possible fit');
+		await expect(detailsPage.reason).toHaveText('The reason in English');
+		await expect(detailsPage.requirements).toHaveText(['Obtain the permits']);
+		await expect(detailsPage.deadline).toContainText('9 days left');
+		await expect(detailsPage.deadline).toContainText('17 Dec 2026');
 	});
 
 	test('say when the tender has no score yet', async ({ page }) => {
@@ -158,17 +174,21 @@ test.describe('Tender details', () => {
 		await expect(detailsPage.error).toBeHidden();
 	});
 
-	for (const colorScheme of ['dark', 'light'] as const) {
-		test(`have no accessibility issues in the ${colorScheme} theme`, async ({ page }) => {
-			await page.emulateMedia({ colorScheme });
-			await serveTenders(page);
-			const detailsPage = new TenderDetailsPage(page);
-			await detailsPage.open(STORM_DRAINS.id);
-			await detailsPage.marks.toggleInteresting();
+	for (const language of Object.values(Language)) {
+		for (const colorScheme of ['dark', 'light'] as const) {
+			test(`have no accessibility issues in ${language} in the ${colorScheme} theme`, async ({
+				page,
+			}) => {
+				await page.emulateMedia({ colorScheme });
+				await serveTenders(page);
+				const detailsPage = new TenderDetailsPage(page);
+				await detailsPage.open(STORM_DRAINS.id, language);
+				await detailsPage.marks.toggleInteresting();
 
-			const { violations } = await new AxeBuilder({ page }).analyze();
+				const { violations } = await new AxeBuilder({ page }).analyze();
 
-			expect(violations).toEqual([]);
-		});
+				expect(violations).toEqual([]);
+			});
+		}
 	}
 });
