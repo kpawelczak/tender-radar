@@ -1,0 +1,713 @@
+{
+	"savedOn": "2026-12-08",
+	"tenders": [
+		{
+			"id": "b8043d90-70c7-4547-a82c-7c53f47d9259",
+			"publicationNumber": "850027-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/850027-2026",
+			"title": "Wykonanie dokumentacji projektowej dla zadania pn.: „Odbudowa ubezpieczeń koryta rzeki Odry. Usuwanie szkód powodziowych na rzece Odrze w km 82+150 - 82+700 wraz z odcinkowym remontem prawego brzegu rzeki w km 81+020 - 81+600 – prace przygotowawcze\".",
+			"buyers": ["Państwowe Gospodarstwo Wodne Wody Polskie"],
+			"description": "Przedmiotem zamówienia jest usługa polegająca na opracowaniu dokumentacji projektowej dla zadania pn.: „Odbudowa ubezpieczeń koryta rzeki Odry. Usuwanie szkód powodziowych na rzece Odrze w km 82+150 - 82+700 wraz z odcinkowym remontem prawego brzegu rzeki w km 81+020 - 81+600 – prace przygotowawcze” (dalej jako „Zadanie”) wraz z uzyskaniem wszystkich niezbędnych opinii/ uzgodnień/ pozwoleń/ decyzji oraz pełnieniem nadzoru autorskiego, umożliwiających wykonanie na jej podstawie robót budowlanych. Celem realizacji projektu jest odbudowa zniszczonych elementów ubezpieczenia brzegowego, stabilizacja koryta oraz przywrócenie parametrów technicznych umożliwiających bezpieczne prowadzenie wód wezbraniowych, a tym samym ochrona terenów położonych w rejonie objętym opracowaniem. Zadanie realizowane jest w ramach Programu Fundusze Europejskie na Infrastrukturę, Klimat i Środowisko (FEnIKS). Szczegółowy opis przedmiotu zamówienia zawiera Załącznik Nr 1 do SWZ. Wizja w terenie: Zaleca się, aby Wykonawca przed przygotowaniem oferty dokonał wizji lokalnej i wyjaśnił ewentualne wątpliwości poprzez zadanie pytań związanych z realizacją zamówienia.",
+			"categories": [
+				"71322000",
+				"71352000",
+				"71354000",
+				"71355000",
+				"71351900",
+				"71313000",
+				"71320000",
+				"72242000",
+				"71242000",
+				"71248000"
+			],
+			"lots": [
+				{
+					"title": "Wykonanie dokumentacji projektowej dla zadania pn.: „Odbudowa ubezpieczeń koryta rzeki Odry. Usuwanie szkód powodziowych na rzece Odrze w km 82+150 - 82+700 wraz z odcinkowym remontem prawego brzegu rzeki w km 81+020 - 81+600 – prace przygotowawcze”.",
+					"description": "Przedmiotem zamówienia jest usługa polegająca na opracowaniu dokumentacji projektowej dla zadania pn.: „Odbudowa ubezpieczeń koryta rzeki Odry. Usuwanie szkód powodziowych na rzece Odrze w km 82+150 - 82+700 wraz z odcinkowym remontem prawego brzegu rzeki w km 81+020 - 81+600 – prace przygotowawcze” (dalej jako „Zadanie”) wraz z uzyskaniem wszystkich niezbędnych opinii/ uzgodnień/ pozwoleń/ decyzji oraz pełnieniem nadzoru autorskiego, umożliwiających wykonanie na jej podstawie robót budowlanych. Celem realizacji projektu jest odbudowa zniszczonych elementów ubezpieczenia brzegowego, stabilizacja koryta oraz przywrócenie parametrów technicznych umożliwiających bezpieczne prowadzenie wód wezbraniowych, a tym samym ochrona terenów położonych w rejonie objętym opracowaniem. Zadanie realizowane jest w ramach Programu Fundusze Europejskie na Infrastrukturę, Klimat i Środowisko (FEnIKS). Szczegółowy opis przedmiotu zamówienia zawiera Załącznik Nr 1 do SWZ. Wizja w terenie: Zaleca się, aby Wykonawca przed przygotowaniem oferty dokonał wizji lokalnej i wyjaśnił ewentualne wątpliwości poprzez zadanie pytań związanych z realizacją zamówienia."
+				}
+			],
+			"deadline": {
+				"date": "2027-01-12",
+				"time": "09:00:00"
+			},
+			"place": {
+				"cities": [],
+				"regions": ["PL524"]
+			},
+			"score": {
+				"value": 90,
+				"reason": {
+					"pl": "Projekt odbudowy ubezpieczeń brzegowych i koryta Odry wraz z uzyskaniem pozwoleń i nadzorem autorskim, w województwie opolskim (PL524), to zakres biura. Przeciw przemawia jedynie to, że opis w ogłoszeniu jest ogólny, a szczegóły są w załączniku nr 1 do SWZ, którego nie widziano.",
+					"en": "Design of Odra riverbank protection and channel repair, including permits and author's supervision, in Opolskie (PL524), is the office's core scope. The notice is general and the details sit in Annex 1 to the SWZ, which was not seen, so this is a judgement from the notice alone."
+				},
+				"requirements": {
+					"pl": [
+						"Opracowanie dokumentacji projektowej zadania",
+						"Uzyskanie wszystkich opinii, uzgodnień, pozwoleń i decyzji",
+						"Pełnienie nadzoru autorskiego",
+						"Wizja lokalna przed złożeniem oferty (zalecana)"
+					],
+					"en": [
+						"Preparation of the design documentation for the task",
+						"Obtaining all opinions, agreements, permits and decisions",
+						"Performing author's supervision",
+						"Site visit before submitting the bid (recommended)"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "0ab158a3-36c7-4c55-ad65-caa8e8a13d5f",
+			"publicationNumber": "851976-2026",
+			"publishedOn": "2026-12-08",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/851976-2026",
+			"title": "Wykonanie dokumentacji projektowej dla Zadania pn.: „Zabezpieczenie przeciwpowodziowe zlewni cieku Starowiejskiego, m. Pszczyna – prace przygotowawcze\"",
+			"buyers": ["Państwowe Gospodarstwo Wodne Wody Polskie"],
+			"description": "Przedmiotem zamówienia jest usługa polegająca na wykonaniu dokumentacji projektowej dla Zadania pn.: „Zabezpieczenie przeciwpowodziowe zlewni cieku Starowiejskiego, m. Pszczyna – prace przygotowawcze (dalej jako „Zadanie”) wraz z uzyskaniem wszystkich niezbędnych opinii/uzgodnień/pozwoleń/decyzji oraz pełnieniem nadzoru autorskiego, umożliwiających wykonanie na jej podstawie robót budowlanych. Głównym celem opracowania powyższej dokumentacji jest umożliwienie wykonania działań inwestycyjnych w obrębie cieku Starowiejskiego mających za zadanie zabezpieczenie przeciwpowodziowe terenu zlewni cieku Starowiejskiego. W tym celu należy podjąć działania zapobiegawcze i ochronne, takie jak regulacja koryta, budowa zbiorników retencyjnych, przywrócenie terenów zalewowych oraz poprawę naturalnej retencji i przepustowości cieku. Projekt realizowany jest w ramach Programu Fundusze Europejskie na Infrastrukturę, Klimat i Środowisko (FEnIKS). Szczegółowy opis przedmiotu zamówienia zawiera Załącznik Nr 1 do SWZ. Wizja w terenie: Zaleca się, aby Wykonawca przed przygotowaniem oferty dokonał wizji lokalnej i wyjaśnił ewentualne wątpliwości poprzez zadanie pytań związanych z realizacją zamówienia.",
+			"categories": [
+				"71322000",
+				"71352000",
+				"71354000",
+				"71355000",
+				"71351900",
+				"71313000",
+				"71320000",
+				"72242000",
+				"71242000",
+				"71248000"
+			],
+			"lots": [
+				{
+					"title": "Wykonanie dokumentacji projektowej dla Zadania pn.: „Zabezpieczenie przeciwpowodziowe zlewni cieku Starowiejskiego, m. Pszczyna – prace przygotowawcze\"",
+					"description": "Przedmiotem zamówienia jest usługa polegająca na wykonaniu dokumentacji projektowej dla Zadania pn.: „Zabezpieczenie przeciwpowodziowe zlewni cieku Starowiejskiego, m. Pszczyna – prace przygotowawcze (dalej jako „Zadanie”) wraz z uzyskaniem wszystkich niezbędnych opinii/uzgodnień/pozwoleń/decyzji oraz pełnieniem nadzoru autorskiego, umożliwiających wykonanie na jej podstawie robót budowlanych. Głównym celem opracowania powyższej dokumentacji jest umożliwienie wykonania działań inwestycyjnych w obrębie cieku Starowiejskiego mających za zadanie zabezpieczenie przeciwpowodziowe terenu zlewni cieku Starowiejskiego. W tym celu należy podjąć działania zapobiegawcze i ochronne, takie jak regulacja koryta, budowa zbiorników retencyjnych, przywrócenie terenów zalewowych oraz poprawę naturalnej retencji i przepustowości cieku. Projekt realizowany jest w ramach Programu Fundusze Europejskie na Infrastrukturę, Klimat i Środowisko (FEnIKS). Szczegółowy opis przedmiotu zamówienia zawiera Załącznik Nr 1 do SWZ. Wizja w terenie: Zaleca się, aby Wykonawca przed przygotowaniem oferty dokonał wizji lokalnej i wyjaśnił ewentualne wątpliwości poprzez zadanie pytań związanych z realizacją zamówienia."
+				}
+			],
+			"deadline": {
+				"date": "2027-01-11",
+				"time": "10:00:00"
+			},
+			"place": {
+				"cities": [],
+				"regions": ["PL22A"]
+			},
+			"score": {
+				"value": 88,
+				"reason": {
+					"pl": "Usługa projektowa dla zabezpieczenia przeciwpowodziowego cieku w Pszczynie (śląskie, w zakresie biura) obejmuje dokumentację, uzyskanie pozwoleń i nadzór autorski, czyli to, co biuro robi. Nie widać wymogu partnera budowlanego; szczegóły są w załączniku nr 1 do SWZ, którego nie podano.",
+					"en": "Design work for flood protection of a stream in Pszczyna (śląskie, within the office's provinces) covers documentation, permits and author's supervision, which is what the office does. No construction partner requirement is visible; the details are in Annex 1 to the SWZ, which was not provided."
+				},
+				"requirements": {
+					"pl": [
+						"Wykonanie dokumentacji projektowej dla zadania przeciwpowodziowego",
+						"Uzyskanie wszystkich niezbędnych opinii, uzgodnień, pozwoleń i decyzji",
+						"Pełnienie nadzoru autorskiego",
+						"Wizja lokalna w terenie przed złożeniem oferty (zalecana)"
+					],
+					"en": [
+						"Prepare design documentation for the flood protection task",
+						"Obtain all necessary opinions, approvals, permits and decisions",
+						"Carry out author's supervision",
+						"Site visit before submitting the offer (recommended)"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "c42c3f03-89a7-457e-8867-ecf1c9026ec9",
+			"publicationNumber": "852398-2026",
+			"publishedOn": "2026-12-08",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/852398-2026",
+			"title": "Wykonanie dokumentacji projektowej dla zadania pn.: „Odbudowa koryta rzeki Olzy poprzez likwidację lokalnych wyrw i odcinkową odbudowę umocnień prawego brzegu rzeki Olzy na terenie gm. Gorzyce pomiędzy znakami granicznymi II/1b i I/173a w km 0+000 - 5+850 – prace przygotowawcze”.",
+			"buyers": ["Państwowe Gospodarstwo Wodne Wody Polskie"],
+			"description": "Przedmiotem zamówienia jest usługa polegająca na wykonaniu dokumentacji projektowej dla zadania pn.: „Odbudowa koryta rzeki Olzy poprzez likwidację lokalnych wyrw i odcinkową odbudowę umocnień prawego brzegu rzeki Olzy na terenie gm. Gorzyce pomiędzy znakami granicznymi II/1b i I/173a w km 0+000 - 5+850 – prace przygotowawcze” (dalej jako „Zadanie”) wraz z uzyskaniem wszystkich niezbędnych opinii/uzgodnień/pozwoleń/decyzji oraz pełnieniem nadzoru autorskiego, umożliwiających wykonanie na jej podstawie robót budowlanych. Celem realizacji projektu jest przywrócenie właściwych parametrów technicznych koryta zapewniających prawidłowy przepływ wód. Planowana inwestycja wpływa bezpośrednio na ochronę powodziową miejscowości zlokalizowanych na terenie objętym projektem. Zadanie realizowane jest w ramach Programu Fundusze Europejskie na Infrastrukturę, Klimat i Środowisko (FEnIKS). Szczegółowy opis przedmiotu zamówienia zawiera Załącznik Nr 1 do SWZ. Wizja w terenie: Zaleca się, aby Wykonawca przed przygotowaniem oferty dokonał wizji lokalnej i wyjaśnił ewentualne wątpliwości poprzez zadanie pytań związanych z realizacją zamówienia.",
+			"categories": [
+				"71322000",
+				"71352000",
+				"71354000",
+				"71355000",
+				"71351900",
+				"71313000",
+				"71320000",
+				"72242000",
+				"71242000",
+				"71248000"
+			],
+			"lots": [
+				{
+					"title": "Wykonanie dokumentacji projektowej dla zadania pn.: „Odbudowa koryta rzeki Olzy poprzez likwidację lokalnych wyrw i odcinkową odbudowę umocnień prawego brzegu rzeki Olzy na terenie gm. Gorzyce pomiędzy znakami granicznymi II/1b i I/173a w km 0+000 - 5+850 – prace przygotowawcze”.",
+					"description": "Przedmiotem zamówienia jest usługa polegająca na wykonaniu dokumentacji projektowej dla zadania pn.: „Odbudowa koryta rzeki Olzy poprzez likwidację lokalnych wyrw i odcinkową odbudowę umocnień prawego brzegu rzeki Olzy na terenie gm. Gorzyce pomiędzy znakami granicznymi II/1b i I/173a w km 0+000 - 5+850 – prace przygotowawcze” (dalej jako „Zadanie”) wraz z uzyskaniem wszystkich niezbędnych opinii/uzgodnień/pozwoleń/decyzji oraz pełnieniem nadzoru autorskiego, umożliwiających wykonanie na jej podstawie robót budowlanych. Celem realizacji projektu jest przywrócenie właściwych parametrów technicznych koryta zapewniających prawidłowy przepływ wód. Planowana inwestycja wpływa bezpośrednio na ochronę powodziową miejscowości zlokalizowanych na terenie objętym projektem. Zadanie realizowane jest w ramach Programu Fundusze Europejskie na Infrastrukturę, Klimat i Środowisko (FEnIKS). Szczegółowy opis przedmiotu zamówienia zawiera Załącznik Nr 1 do SWZ. Wizja w terenie: Zaleca się, aby Wykonawca przed przygotowaniem oferty dokonał wizji lokalnej i wyjaśnił ewentualne wątpliwości poprzez zadanie pytań związanych z realizacją zamówienia."
+				}
+			],
+			"deadline": {
+				"date": "2027-01-15",
+				"time": "09:00:00"
+			},
+			"place": {
+				"cities": ["Gorzyce"],
+				"regions": ["PL227"]
+			},
+			"score": {
+				"value": 88,
+				"reason": {
+					"pl": "Główny zakres to dokumentacja projektowa odbudowy koryta i umocnień rzeki wraz z uzyskaniem pozwoleń oraz nadzorem autorskim, czyli pracą, którą biuro wykonuje. Miejsce (gm. Gorzyce, woj. śląskie) leży w obsługiwanym województwie. Ogłoszenie nie zawiera pełnego opisu zakresu, więc ocena opiera się na tytule i opisie, a szczegóły są w załączniku nr 1 do SWZ, którego nie widać.",
+					"en": "The main scope is design documentation for restoring a river bed and bank protection, including obtaining permits and author's supervision, which is work the office does. The location (gm. Gorzyce, śląskie) is in a province it serves. The notice gives no full scope, so the rating rests on the title and description; details are in Annex 1 to the SWZ, which is not visible."
+				},
+				"requirements": {
+					"pl": [
+						"Wykonanie dokumentacji projektowej dla zadania",
+						"Uzyskanie wymaganych opinii, uzgodnień, pozwoleń i decyzji",
+						"Pełnienie nadzoru autorskiego",
+						"Wizja lokalna w terenie przed przygotowaniem oferty (zalecana)"
+					],
+					"en": [
+						"Preparation of design documentation for the task",
+						"Obtaining required opinions, agreements, permits and decisions",
+						"Performing author's supervision",
+						"Site visit before preparing the offer (recommended)"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "887e976d-5839-4960-99dd-1602932befb1",
+			"publicationNumber": "849859-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/849859-2026",
+			"title": "Modernizacja systemu kanalizacyjnego w rejonie ulic Wojska Polskiego, Kostki Napierskiego, Niskiej, Sępiej, Tunelowej i Orlej",
+			"buyers": ["Katowickie Inwestycje S.A."],
+			"description": "1. Przedmiotem zamówienia jest „Modernizacja systemu kanalizacyjnego w rejonie ulic Wojska Polskiego, Kostki Napierskiego, Niskiej, Sępiej, Tunelowej i Orlej”. 2. Inwestycja (przedmiot zamówienia) polega na zaprojektowaniu i wykonaniu sieci kanalizacji deszczowej wraz z wylotami do rzeki Mlecznej oraz renowacji istniejącej sieci kanalizacji ogólnospławnej – adaptowanej na kanalizację sanitarną. 3. Ogólne parametry i zakres dla planowanej inwestycji obejmują m.in.: a) Budowę sieci kanalizacji deszczowej DN110-700mm – ok. 4 800m, b) Budowę kanałów retencyjnych DN800-1100mm – ok. 300m, c) Budowę zbiornika retencyjnego rurowego o pojemności ok. 600m3, d) Renowację bezwykopową kanałów DN400-800mm – ok. 1150m e) Elementy błękitno-zielonej infrastruktury, f) Odtworzenie naruszonej nawierzchni drogowej. 4. Szczegółowy zakres przedmiotu zamówienia określają: a) Program Funkcjonalno-Użytkowy stanowiący Załącznik nr 10 do SWZ b) Projektowane postanowienia umowy – Załącznik nr 8 do SWZ c) Wzór karty gwarancyjnej – Załączniki nr 9 do SWZ 5. Okres gwarancji jakości i rękojmi za wady: Zamawiający wymaga, aby okres gwarancji jakości za wykonany przedmiot umowy wynosił min. 36 miesięcy od dnia dokonania odbioru końcowego. Zamawiający wymaga, aby okres rękojmi za wady wynosił 60 miesięcy od dnia dokonania odbioru końcowego. Warunki gwarancji i rękojmi określone zostały w Załączniku nr 8 do SWZ– projektowane postanowienia umowy. 6. Określenie zamówienia według Wspólnego Słownika Zamówień (CPV): Główny przedmiot: 45200000-9 Roboty budowlane w zakresie wznoszenia kompletnych obiektów budowlanych lub ich części oraz roboty w zakresie inżynierii lądowej i wodnej Dodatkowe kody CPV: 71000000-8 Usługi architektoniczne, budowlane, inżynieryjne i kontrolne 45230000-8 Roboty budowlane w zakresie budowy rurociągów, linii komunikacyjnych i elektroenergetycznych, autostrad, dróg, lotnisk i kolei; wyrównywanie terenu 71300000-1 Usługi inżynieryjne",
+			"categories": ["45200000", "71000000", "45230000", "71300000"],
+			"lots": [
+				{
+					"title": "Modernizacja systemu kanalizacyjnego w rejonie ulic Wojska Polskiego, Kostki Napierskiego, Niskiej, Sępiej, Tunelowej i Orlej",
+					"description": "1. Przedmiotem zamówienia jest „Modernizacja systemu kanalizacyjnego w rejonie ulic Wojska Polskiego, Kostki Napierskiego, Niskiej, Sępiej, Tunelowej i Orlej”. 2. Inwestycja (przedmiot zamówienia) polega na zaprojektowaniu i wykonaniu sieci kanalizacji deszczowej wraz z wylotami do rzeki Mlecznej oraz renowacji istniejącej sieci kanalizacji ogólnospławnej – adaptowanej na kanalizację sanitarną. 3. Ogólne parametry i zakres dla planowanej inwestycji obejmują m.in.: a) Budowę sieci kanalizacji deszczowej DN110-700mm – ok. 4 800m, b) Budowę kanałów retencyjnych DN800-1100mm – ok. 300m, c) Budowę zbiornika retencyjnego rurowego o pojemności ok. 600m3, d) Renowację bezwykopową kanałów DN400-800mm – ok. 1150m e) Elementy błękitno-zielonej infrastruktury, f) Odtworzenie naruszonej nawierzchni drogowej."
+				}
+			],
+			"deadline": {
+				"date": "2026-12-21",
+				"time": "09:00:00"
+			},
+			"place": {
+				"cities": ["Katowice"],
+				"regions": ["PL22A"]
+			},
+			"score": {
+				"value": 66,
+				"reason": {
+					"pl": "Główna część to projekt i budowa kanalizacji deszczowej, retencji i renowacji sieci w śląskim (Katowice), czyli zakres biura. Zamówienie jest typu projektuj i buduj, więc biuro mogłoby startować tylko z partnerem budowlanym.",
+					"en": "The main work is design and build of stormwater sewers, retention and sewer renovation in Katowice (śląskie), which is the office's core scope. It is a design-and-build contract, so the office could bid only with a construction partner."
+				},
+				"requirements": {
+					"pl": [
+						"Zaprojektowanie i wykonanie sieci kanalizacji deszczowej z wylotami do rzeki Mlecznej",
+						"Gwarancja jakości min. 36 miesięcy od odbioru końcowego",
+						"Rękojmia za wady 60 miesięcy od odbioru końcowego",
+						"Zgodność z Programem Funkcjonalno-Użytkowym (załącznik nr 10 do SWZ)",
+						"Odtworzenie naruszonej nawierzchni drogowej"
+					],
+					"en": [
+						"Design and build of the stormwater sewer network with outfalls to the Mleczna river",
+						"Quality warranty of at least 36 months from final acceptance",
+						"Defect liability (rękojmia) of 60 months from final acceptance",
+						"Compliance with the functional-utility programme (annex 10 to SWZ)",
+						"Restoration of the damaged road surface"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "1924be68-57b2-4b44-a512-6001a9e2a53d",
+			"publicationNumber": "848685-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/848685-2026",
+			"title": "Opracowanie dokumentacji projektowo-kosztorysowej na budowę sieci kanalizacji sanitarnej oraz sieci wodociągowej na terenie Osiedla Karolówka w Dzielnicy Rembertów m.st. Warszawy",
+			"buyers": ["Miejskie Przedsiębiorstwo Wodociągów i Kanalizacji w m. st. Warszawie S.A."],
+			"description": "Opracowanie dokumentacji projektowo-kosztorysowej na budowę sieci kanalizacji sanitarnej oraz sieci wodociągowej na terenie Osiedla Karolówka w Dzielnicy Rembertów m.st. Warszawy",
+			"categories": ["71221000", "71320000"],
+			"lots": [
+				{
+					"title": "Opracowanie dokumentacji projektowo-kosztorysowej na budowę sieci kanalizacji sanitarnej oraz sieci wodociągowej na terenie Osiedla Karolówka w Dzielnicy Rembertów m.st. Warszawy",
+					"description": "Opracowanie dokumentacji projektowo-kosztorysowej na budowę sieci kanalizacji sanitarnej oraz sieci wodociągowej na terenie Osiedla Karolówka w Dzielnicy Rembertów m.st. Warszawy"
+				}
+			],
+			"deadline": {
+				"date": "2026-12-10",
+				"time": "09:45:00"
+			},
+			"place": {
+				"cities": ["Warszawa"],
+				"regions": ["PL911"]
+			},
+			"score": {
+				"value": 55,
+				"reason": {
+					"pl": "Główna praca to projekt sieci kanalizacji sanitarnej i wodociągowej, który biuro wykonuje. Osiedle leży w Warszawie (PL911, mazowieckie), poza prowadzonymi województwami, a ogłoszenie podaje mało szczegółów.",
+					"en": "The main work is design of sanitary sewer and water networks, which the office does. The site is in Warsaw (PL911, mazowieckie), outside the office's provinces, and the notice gives few details."
+				},
+				"requirements": {
+					"pl": ["Opracowanie dokumentacji projektowo-kosztorysowej"],
+					"en": ["Preparation of design and cost estimate documentation"]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "11b5af0a-b569-473a-87c3-61d6bbb58eb0",
+			"publicationNumber": "848786-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/848786-2026",
+			"title": "\"Opracowanie trzech odrębnych dokumentacji projektowych dla budowy sieci kanalizacji sanitarnej w podziale na Pakiety: Pakiet 1: Czerwonak - kanalizacja sanitarna w ulicy Dożynkowej w Annowie, Pakiet 2: Czerwonak - kanalizacja sanitarna w ul. Bydgoskiej i ul. Ks. Piotrowskiego w Owińskach, Pakiet 3: Czerwonak - kanalizacja sanitarna w ul. Zawilcowej w Miękowie”",
+			"buyers": ["Aquanet S.A."],
+			"description": "Przedmiotem zamówienia jest opracowanie Dokumentacji projektowej w podziale na 3 pakiety, zgodnie z obowiązującym Prawem Budowlanym, Rozporządzeniem Ministra Rozwoju i Technologii z dnia 20 grudnia 2021r. w sprawie szczegółowego zakresu i formy dokumentacji projektowej, specyfikacji technicznych wykonania i odbioru robót budowlanych oraz programu funkcjonalno-użytkowego (dokumentacji projektowej obejmującej projekt zagospodarowania terenu, architektoniczno-budowlany i techniczny) dla budowy: Pakiet 1. Sieci kanalizacji sanitarnej w ramach zadania inwestycyjnego 5-01-18-038-1 Czerwonak - kanalizacja sanitarna w ulicy Dożynkowej w Annowie wraz z uzyskaniem prawomocnej decyzji pozwolenia na budowę. Pakiet 2. Sieci kanalizacji sanitarnej w ramach zadania inwestycyjnego 5-01-25-056-0 Czerwonak - kanalizacja sanitarna w ul. Bydgoskiej i ul. Ks. Piotrowskiego w Owińskach wraz z uzyskaniem prawomocnej decyzji pozwolenia na budowę. Pakiet 3. Sieci kanalizacji sanitarnej w ramach zadania inwestycyjnego 5-01-25-057-1 Czerwonak - kanalizacja sanitarna w ul. Zawilcowej w Miękowie wraz z uzyskaniem prawomocnej decyzji pozwolenia na budowę. (AQUANET S.A. dopuszcza uzyskanie decyzji pozwolenia na budowę w formie elektronicznej. To czy pozwolenie na budowę będzie uzyskiwane w formie papierowej czy elektronicznej pozostaje do decyzji Wykonawcy) oraz pełnienie nadzoru autorskiego w fazie realizacji robót wykonywanych na podstawie dokumentacji stanowiącej przedmiot zamówienia od dnia zawarcia umowy z Wykonawcą robót budowlanych do podpisania protokołu odbioru końcowego tych robót. Szczegółowe wymagania dotyczące Przedmiotu Zamówienia oraz wszelkie informacje dotyczące rozwiązań projektowych zawarte są w załączonych warunkach technicznych wydanych przez „AQUANET” S.A. stanowiących podstawę projektowania. Szczegółowy Opis Przedmiotu Zamówienia stanowi załącznik nr 9 do SWZ.",
+			"categories": ["71322200", "71248000", "71320000"],
+			"lots": [
+				{
+					"title": "\"Opracowanie trzech odrębnych dokumentacji projektowych dla budowy sieci kanalizacji sanitarnej w podziale na Pakiety: Pakiet 1: Czerwonak - kanalizacja sanitarna w ulicy Dożynkowej w Annowie\"",
+					"description": "Przedmiotem zamówienia jest opracowanie Dokumentacji projektowej w podziale na 3 pakiety, zgodnie z obowiązującym Prawem Budowlanym, Rozporządzeniem Ministra Rozwoju i Technologii z dnia 20 grudnia 2021r. w sprawie szczegółowego zakresu i formy dokumentacji projektowej, specyfikacji technicznych wykonania i odbioru robót budowlanych oraz programu funkcjonalno-użytkowego (dokumentacji projektowej obejmującej projekt zagospodarowania terenu, architektoniczno-budowlany i techniczny) dla budowy: Pakiet 1. Sieci kanalizacji sanitarnej w ramach zadania inwestycyjnego 5-01-18-038-1 Czerwonak - kanalizacja sanitarna w ulicy Dożynkowej w Annowie wraz z uzyskaniem prawomocnej decyzji pozwolenia na budowę. (AQUANET S.A. dopuszcza uzyskanie decyzji pozwolenia na budowę w formie elektronicznej. To czy pozwolenie na budowę będzie uzyskiwane w formie papierowej czy elektronicznej pozostaje do decyzji Wykonawcy) oraz pełnienie nadzoru autorskiego w fazie realizacji robót wykonywanych na podstawie dokumentacji stanowiącej przedmiot zamówienia od dnia zawarcia umowy z Wykonawcą robót budowlanych do podpisania protokołu odbioru końcowego tych robót. Szczegółowe wymagania dotyczące Przedmiotu Zamówienia oraz wszelkie informacje dotyczące rozwiązań projektowych zawarte są w załączonych warunkach technicznych wydanych przez „AQUANET” S.A. stanowiących podstawę projektowania. Szczegółowy Opis Przedmiotu Zamówienia stanowi załącznik nr 9 do SWZ."
+				},
+				{
+					"title": "\"Opracowanie trzech odrębnych dokumentacji projektowych dla budowy sieci kanalizacji sanitarnej w podziale na Pakiety: Pakiet 2: Czerwonak - kanalizacja sanitarna w ul. Bydgoskiej i ul. Ks. Piotrowskiego w Owińskach \"",
+					"description": "Przedmiotem zamówienia jest opracowanie Dokumentacji projektowej w podziale na 3 pakiety, zgodnie z obowiązującym Prawem Budowlanym, Rozporządzeniem Ministra Rozwoju i Technologii z dnia 20 grudnia 2021r. w sprawie szczegółowego zakresu i formy dokumentacji projektowej, specyfikacji technicznych wykonania i odbioru robót budowlanych oraz programu funkcjonalno-użytkowego (dokumentacji projektowej obejmującej projekt zagospodarowania terenu, architektoniczno-budowlany i techniczny) dla budowy: Pakiet 2. Sieci kanalizacji sanitarnej w ramach zadania inwestycyjnego 5-01-25-056-0 Czerwonak - kanalizacja sanitarna w ul. Bydgoskiej i ul. Ks. Piotrowskiego w Owińskach wraz z uzyskaniem prawomocnej decyzji pozwolenia na budowę. (AQUANET S.A. dopuszcza uzyskanie decyzji pozwolenia na budowę w formie elektronicznej. To czy pozwolenie na budowę będzie uzyskiwane w formie papierowej czy elektronicznej pozostaje do decyzji Wykonawcy) oraz pełnienie nadzoru autorskiego w fazie realizacji robót wykonywanych na podstawie dokumentacji stanowiącej przedmiot zamówienia od dnia zawarcia umowy z Wykonawcą robót budowlanych do podpisania protokołu odbioru końcowego tych robót. Szczegółowe wymagania dotyczące Przedmiotu Zamówienia oraz wszelkie informacje dotyczące rozwiązań projektowych zawarte są w załączonych warunkach technicznych wydanych przez „AQUANET” S.A. stanowiących podstawę projektowania. Szczegółowy Opis Przedmiotu Zamówienia stanowi załącznik nr 9 do SWZ."
+				},
+				{
+					"title": "\"Opracowanie trzech odrębnych dokumentacji projektowych dla budowy sieci kanalizacji sanitarnej w podziale na Pakiety: Pakiet 3: Czerwonak - kanalizacja sanitarna w ul. Zawilcowej w Miękowie\"",
+					"description": "Przedmiotem zamówienia jest opracowanie Dokumentacji projektowej w podziale na 3 pakiety, zgodnie z obowiązującym Prawem Budowlanym, Rozporządzeniem Ministra Rozwoju i Technologii z dnia 20 grudnia 2021r. w sprawie szczegółowego zakresu i formy dokumentacji projektowej, specyfikacji technicznych wykonania i odbioru robót budowlanych oraz programu funkcjonalno-użytkowego (dokumentacji projektowej obejmującej projekt zagospodarowania terenu, architektoniczno-budowlany i techniczny) dla budowy: Pakiet 3. Sieci kanalizacji sanitarnej w ramach zadania inwestycyjnego 5-01-25-057-1 Czerwonak - kanalizacja sanitarna w ul. Zawilcowej w Miękowie wraz z uzyskaniem prawomocnej decyzji pozwolenia na budowę. (AQUANET S.A. dopuszcza uzyskanie decyzji pozwolenia na budowę w formie elektronicznej. To czy pozwolenie na budowę będzie uzyskiwane w formie papierowej czy elektronicznej pozostaje do decyzji Wykonawcy) oraz pełnienie nadzoru autorskiego w fazie realizacji robót wykonywanych na podstawie dokumentacji stanowiącej przedmiot zamówienia od dnia zawarcia umowy z Wykonawcą robót budowlanych do podpisania protokołu odbioru końcowego tych robót. Szczegółowe wymagania dotyczące Przedmiotu Zamówienia oraz wszelkie informacje dotyczące rozwiązań projektowych zawarte są w załączonych warunkach technicznych wydanych przez „AQUANET” S.A. stanowiących podstawę projektowania. Szczegółowy Opis Przedmiotu Zamówienia stanowi załącznik nr 9 do SWZ."
+				}
+			],
+			"deadline": {
+				"date": "2027-01-12",
+				"time": "10:30:00"
+			},
+			"place": {
+				"cities": ["Annowo", "Owińska", "Miękowo"],
+				"regions": ["PL418"]
+			},
+			"score": {
+				"value": 45,
+				"reason": {
+					"pl": "Projekt kanalizacji sanitarnej z pozwoleniem na budowę i nadzorem autorskim to główna praca biura, ale wszystkie pakiety leżą w województwie wielkopolskim (PL418), poza jego obszarem działania; wybrany zostaje dowolny pakiet, bo są podobne.",
+					"en": "Sanitary sewer design with a building permit and author's supervision is the office's core work, but all packages are in Wielkopolska (PL418), outside its provinces; the packages are similar, so any one fits equally."
+				},
+				"requirements": {
+					"pl": [
+						"Opracowanie dokumentacji projektowej kanalizacji sanitarnej",
+						"Uzyskanie prawomocnej decyzji pozwolenia na budowę",
+						"Pełnienie nadzoru autorskiego w fazie robót",
+						"Zastosowanie warunków technicznych wydanych przez AQUANET S.A."
+					],
+					"en": [
+						"Prepare sanitary sewer design documentation",
+						"Obtain a final building permit",
+						"Provide author's supervision during construction",
+						"Apply technical conditions issued by AQUANET S.A."
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "804c633c-29af-465c-9cf2-1a9b4319e82e",
+			"publicationNumber": "850157-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/850157-2026",
+			"title": "Poprawa bezpieczeństwa powodziowego m. Dęblin",
+			"buyers": ["Państwowe Gospodarstwo Wodne Wody Polskie"],
+			"description": "Przedmiotem zamówienia jest rozbudowa prawego wału przeciwpowodziowego rz. Wieprz na odcinku w nowym kilometrażu wału w km 0+000 ÷ 5+677, w ramach przedsięwzięcia inwestycyjnego pn. „Poprawa bezpieczeństwa powodziowego m. Dęblin”. Obwałowanie chroni dolinę Dęblin-Masów położoną pomiędzy Lotniskiem w Dęblinie, a mostem kolejowym na odcinku ujściowym do Wisły. Obszar ten zamieszkuje około 4 tys. mieszkańców. Zagrożone powodzią są budynki mieszkalne, gospodarcze, użyteczności publicznej i infrastruktury oraz drogowej a zwłaszcza obiektów wojskowych Bazy Lotnictwa Wojskowego w Dęblinie Powierzchnia chroniona wałami przeciwpowodziowymi wynosi ok. 10,8 km2. Udzielenie zamówienia jest celowe i uzasadnione koniecznością wykonania działań niezbędnych do przygotowania i realizacji inwestycji, co przyczyni się do ograniczenia ryzyka powodziowego oraz zmniejszenia potencjalnych strat społecznych, gospodarczych i środowiskowych. Realizacja zamówienia stanowi warunek osiągnięcia zakładanych efektów projektu oraz wykonania zadań PGW Wody Polskie w zakresie ochrony przeciwpowodziowej. Zadanie przewidziane jest do finansowania ze środków budżetu państwa pozostających w dyspozycji Ministra Infrastruktury oraz ze środków Unii Europejskiej w ramach programu Fundusze Europejskie na Infrastrukturę, Klimat, Środowisko 2021–2027 (FEnIKS). Umowa o dofinansowanie nr FENX.02.04-IW.01-0106/25 Projekt: ,,Poprawa bezpieczeństwa powodziowego m. Dęblin”; w ramach działania: FENX.02.04 Adaptacja do zmian klimatu, zapobieganie klęskom i katastrofom; priorytet: FENX.02 Wsparcie sektorów energetyka i środowisko z EFRR programu: Fundusze Europejskie na Infrastrukturę, Klimat, Środowisko 2021-2027.",
+			"categories": [
+				"45000000",
+				"45111300",
+				"45112700",
+				"45112600",
+				"45233120",
+				"45246400",
+				"45110000",
+				"45112000",
+				"45240000",
+				"45111200",
+				"45243600",
+				"45100000",
+				"77211400"
+			],
+			"lots": [
+				{
+					"title": "Poprawa bezpieczeństwa powodziowego m. Dęblin",
+					"description": "Przedmiotem zamówienia jest rozbudowa prawego wału przeciwpowodziowego rz. Wieprz na odcinku w nowym kilometrażu wału w km 0+000 ÷ 5+677, w ramach przedsięwzięcia inwestycyjnego pn. „Poprawa bezpieczeństwa powodziowego m. Dęblin”. Obwałowanie chroni dolinę Dęblin-Masów położoną pomiędzy Lotniskiem w Dęblinie, a mostem kolejowym na odcinku ujściowym do Wisły. Obszar ten zamieszkuje około 4 tys. mieszkańców. Zagrożone powodzią są budynki mieszkalne, gospodarcze, użyteczności publicznej i infrastruktury oraz drogowej a zwłaszcza obiektów wojskowych Bazy Lotnictwa Wojskowego w Dęblinie Powierzchnia chroniona wałami przeciwpowodziowymi wynosi ok. 10,8 km2."
+				}
+			],
+			"deadline": {
+				"date": "2026-12-17",
+				"time": "12:00:00"
+			},
+			"place": {
+				"cities": [],
+				"regions": ["PL814"]
+			},
+			"score": {
+				"value": 35,
+				"reason": {
+					"pl": "Przedmiot to rozbudowa wału przeciwpowodziowego, czyli zakres zbliżony do działalności biura, ale miejsce (PL814, lubelskie) leży poza jego województwami, a ogłoszenie opisuje głównie roboty budowlane i nie mówi wprost, czy projekt jest w zakresie zamówienia.",
+					"en": "The subject, extending a flood embankment, is close to the office's work, but the place (PL814, lubelskie) is outside its provinces, and the notice mainly describes construction and does not clearly say design is included."
+				},
+				"requirements": {
+					"pl": [],
+					"en": []
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "6cdadc18-1a37-47f2-bc7f-f5f0468b0a96",
+			"publicationNumber": "848059-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/848059-2026",
+			"title": "Odnawialne źródła energii w Gminie Gorzyce, Godów, Kornowac i Radlin - powtórka",
+			"buyers": ["Miasto Radlin"],
+			"description": "Przedmiotem zamówienia jest wykonanie dokumentacji projektowej oraz kompleksowe wykonanie zadania inwestycyjnego pn. „Odnawialne źródła energii w Gminie Gorzyce, Godów, Kornowac i Radlin - powtórka ” Zadanie polega na zaprojektowaniu i zrealizowaniu dostawy, montażu i uruchomieniu instalacji: fotowoltaicznych i magazynów energii w budynkach użyteczności publicznej na ternie Gminy Radlin.",
+			"categories": [
+				"09332000",
+				"09331200",
+				"31434000",
+				"44112410",
+				"45310000",
+				"45300000",
+				"45231000",
+				"45261215",
+				"45315700",
+				"71314100",
+				"71323100",
+				"71334000",
+				"71320000",
+				"42511110"
+			],
+			"lots": [
+				{
+					"title": "Część 1 zamówienia",
+					"description": "Przedmiotem zamówienia jest wykonanie dokumentacji projektowej oraz kompleksowe wykonanie zadania inwestycyjnego pn. „Odnawialne źródła energii w Gminie Gorzyce, Godów, Kornowac i Radlin- powtórka” Zadanie polega na zaprojektowaniu i zrealizowaniu dostawy, montażu i uruchomieniu instalacji: fotowoltaicznych i magazynów energii w budynkach użyteczności publicznej na ternie Gminy Radlin. Część 1: Instalacje fotowoltaiczne wraz z infrastrukturą dla budynków:  Budynek PSZOK w Radlinie - ul. Rymera 15, boczna, 44- 310 Radlin; Moc PV – min. 4,05 kWp, Magazyn energii – min. 5,0kWh,  Miejska Biblioteka Publiczna Filia nr 1, OSP - ul. Władysława Reymonta 7, 44-310 Radlin; Moc PV – min. 5,4 kWp  Miejska Biblioteka Publiczna - ul. Władysława Orkana 5, 44-310 Radlin; Moc PV – min. 4,05 kWp  Obiekt Sportowy „Sokolnia” - ul. Sokolska 6, 44- 310 Radlin; Moc PV – min. 18,0 kWp Magazyn energii – min. 5,0 kWh  Ośrodek Pomocy Społecznej w Radlinie - ul. Ludwika Solskiego 15, 44-310 Radlin; Moc PV – min. 10,35 kWp, Magazyn energii – min.5,0 kWh  Zakład Gospodarki Komunalnej - ul. Józefa Rymera 15, 44- 310 Radlin; Moc P V- min. 6,75 kWp, Magazyn energii – min. 5,0 kWh  Magazyn ZGK - ul. Rymera 15G, 44-310 Radlin; Moc PV – min. 6,3 kWp  Straż Miejska - ul. Mariacka 93, 44-310 Radlin; Moc PV – min. 13,05 kWp, Magazyn energii – min. 10,0 kWh Szczegółowy zakres prac do wykonania przez Wykonawcę opisany jest w PFU, który stanowi Załącznik nr 1 do SWZ oraz Projekcie umowy - Załączniku Nr 2.1 SWZ i jest integralną część SWZ."
+				},
+				{
+					"title": "Część 2 zamówienia",
+					"description": "Przedmiotem zamówienia jest wykonanie dokumentacji projektowej oraz kompleksowe wykonanie zadania inwestycyjnego pn. „Odnawialne źródła energii w Gminie Gorzyce, Godów, Kornowac i Radlin powtórka” Zadanie polega na zaprojektowaniu i zrealizowaniu dostawy, montażu i uruchomieniu instalacji: fotowoltaicznych i magazynów energii w budynkach użyteczności publicznej na ternie Gminy Radlin. Część 2: Instalacje fotowoltaiczne wraz z infrastrukturą dla budynków:  Przedszkole Publiczne Nr 3 Im. Akademii Wesołych Bajtli - ul. Mariacka 1, 44-310 Radlin; Moc PV – min. 35,1 kWp, Magazyn energii – min. 5,0 kWh,  Szkoła Podstawowa nr 1 im. A. Mickiewicza - ul. Kornela Makuszyńskiego 17, 44-310 Radlin; Moc PV – min. 49,95 kWp, Magazyn energii – min. 5,0 kWh  Szkoła Podstawowa nr 4 w Radlinie im. Gustawa Morcinka - ul. Wiosny Ludów 287, 44-310 Radlin; Moc PV – min. 28,35 kWp, Magazyn energii – min. 10,0 kWh  Urząd Miasta Radlin (Budynek C) – ul. Józefa Rymera 15, 44-310 Radlin; Moc PV – min. 30,15 kWp, Magazyn energii – min. 10,0 kWh,  MOK Radlin - ul. Mariacka 9, 44-310 Radlin; Moc PV- min. 30,15 kWp, Magazyn energii – min. 15,0 kWh Szczegółowy zakres prac do wykonania przez Wykonawcę opisany jest w PFU, który stanowi Załącznik nr 1 do SWZ oraz Projekcie umowy - Załączniku Nr 2.2 SWZ i jest integralną część SWZ."
+				},
+				{
+					"title": "Część 3 zamówienia",
+					"description": "Przedmiotem zamówienia jest wykonanie dokumentacji projektowej oraz kompleksowe wykonanie zadania inwestycyjnego pn. „Odnawialne źródła energii w Gminie Gorzyce, Godów, Kornowac i Radlin - powtórka” Zadanie polega na zaprojektowaniu i zrealizowaniu dostawy, montażu i uruchomieniu instalacji: fotowoltaicznych i magazynów energii w budynkach użyteczności publicznej na ternie Gminy Radlin. Część 3: Instalacje fotowoltaiczne oraz pompa ciepła wraz z infrastrukturą dla budynków:  MOSiR Radlin - ul. Wojciecha Korfantego 17, 44-310 Radlin; Moc PV – min. 80,1 kWp, Magazyn energii – min. 40,0 kWh, pompa ciepła min. 120 kW  Szkoła Podstawowa nr 3 im. Ziemi Radlińskiej w Radlinie oraz Przedszkole Publiczne nr 1 im. Gromadki Misia Uszatka w Radlinie – ul. Józefa Rymera 170, 44-310 Radlin; Moc PV – min. 100,35 kWp, Magazyn energii – min. 10,0 kWh  ZespółSzkolno-Sportowo-Artystyczny nr 2 im. KEN - ul. mjr. Piotra Rogozina Iw anowicza 55, 44-310 Radlin; Moc PV – min. 80,1 kWp, Magazyn energii – min. 10,0 kWh Szczegółowy zakres prac do wykonania przez Wykonawcę opisany jest w PFU, który stanowi Załącznik nr 1 do SWZ oraz Projekcie umowy - Załączniku Nr 2.3 SWZ i jest integralną część SWZ."
+				}
+			],
+			"deadline": {
+				"date": "2026-12-15",
+				"time": "10:00:00"
+			},
+			"place": {
+				"cities": ["Radlin"],
+				"regions": ["PL227"]
+			},
+			"score": {
+				"value": 30,
+				"reason": {
+					"pl": "Miejsce leży w województwie śląskim, a zamówienie obejmuje projekt i wykonanie, ale głównym przedmiotem są instalacje fotowoltaiczne z magazynami energii, a nie branże biura, i biuro bierze takie zamówienia tylko z partnerem budowlanym. Najlepiej pasuje część 3, choć zawiera również pompę ciepła, która też nie jest w zakresie biura.",
+					"en": "The place is in Silesia, a province the office works in, and the tender includes design and build. However, the main work is photovoltaic installations with energy storage, which is outside the office's fields, and the office takes design-and-build work only with a construction partner. Part 3 fits best, though it also includes a heat pump, which is also outside the office's scope."
+				},
+				"requirements": {
+					"pl": [
+						"Zaprojektowanie i wykonanie instalacji fotowoltaicznych z magazynami energii",
+						"Dostawa, montaż i uruchomienie instalacji",
+						"Zakres prac według PFU (załącznik nr 1 do SWZ)",
+						"Pompa ciepła o mocy min. 120 kW w części 3"
+					],
+					"en": [
+						"Design and build of photovoltaic installations with energy storage",
+						"Supply, installation and commissioning of the installations",
+						"Scope of work according to the PFU (annex 1 to the SWZ)",
+						"Heat pump of at least 120 kW in part 3"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "7185c6f9-5429-4385-a74c-3447dda41b87",
+			"publicationNumber": "852181-2026",
+			"publishedOn": "2026-12-08",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/852181-2026",
+			"title": "„Bieżąca konserwacja wałów przeciwpowodziowych na terenie Zarządu Zlewni w Kole – umowa ramowa na lata 2027 -2030”",
+			"buyers": ["Państwowe Gospodarstwo Wodne Wody Polskie"],
+			"description": "„Bieżąca konserwacja wałów przeciwpowodziowych na terenie Zarządu Zlewni w Kole – umowa ramowa na lata 2027 -2030” Przedmiotem zamówienia jest zawarcie umów ramowych na wykonanie bieżącej konserwacji (utrzymanie) wałów przeciwpowodziowych w celu utrzymania i poprawy ich sprawności technicznej. Zamówienie zostało podzielone na 5 części: • część 1 - NW Koło • część 2 - NW Turek • część 3 - NW Konin • część 4 - NW Września • część 5 - NW Środa Wlkp. Szczegółowy zakres i rodzaj prac przewidzianych do wykonania w ramach przedmiotu zamówienia dla poszczególnych części, z podaniem ich lokalizacji określa: • Opis przedmiotu zamówienia dla każdej części oraz formularze cenowe; • Szczegółowy opis przedmiotu zamówienia - osobno dla każdej z części (jako dokument pomocniczy i załącznik do OPZ) • Wzór umowy ramowej",
+			"categories": ["77310000", "90721800"],
+			"lots": [
+				{
+					"title": "Część 1 - NW Koło",
+					"description": "Zadanie zlokalizowane jest na terenie działalności Zarządu Zlewni w Kole w zlewni Nadzoru Wodnego Koło. Prace wykonywane będą na terenie powiatów konińskiego i kolskiego. Teren NW Koło wskazano w mapie dołączonej do niniejszego OPZ, ponadto granice Nadzoru Wodnego Koło wraz z lokalizacją wałów p-pow. i przebiegiem cieków dostępne są pod adresem internetowym https://wody.isok.gov.pl/imap_kzgw/?gpmap=gpSIGW. cd. w dokumentacji zamówienia"
+				},
+				{
+					"title": "Część 2 - NW Turek",
+					"description": "Zadanie zlokalizowane jest na terenie działalności Zarządu Zlewni w Kole w zlewni Nadzoru Wodnego Turek. Roboty wykonywane będą na lewostronnych wałach przeciwpowodziowych rzeki Warty od km 418,8 do 429,5 i od km 443,0 do 461,7 oraz wałach cofkowych Kanału Nowy Topiec w km od 0+000 do 4+500, na terenie powiatów tureckiego, konińskiego i kolskiego. Łączna długość wałów przeciwpowodziowych na terenie NW Turek wynosi 38,705 km. cd. w dokumentacji zamówienia"
+				},
+				{
+					"title": "Część 3 - NW Konin",
+					"description": "Dokumentację dotyczącą utrzymania wałów przeciwpowodziowych jako mienia Skarbu Państwa na terenie Nadzoru Wodnego Konin wykonano w celu poprawy ich sprawności technicznej. Do konserwacji przyjęto: 1. Wały przeciwpowodziowe rzeki Warty - 58,803 km 2. Wały przeciwpowodziowe cofkowe Czarnej Strugi Defet - 9,960 km 3. Wały przeciwpowodziowe cofkowe Strugi Grabienickiej - 6,200 km 4. Wały przeciwpowodziowe cofkowe Strugi Zarzewskiej - 8,616 km 5. Wały przeciwpowodziowe prawobrzeżny rzeki Powy - 1,023 km 6. Wały przeciwpowodziowe Kanału Powa Topiec - 1,060 km 7. Groble Kanału Grójeckiego - 2,400 km 8. Wały przeciwpowodziowe Kanału Ślesińskiego - 0,412 km 88,474 km Powyższe wały przeciwpowodziowe zlokalizowane są na terenie działalności Państwowego Gospodarstwa Wodnego Wody Polskie Zarządu Zlewni w Kole, Nadzoru Wodnego Konin. Wały przeciwpowodziowe znajdują się w Natura 2000, Dolina Środkowej Warty PLB300002, Ostoja nadwarciańska PLH300009 cd. w dokumentacji zamówienia"
+				},
+				{
+					"title": "Część 4 - NW Września",
+					"description": "Przedmiotem niniejszego zamówienia jest wykonanie bieżącej konserwacji (utrzymanie) wałów przeciwpowodziowych rzeki Warty oraz wału cofkowego rzeki Warty i Lutyni w latach 2027-2030, na terenie Nadzoru Wodnego Września. Usługi znajdujących się na terenie Nadzoru Wodnego we Wrześni polegających na: • Pierwsze koszenie:  wykoszenie porostów ręcznie ze skarp porost gęsty miękki,  wykoszenie porostów kosiarką na ciągniku skarpy, korona wału oraz skarpy ławeczki,  wykoszenie porostów ręcznie ze skarp porost gęsty miękki – rów przy stopie wału w Szczodrzejewie, • Drugie koszenie:  wykoszenie porostów ręcznie ze skarp porost gęsty miękki,  wykoszenie porostów kosiarką na ciągniku skarpy, korona wału oraz skarpy ławeczki,  wykoszenie porostów ręcznie ze skarp porost gęsty miękki – rów przy stopie wału w Szczodrzejewie,  oczyszczenie przepustów rurowych (19 szt.),  ręczne ścinanie i karczowanie krzaków średniej gęstości,  oczyszczenie z namułów ręcznie komory wylotowej - Przepompownia Komorze  zakup materiałów do uzupełnienia ubytków i rozścielenie go, ręczne formowanie nasypów z ziemi dowożonej samochodami samowyładowczymi na koronie wału punktowo oraz na ławeczce wału na odcinku Czeszewo - Orzechowo  humusowanie – W wyznaczonych w umowie cząstkowej odcinkach wałów, w zależności od potrzeb po uzgodnieniu z koordynatorem prac należy wykonać prace naprawcze na skarpie i ławeczce wału polegające na wyrównanie skarp, wykonanie rowków o głębokości 3-5 cm, aby humus nie zsuwał się po podłożu, zakupie i dostarczeniu ziemi urodzajnej, rozsypanie warstwy, zagęszczeniu, ubicie mechaniczne lub ręczne, wysiew traw oraz pielęgnacja poprzez systematyczne zraszanie wodą do czasu wzrostu. cd. w dokumentacji zamówienia"
+				},
+				{
+					"title": "Część 5 - NW Środa Wlkp.",
+					"description": "Zadanie zlokalizowane jest na terenie działalności Zarządu Zlewni w Kole - Nadzoru Wodnego Środa Wielkopolska. Prace wykonywane będą na terenie powiatu średzkiego. Teren Nadzoru Wodnego Środa Wielkopolska wraz z lokalizacja wałów i przebiegiem cieków dostępne są pod adresem internetowym https://wody.isok.gov.pl/imap_kzgw/?gpmap=gpSIGW. cd. w dokumentacji zamówienia"
+				}
+			],
+			"deadline": {
+				"date": "2027-01-11",
+				"time": "10:00:00"
+			},
+			"place": {
+				"cities": [],
+				"regions": ["PL414", "PL418"]
+			},
+			"score": {
+				"value": 12,
+				"reason": {
+					"pl": "Główna praca to bieżąca konserwacja wałów: koszenie, czyszczenie przepustów, karczowanie i naprawy skarp, a nie projektowanie, którego biuro się podejmuje. Wszystkie części leżą w Wielkopolsce (PL41), poza województwami biura.",
+					"en": "The main work is routine maintenance of embankments: mowing, clearing culverts, removing scrub and repairing slopes, not design, which is what the office does. All lots lie in Wielkopolska (PL41), outside the office's provinces."
+				},
+				"requirements": {
+					"pl": [
+						"Wykonanie bieżącej konserwacji wałów przeciwpowodziowych",
+						"Koszenie i karczowanie roślinności na skarpach i koronie wału",
+						"Czyszczenie przepustów i komór wylotowych",
+						"Prace naprawcze skarp z humusowaniem i nasiewem traw",
+						"Umowa ramowa na lata 2027-2030"
+					],
+					"en": [
+						"Routine maintenance of flood embankments",
+						"Mowing and clearing vegetation on slopes and embankment crowns",
+						"Cleaning culverts and outlet chambers",
+						"Slope repair work with topsoil and grass seeding",
+						"Framework agreement for 2027-2030"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "73003a28-7bee-4296-bcea-342d3942cbf1",
+			"publicationNumber": "850061-2026",
+			"publishedOn": "2026-12-07",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/850061-2026",
+			"title": "Monitoring przedmiotów ochrony w obszarach Natura 2000 w ramach projektu FEnIKS, w podziale na części",
+			"buyers": ["Regionalna Dyrekcja Ochrony Środowiska w Katowicach"],
+			"description": "Monitoring przedmiotów ochrony w obszarach Natura 2000 w ramach projektu FEnIKS, w podziale na części Część 1: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 – jaskinie i nietoperze Część 2: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 - siedliska przyrodnicze i mszaki",
+			"categories": ["90711500", "90710000"],
+			"lots": [
+				{
+					"title": "Część 1: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 – jaskinie i nietoperze",
+					"description": "Przedmiotem zamówienia jest wykonanie ekspertyzy pn. „Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 – jaskinie i nietoperze”. Szczegółowy zakres przedmiotu zamówienia określa Załącznik nr 1.1 do SWZ – Opis Przedmiotu Zamówienia (OPZ). Pozostałe warunki dotyczące realizacji zamówienia zostały określone w Projektowanych postanowieniach umowy (PPU), stanowiących Załącznik nr 2.1 do SWZ. Wymagania związane z realizacją zamówienia w zakresie zatrudnienia przez Wykonawcę lub podwykonawcę na podstawie stosunku pracy osób wykonujących wskazane przez Zamawiającego czynności w zakresie realizacji zamówienia, jeżeli wykonanie tych czynności polega na wykonywaniu pracy w sposób określony w art. 22 § 1 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy (t.j. Dz. U. z 2026 r. poz. 1245): Zamawiający nie określa żadnych wymagań."
+				},
+				{
+					"title": "Część 2: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 - siedliska przyrodnicze i mszaki",
+					"description": "Przedmiotem zamówienia jest wykonanie ekspertyzy pn.: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 - siedliska przyrodnicze i mszaki Szczegółowy zakres przedmiotu zamówienia określa Załącznik nr 1.2 do SWZ – Opis Przedmiotu Zamówienia (OPZ). Pozostałe warunki dotyczące realizacji zamówienia zostały określone w Projektowanych postanowieniach umowy (PPU), stanowiących Załącznik nr 2.2 do SWZ. Wymagania związane z realizacją zamówienia w zakresie zatrudnienia przez Wykonawcę lub podwykonawcę na podstawie stosunku pracy osób wykonujących wskazane przez Zamawiającego czynności w zakresie realizacji zamówienia, jeżeli wykonanie tych czynności polega na wykonywaniu pracy w sposób określony w art. 22 § 1 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy (t.j. Dz. U. z 2026 r. poz. 1245): Zamawiający nie określa żadnych wymagań."
+				}
+			],
+			"deadline": {
+				"date": "2027-01-08",
+				"time": "09:00:00"
+			},
+			"place": {
+				"cities": [],
+				"regions": ["PL22A"]
+			},
+			"score": {
+				"value": 8,
+				"reason": {
+					"pl": "Zamówienie dotyczy ekspertyz monitoringu przyrodniczego (nietoperze, jaskinie, siedliska, mszaki) w obszarze Natura 2000, czyli badań przyrodniczych, których biuro nie wykonuje. Lokalizacja (PL22A, śląskie) jest w zakresie, ale brak projektowania. Opis jest krótki, więc ocena opiera się na samym tytule i opisie części.",
+					"en": "The work is nature-monitoring expertise (bats, caves, habitats, mosses) in a Natura 2000 area, which is a nature survey the office does not do. The location (PL22A, śląskie) is within its provinces, but there is no design work. The notice is brief, so this rating rests on the title and lot descriptions."
+				},
+				"requirements": {
+					"pl": [
+						"Wykonanie ekspertyzy monitoringu przyrodniczego: jaskinie i nietoperze (część 1)",
+						"Wykonanie ekspertyzy monitoringu przyrodniczego: siedliska przyrodnicze i mszaki (część 2)"
+					],
+					"en": [
+						"Prepare an expert report on nature monitoring: caves and bats (lot 1)",
+						"Prepare an expert report on nature monitoring: habitats and mosses (lot 2)"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "eab2ace1-8bc3-4374-ae24-07b6d8abe311",
+			"publicationNumber": "853159-2026",
+			"publishedOn": "2026-12-08",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/853159-2026",
+			"title": "Działania inwestycyjne w zakresie budowy infrastruktury Klastra Energii Powiatu Sandomierskiego – projekt demonstracyjny: instalacje fotowoltaiczne, magazyny energii oraz instalacja wodorowa.",
+			"buyers": [
+				"Powiat Sandomierski",
+				"Gmina Dwikozy",
+				"Gmina Klimontów",
+				"Gmina Koprzywnica",
+				"Gmina Łoniów",
+				"Gmina Samborzec",
+				"Gmina Sandomierz",
+				"Gmina Wilczyce",
+				"Gmina Zawichost"
+			],
+			"description": "Przedmiotem zamówienia jest zaprojektowanie, uzyskanie niezbędnych pozwoleń, dostawa, montaż oraz uruchomienie instalacji na terenie powiatu sandomierskiego w ramach projektu pn. „Działania inwestycyjne w zakresie budowy infrastruktury Klastra Energii Powiatu Sandomierskiego – projekt demonstracyjny”. Zamówienie zostało podzielone na dwie części: Część 1 – zaprojektowanie, dostawa, montaż oraz uruchomienie 947 instalacji fotowoltaicznych i 868 magazynów energii elektrycznej na terenie powiatu sandomierskiego, dla Powiatu Sandomierskiego oraz ośmiu gmin partnerskich. Część 2 – zaprojektowanie, dostawa, montaż oraz uruchomienie jednej demonstracyjnej instalacji magazynowania energii wykorzystującej technologię wodorową dla Powiatu Sandomierskiego. Szczegółowy zakres i wymagania dotyczące części 1 określa załącznik nr 1.1 do SWZ, a części 2 – załącznik nr 1.2 do SWZ, wraz z pozostałymi dokumentami zamówienia.",
+			"categories": [
+				"09331200",
+				"44611100",
+				"09332000",
+				"44112110",
+				"45111200",
+				"45231000",
+				"45261215",
+				"45300000",
+				"45310000",
+				"45311100",
+				"45312310",
+				"45315300",
+				"45315600",
+				"45315700",
+				"45320000",
+				"45400000",
+				"71220000",
+				"71323100",
+				"71320000",
+				"51112000",
+				"31422000",
+				"31440000",
+				"31430000",
+				"31700000",
+				"31600000",
+				"31200000",
+				"45000000",
+				"45200000",
+				"45220000",
+				"45311000",
+				"45317000",
+				"71334000",
+				"42900000",
+				"44610000",
+				"31682210",
+				"38424000"
+			],
+			"lots": [
+				{
+					"title": "Część 1 – Zaprojektowanie, dostawa, montaż oraz uruchomienie instalacji fotowoltaicznych i magazynów energii na terenie Powiatu Sandomierskiego",
+					"description": "Przedmiotem części 1 zamówienia jest zaprojektowanie, uzyskanie niezbędnych pozwoleń, dostawa, montaż oraz uruchomienie 947 instalacji fotowoltaicznych i 868 magazynów energii na terenie Powiatu Sandomierskiego, w budynkach mieszkalnych i budynkach użyteczności publicznej, w ramach projektu „Działania inwestycyjne w zakresie budowy infrastruktury Klastra Energii Powiatu Sandomierskiego – projekt demonstracyjny”. Zakres dla poszczególnych Zamawiających obejmuje: 1. Gmina Dwikozy – 161 instalacji fotowoltaicznych i 116 magazynów energii. 2. Miasto i Gmina Klimontów – 157 instalacji fotowoltaicznych i 157 magazynów energii. 3. Miasto i Gmina Koprzywnica – 115 instalacji fotowoltaicznych i 98 magazynów energii. 4. Gmina Łoniów – 7 instalacji fotowoltaicznych. 5. Powiat Sandomierski – 13 instalacji fotowoltaicznych i 13 magazynów energii. 6. Gmina Samborzec – 241 instalacji fotowoltaicznych i 245 magazynów energii. 7. Gmina Sandomierz – 101 instalacji fotowoltaicznych i 85 magazynów energii. 8. Gmina Wilczyce – 108 instalacji fotowoltaicznych i 110 magazynów energii. 9. Gmina Zawichost – 44 instalacje fotowoltaiczne i 44 magazyny energii. Zakres zamówienia obejmuje w szczególności opracowanie dokumentacji projektowej wraz z niezbędną inwentaryzacją, badaniami i uzgodnieniami, uzyskanie wymaganych decyzji, pozwoleń i dokonanie zgłoszeń, wykonanie dostaw i prac montażowych, podłączenie instalacji, wykonanie prób, pomiarów, rozruchu i uruchomienia, opracowanie instrukcji obsługi, przeszkolenie użytkowników, zgłoszenie instalacji fotowoltaicznych operatorowi systemu dystrybucyjnego oraz przygotowanie i przekazanie dokumentacji powykonawczej. Konfiguracje, lokalizacje i moce urządzeń określają PFU zawarte w Załączniku nr 1.1 do SWZ oraz karty poszczególnych Zamawiających w Formularzu cenowym stanowiącym Załącznik nr 3.1 do SWZ. PFU i załączniki techniczne należy czytać łącznie z Załącznikiem nr 12 do SWZ „Aktualizacja postanowień PFU i dokumentacji technicznej fotowoltaiki i magazynów energii”. Szczegółowy zakres i warunki realizacji określają SWZ, wskazane załączniki oraz projekt umowy stanowiący Załącznik nr 2.1 do SWZ."
+				},
+				{
+					"title": "Zaprojektowanie, dostawa, montaż, integracja oraz uruchomienie demonstracyjnej instalacji magazynowania energii wykorzystującej technologię wodorową",
+					"description": "Przedmiotem części 2 zamówienia jest zaprojektowanie, dostawa, montaż, integracja oraz uruchomienie jednej demonstracyjnej instalacji magazynowania energii wykorzystującej technologię wodorową dla Powiatu Sandomierskiego, o pojemności użytkowej minimum 40 kWh po stronie AC, wraz z infrastrukturą towarzyszącą, w ramach projektu „Działania inwestycyjne w zakresie budowy infrastruktury Klastra Energii Powiatu Sandomierskiego – projekt demonstracyjny”. Zakres zamówienia obejmuje w szczególności opracowanie dokumentacji projektowej wraz z niezbędną inwentaryzacją, badaniami i uzgodnieniami, uzyskanie wymaganych decyzji, pozwoleń i dokonanie zgłoszeń, przygotowanie i uzgodnienie dokumentacji przyłączenia instalacji do sieci operatora systemu dystrybucyjnego, dostawę urządzeń i wykonanie prac budowlano-montażowych oraz instalacyjnych, integrację urządzeń, wykonanie prób, pomiarów, rozruchu i uruchomienia kompletnego systemu, opracowanie instrukcji obsługi, przeszkolenie użytkowników oraz przygotowanie i przekazanie dokumentacji powykonawczej. Szczegółowy zakres i warunki realizacji określają SWZ, Program Funkcjonalno-Użytkowy wraz z załącznikami stanowiący Załącznik nr 1.2 do SWZ, Formularz cenowy stanowiący Załącznik nr 3.2 do SWZ oraz projekt umowy stanowiący Załącznik nr 2.2 do SWZ."
+				}
+			],
+			"deadline": {
+				"date": "2027-01-11",
+				"time": "10:00:00"
+			},
+			"place": {
+				"cities": [],
+				"regions": ["PL722"]
+			},
+			"score": {
+				"value": 5,
+				"reason": {
+					"pl": "Główna część zamówienia to dostawa i montaż instalacji fotowoltaicznych, magazynów energii i wodorowego magazynu energii, a nie projektowanie w dziedzinie wodnej, którą biuro prowadzi. Miejsce realizacji (PL722, powiat sandomierski) leży w województwie świętokrzyskim, poza prowadzonymi przez biuro województwami.",
+					"en": "The main work is supply and installation of photovoltaic systems, energy storage and a hydrogen storage unit, not design in the water field the office works in. The location (PL722, Sandomierz county) is in świętokrzyskie province, outside the provinces the office works in."
+				},
+				"requirements": {
+					"pl": [
+						"Zaprojektowanie instalacji i uzyskanie pozwoleń",
+						"Dostawa i montaż paneli fotowoltaicznych oraz magazynów energii",
+						"Przyłączenie instalacji do sieci operatora systemu dystrybucyjnego",
+						"Uruchomienie, próby i przeszkolenie użytkowników",
+						"Dokumentacja powykonawcza i instrukcje obsługi"
+					],
+					"en": [
+						"Design of installations and obtaining permits",
+						"Supply and installation of photovoltaic panels and energy storage",
+						"Connection of installations to the distribution system operator's network",
+						"Commissioning, tests and training of users",
+						"As-built documentation and operating instructions"
+					]
+				},
+				"model": "claude-haiku-5-5",
+				"version": 1
+			}
+		},
+		{
+			"id": "e80d19f3-b126-4c28-ae64-53eeb4488471",
+			"publicationNumber": "833803-2026",
+			"publishedOn": "2026-12-01",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/833803-2026",
+			"title": "Montaż instalacji OZE w budynkach użyteczności publicznej w Gliwicach",
+			"buyers": ["Gliwicki Ośrodek Sportu"],
+			"description": "Przedmiotem zamówienia jest zaprojektowanie, dostawa, montaż oraz uruchomienie instalacji fotowoltaicznej dla Gliwickiego Ośrodka Sportu na wybranych lokalizacjach. Część I - Pływalnia Olimpijczyk, 44-100 Gliwice ul. Oriona 120 Część II - Pływalnia Mewa, 44-100 Gliwice ul. Sikornik 34 Część III - Pływalnia Delfin, 44-100 Gliwice ul. Warszawska 35 Część IV - Pływalnia Neptun, 44-199 Gliwice ul. Dzionkarzy 29 Szczegółowy opis przedmiotu zamówienia zawiera Program Funkcjonalno-Użytkowy dla każdej części oraz wzór umowy.",
+			"categories": ["09331200", "71320000", "45000000", "45200000", "45311200"],
+			"lots": [
+				{
+					"title": "Część I - Pływalnia Olimpijczyk, 44-100 Gliwice ul. Oriona 120",
+					"description": "Przedmiotem zamówienia jest zaprojektowanie, dostawa, montaż oraz uruchomienie instalacji fotowoltaicznej dla Gliwickiego Ośrodka Sportu na wybranych lokalizacjach."
+				},
+				{
+					"title": "Część II - Pływalnia Mewa, 44-100 Gliwice ul. Sikornik 34",
+					"description": "Przedmiotem zamówienia jest zaprojektowanie, dostawa, montaż oraz uruchomienie instalacji fotowoltaicznej dla Gliwickiego Ośrodka Sportu na wybranych lokalizacjach."
+				},
+				{
+					"title": "Część III - Pływalnia Delfin, 44-100 Gliwice ul. Warszawska 35",
+					"description": "Przedmiotem zamówienia jest zaprojektowanie, dostawa, montaż oraz uruchomienie instalacji fotowoltaicznej dla Gliwickiego Ośrodka Sportu na wybranych lokalizacjach."
+				},
+				{
+					"title": "Część IV - Pływalnia Neptun, 44-199 Gliwice ul. Dzionkarzy 29",
+					"description": "Przedmiotem zamówienia jest zaprojektowanie, dostawa, montaż oraz uruchomienie instalacji fotowoltaicznej dla Gliwickiego Ośrodka Sportu na wybranych lokalizacjach."
+				}
+			],
+			"deadline": {
+				"date": "2026-12-14",
+				"time": "09:00:00"
+			},
+			"place": {
+				"cities": ["Gliwice"],
+				"regions": ["PL229"]
+			}
+		},
+		{
+			"id": "72be59f0-8d85-4c3f-8552-43a5087ac25d",
+			"publicationNumber": "752204-2026",
+			"publishedOn": "2026-10-29",
+			"link": "https://ted.europa.eu/pl/notice/-/detail/752204-2026",
+			"title": "Wykonanie dokumentacji projektowej dla zadania: Rozbiórka istniejących i budowa nowych wiaduktów w ciągu drogi ekspresowej S86 nad ul. Borki w miejscowości Katowice",
+			"buyers": ["Generalna Dyrekcja Dróg Krajowych i Autostrad"],
+			"description": "Przedmiotem zamówienia jest usługa polegająca na wykonaniu dokumentacji projektowej dla zadania: „Rozbiórka istniejących i budowa nowych wiaduktów w ciągu drogi ekspresowej S86 nad ul. Borki w miejscowości Katowice. Przedmiot zamówienia obejmuje: a) Opracowanie dokumentacji projektowej oraz uzyskanie potrzebnych decyzji administracyjnych, dla realizacji zadania pn.: „Rozbiórka istniejących i budowa nowych wiaduktów w ciągu drogi ekspresowej S86 nad ul. Borki w miejscowości Katowice” zgodnie z wymaganiami określonymi przedmiotem zamówienia, umowie i tabeli elementów rozliczeniowych (TER) wraz z wszystkimi niezbędnymi opracowaniami, materiałami, uzgodnieniami i czynnościami koniecznymi do wykonania tej dokumentacji i przygotowania zadania (Etap I, II, III, IV); b) opracowanie odpowiedzi na zapytania Wykonawców dotyczące dokumentacji projektowej w trakcie postępowania o udzielenie zamówienia publicznego na roboty i/lub przygotowanie zmian w dokumentacji przetargowej (Etap V); c) pełnienie nadzoru autorskiego nad wykonaniem robót w okresie ich realizacji oraz rękojmi /gwarancji (Etap VI).",
+			"categories": ["71320000"],
+			"lots": [
+				{
+					"title": "Wykonanie dokumentacji projektowej dla zadania: „Rozbiórka istniejących i budowa nowych wiaduktów w ciągu drogi ekspresowej S86 nad ul. Borki w miejscowości Katowice”",
+					"description": "Przedmiotem zamówienia jest usługa polegająca na wykonaniu dokumentacji projektowej dla zadania: „Rozbiórka istniejących i budowa nowych wiaduktów w ciągu drogi ekspresowej S86 nad ul. Borki w miejscowości Katowice. Przedmiot zamówienia obejmuje: a) Opracowanie dokumentacji projektowej oraz uzyskanie potrzebnych decyzji administracyjnych, dla realizacji zadania pn.: „Rozbiórka istniejących i budowa nowych wiaduktów w ciągu drogi ekspresowej S86 nad ul. Borki w miejscowości Katowice” zgodnie z wymaganiami określonymi przedmiotem zamówienia, umowie i tabeli elementów rozliczeniowych (TER) wraz z wszystkimi niezbędnymi opracowaniami, materiałami, uzgodnieniami i czynnościami koniecznymi do wykonania tej dokumentacji i przygotowania zadania (Etap I, II, III, IV); b) opracowanie odpowiedzi na zapytania Wykonawców dotyczące dokumentacji projektowej w trakcie postępowania o udzielenie zamówienia publicznego na roboty i/lub przygotowanie zmian w dokumentacji przetargowej (Etap V); c) pełnienie nadzoru autorskiego nad wykonaniem robót w okresie ich realizacji oraz rękojmi /gwarancji (Etap VI)."
+				}
+			],
+			"deadline": {
+				"date": "2026-12-03",
+				"time": "10:00:00"
+			},
+			"place": {
+				"cities": ["Katowice"],
+				"regions": ["PL22A"]
+			}
+		}
+	]
+}
