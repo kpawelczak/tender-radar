@@ -84,6 +84,7 @@ export async function serveTenders(page: Page): Promise<void> {
 }
 
 export async function failToServeTenders(page: Page): Promise<void> {
+	await page.clock.setFixedTime(NOW);
 	await page.route(TENDERS_URL, (route) => route.fulfill({ status: 500 }));
 }
 
