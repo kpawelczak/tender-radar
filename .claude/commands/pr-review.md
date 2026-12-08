@@ -106,9 +106,12 @@ Only when the PR touches `*.spec.ts` or `apps/web-e2e/**`. Read `docs/unit-tests
 - a call to a component's method where a user would click or type;
 - an element found by a CSS class, an id or its position instead of `data-testid`;
 - a test that depends on today's date;
-- in Playwright: a locator in a test that belongs in a page or component class, an assertion inside such a class, a fixed wait, `networkidle`, or a value read first and compared afterwards.
+- in Playwright: a locator in a test that belongs in a page or component class, an assertion inside such a class, a fixed wait, `networkidle`, or a value read first and compared afterwards;
+- a new Playwright test in a PR that also changes the web app. It belongs in its own issue and PR. Updating an existing test that the change breaks is fine.
 
 Detect: ``git diff origin/<base>...HEAD -- '*.spec.ts' 'apps/web-e2e' | grep -nE "^\+.*((it|test)\(['\"\`]should|waitForTimeout|networkidle|expect\(await |new Date\(\)|Date\.now\(\))"``
+
+Detect a new Playwright test next to a change of the app: `git diff --name-only origin/<base>...HEAD -- apps/web/src libs/web libs/styles` lists files, and `git diff origin/<base>...HEAD -- apps/web-e2e | grep -nE "^\+\s*test\("` finds new tests.
 
 <!--
 Adding a check: append a `### S<n>: <name>` section above this comment.
