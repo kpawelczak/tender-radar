@@ -99,7 +99,7 @@ Automated tests never call TED, Claude or AWS.
 | Marks are kept in the browser | No account is needed |
 | The browser filters and sorts the list | Marks exist only in the browser, and without the long texts the whole list is small enough to load at once |
 | Filters and sorting live in the URL | A view can be shared, and survives a reload |
-| The build renders the Polish pages without tenders | The header and the filters are on screen before the scripts load. The tenders change every day, so the browser still loads them, and every tender's address gets the same empty details page. English is there to show the app to others, so the browser renders it |
+| The build renders the Polish pages without tenders | The header and the filters are on screen before the scripts load. The tenders change every day, so the browser still loads them, and every tender's address gets the same empty details page. English is there to show the app to others, so the browser renders it. `docs/ssg.md` has the details |
 | CSS shows what differs between the themes | Every visitor gets the same HTML, and only a script in the browser knows the theme |
 | A rule in CloudFront picks the HTML file for a page's address | Only the addresses of the pages are rewritten. An error page for the whole site would also replace the 404 responses of the API. The server for the Playwright tests runs the same file, `apps/web/hosting/app-pages.js` |
 | Polish is at `/`, and English under `/en/` | The office is Polish, and English is there to show the app to others. The address decides the language, so no choice has to be saved |

@@ -34,7 +34,7 @@ State lives in signals:
 - Filters and sorting live in the URL. The page reads them from the query parameters and changes them by navigating.
 - A failed request shows an error and keeps the last data on screen.
 
-The build also renders the Polish pages, in Node.js and without tenders. Code that runs while a page is created can't rely on `localStorage` or other browser APIs. The first render in the browser has to have the same elements as the build's. What can't work before the app starts checks `IS_SERVER`.
+The build also renders the Polish pages, in Node.js and without tenders. Code that runs while a page is created can't rely on `localStorage` or other browser APIs. The first render in the browser has to have the same elements as the build's. What can't work before the app starts checks `IS_SERVER`. `docs/ssg.md` explains how it works and why.
 
 ## Languages
 
