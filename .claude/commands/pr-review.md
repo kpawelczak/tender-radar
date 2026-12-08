@@ -1,5 +1,5 @@
 ---
-description: Review a PR's structure, meaning where code lives, what it reuses, layering, config in code, docs and contracts kept in step, signals, feature file roles and `tr-*` styling. Then fix comments that restate the code and literal codes that should be enums, one commit each. Doesn't look for bugs.
+description: Review a PR's structure, meaning where code lives, what it reuses, layering, config in code, docs and contracts kept in step, signals, feature file roles, `tr-*` styling and tests. Then fix comments that restate the code and literal codes that should be enums, one commit each. Doesn't look for bugs.
 argument-hint: "[PR number], or omit to review the current branch"
 disable-model-invocation: true
 ---
@@ -95,6 +95,18 @@ Only when the PR touches templates or styles. Read `.claude/commands/style-guide
 
 Don't flag what the guide leaves to component CSS. Only report here: the review doesn't add classes itself.
 
+### S10: Tests follow the guides
+Only when the PR touches `*.spec.ts` or `apps/web-e2e/**`. Read `docs/unit-tests.md` or `docs/playwright-tests.md` first. Flag in the added lines:
+- a name that starts with "should", names a method, or doesn't read as a sentence with its `describe`;
+- more than two levels of `describe`;
+- a test whose result depends on values set in `beforeEach`;
+- a call to a component's method where a user would click or type;
+- an element found by a CSS class, an id or its position instead of `data-testid`;
+- a test that depends on today's date;
+- in Playwright: a locator in a test that belongs in a page or component class, an assertion inside such a class, a fixed wait, `networkidle`, or a value read first and compared afterwards.
+
+Detect: ``git diff origin/<base>...HEAD -- '*.spec.ts' 'apps/web-e2e' | grep -nE "^\+.*((it|test)\(['\"\`]should|waitForTimeout|networkidle|expect\(await |new Date\(\)|Date\.now\(\))"``
+
 <!--
 Adding a check: append a `### S<n>: <name>` section above this comment.
 Say what to flag, where it belongs instead, and how to detect it.
@@ -148,6 +160,7 @@ S6 Shapes without a name: 1 smell
 S7 Signals: pass
 S8 Feature files: pass
 S9 Styling: pass
+S10 Tests: pass
 F1 Comments: 5 removed, 1 trimmed (commit 1a2b3c4, not pushed)
 F2 Enums: 1 set converted, 6 literals replaced (commit 5d6e7f8, not pushed; <checks run and result>)
 ```

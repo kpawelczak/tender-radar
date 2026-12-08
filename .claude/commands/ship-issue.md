@@ -26,13 +26,14 @@ Run the five stages in order without stopping between them. Stop and ask only wh
 
 ### Implement
 - Read the issue and its comments fully. The acceptance criteria are what "done" means. If they leave a real design choice open, ask once before writing code.
-- Follow `CLAUDE.md`. Before styling a component, read `.claude/commands/style-guide.md` and follow it, including adding the classes that are missing. Read the files around the change before writing it.
+- Follow `CLAUDE.md`. Before styling a component, read `.claude/commands/style-guide.md` and follow it, including adding the classes that are missing. Before writing or changing a test, read `docs/unit-tests.md` or `docs/playwright-tests.md` and follow it. Read the files around the change before writing it.
 - Keep the change scoped to the issue. Anything adjacent worth fixing goes in the PR body as a follow-up, not into the diff.
 - Update the docs that describe what you rename, move or remove. If the change alters the layout or an import rule, update `docs/architecture.md` with the reason in the same PR.
 - Don't write new unit tests unless the issue asks for them. Existing tests still have to pass: update the ones the change legitimately breaks. Stage 5 settles the rest.
 
 ### Verify
 - `npx nx affected -t lint test build --base=origin/<base>`. `build` also type-checks the code and templates it compiles.
+- `npm run format:check`, and `npx nx affected -t e2e --base=origin/<base>`. CI runs both. If Playwright's browser isn't installed, ask before downloading it, or say in the PR body that only CI ran these tests.
 - If the change is visible in the web app, look at it there: at desktop and phone width, in the dark and the light theme, next to the images in `docs/mockups/`.
 - If you change dependencies, check that a clean `npm ci` works in a scratch copy. An old `node_modules` can hide a missing package.
 - Fix failures before moving on. Don't open a PR on a red build. If something was already failing on `<base>`, show that it was, and say so in the PR body.
