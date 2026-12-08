@@ -1,0 +1,9 @@
+.tr-container {
+	max-width: 80rem;
+	margin-inline: auto;
+	padding-inline: 3rem;
+
+	@media (max-width: 1024px) {
+		padding-inline: 1rem;
+	}
+}

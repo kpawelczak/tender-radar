@@ -1,2 +1,24 @@
+@use 'theme';
+@use 'base';
+
+/* Shared elements come before the utilities, so a utility can override them. */
+@use 'button';
+@use 'container';
+@use 'field';
+
+@use 'background';
+@use 'border';
+@use 'color';
+@use 'display';
+@use 'flex';
 @use 'font-size';
+@use 'font-weight';
+@use 'gap';
+@use 'line-clamp';
+@use 'line-height';
+@use 'margin';
+@use 'overflow';
 @use 'padding';
+@use 'rounded';
+@use 'screen-reader';
+@use 'text';

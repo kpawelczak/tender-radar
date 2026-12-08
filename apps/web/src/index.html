@@ -6,6 +6,22 @@
 		<base href="/" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="data:," />
+		<script>
+			// Picks the theme before the first paint, so the other one never flashes.
+			// ThemeRepository saves the visitor's choice under the same key.
+			(() => {
+				let theme = null;
+				try {
+					theme = localStorage.getItem('theme');
+				} catch {
+					// Storage is blocked, so there is no saved choice.
+				}
+				if (theme !== 'dark' && theme !== 'light') {
+					theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+				}
+				document.documentElement.dataset.theme = theme;
+			})();
+		</script>
 	</head>
 	<body>
 		<tr-root></tr-root>
