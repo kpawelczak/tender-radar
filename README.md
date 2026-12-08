@@ -2,7 +2,7 @@
 
 Helps a small environmental engineering office find the public tenders worth its time. Every working day it collects new Polish notices from [TED](https://ted.europa.eu), the EU's public procurement journal. Claude scores how well each one fits the office, and a web app shows the ranked list.
 
-**[Open the live app](https://d1s5mhfw64dgvc.cloudfront.net/en/)** (also [in Polish](https://d1s5mhfw64dgvc.cloudfront.net/))
+**[Open the live app](https://przetargio.pages.dev/en/)** (also [in Polish](https://przetargio.pages.dev/))
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/list-dark.png">
@@ -46,51 +46,15 @@ Both found all 10 good fits. Where it fails:
 
 ## Run it locally
 
-You need Git and the Node.js version in [.nvmrc](.nvmrc). You don't need an AWS account, and only scoring needs an API key.
-
-1. Get the code and install the packages:
-
-   ```
-   git clone https://github.com/kpawelczak/tender-radar.git
-   cd tender-radar
-   npm ci
-   ```
-
-2. Copy the example settings. They work as they are:
-
-   ```
-   cp .env.example .env
-   ```
-
-3. Fetch the current tenders from TED. This is free, and saves them in `data/tenders.json`:
-
-   ```
-   npm run fetch-tenders
-   ```
-
-4. Start the app in English, and open http://localhost:4200:
-
-   ```
-   npm start -- --configuration=english
-   ```
-
-   `npm start` alone serves it in Polish. The language switch works only in the production build.
-
-The tenders say "Not scored yet" until you score them. **Scoring costs money:** put a key from the [Claude Console](https://platform.claude.com) in `.env` as `ANTHROPIC_API_KEY`, then run:
+Clone the repository, install the Node.js version in [.nvmrc](.nvmrc), and run:
 
 ```
-npm run score-tenders
+npm run start:dev
 ```
 
-One run makes at most 50 calls, newest tenders first, which costs about $0.04 with Haiku 5.5. `SCORING_MAX_CALLS` changes the limit. Reload the page to see the scores.
+It installs the packages if they are missing, and opens the app in English at http://localhost:4200, with example tenders. They are real notices with the scores that Claude gave them, and their dates are moved so that most are still open. You need no settings, keys or accounts.
 
-To check a change:
-
-```
-npx nx run-many -t lint test build
-```
-
-[CLAUDE.md](CLAUDE.md) has the other checks and the conventions, and [docs/deployment.md](docs/deployment.md) has the steps to deploy to AWS.
+[CLAUDE.md](CLAUDE.md) has the other commands, the checks and the conventions, and [docs/deployment.md](docs/deployment.md) has the steps to deploy to AWS.
 
 ## Data and limits
 
