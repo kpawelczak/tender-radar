@@ -6,8 +6,6 @@ import { Language, LANGUAGE_PATHS } from './language';
 
 export class TenderListPage {
 	readonly document: Locator;
-	/** Empty until the app starts. */
-	readonly app: Locator;
 	readonly background: Locator;
 	readonly header: Header;
 	readonly filters: TenderFilters;
@@ -22,7 +20,6 @@ export class TenderListPage {
 	constructor(private readonly page: Page) {
 		const root = page.locator('tr-tender-list-page');
 		this.document = page.locator('html');
-		this.app = page.locator('tr-root');
 		this.background = page.locator('body');
 		this.header = new Header(page.locator('tr-header'));
 		this.filters = new TenderFilters(root.locator('tr-tender-filters'));

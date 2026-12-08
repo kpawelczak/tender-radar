@@ -1,10 +1,12 @@
 import {
 	ChangeDetectionStrategy,
 	Component,
+	inject,
 	input,
 	output,
 	ViewEncapsulation,
 } from '@angular/core';
+import { IS_SERVER } from '@tender-radar/web/core';
 import { MARK_OPTIONS, SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 
 @Component({
@@ -17,6 +19,7 @@ import { MARK_OPTIONS, SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-
 			role="search"
 			aria-label="Filter the tenders"
 			i18n-aria-label
+			[attr.inert]="isServer ? '' : null"
 		>
 			<label class="wide tr-d-grid tr-gap-2">
 				<span class="tr-text-sm" i18n>Search</span>
@@ -110,6 +113,7 @@ export class TenderFiltersComponent {
 	readonly filters = input.required<TenderFilters>();
 	readonly changed = output<Partial<TenderFilters>>();
 
+	protected readonly isServer = inject(IS_SERVER);
 	protected readonly scoreStep = SCORE_STEP;
 	protected readonly markOptions = MARK_OPTIONS;
 	protected readonly sortOptions = SORT_OPTIONS;

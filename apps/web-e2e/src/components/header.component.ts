@@ -1,8 +1,8 @@
 import { Locator } from '@playwright/test';
 
 export class Header {
+	readonly themeSwitch: Locator;
 	private readonly languageSwitch: Locator;
-	private readonly themeSwitch: Locator;
 
 	constructor(root: Locator) {
 		this.languageSwitch = root.getByTestId('language-switch');

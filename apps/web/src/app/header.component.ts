@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { ThemeIconComponent } from '@tender-radar/web/components';
-import { LANGUAGE, Language, Theme, ThemeRepository } from '@tender-radar/web/core';
+import { IS_SERVER, LANGUAGE, Language, Theme, ThemeRepository } from '@tender-radar/web/core';
 import { filter, map } from 'rxjs';
 
 /** Each language's link to the other one. Its name is in the language it leads to. */
@@ -37,7 +37,7 @@ const OTHER_LANGUAGES = {
 						data-testid="language-switch"
 						[attr.lang]="otherLanguage.code"
 						[attr.hreflang]="otherLanguage.code"
-						[href]="otherLanguage.path + address()"
+						[attr.href]="isServer ? null : otherLanguage.path + address()"
 					>
 						{{ otherLanguage.label }}
 						<span class="tr-sr-only">{{ otherLanguage.name }}</span>
@@ -65,6 +65,7 @@ const OTHER_LANGUAGES = {
 export class HeaderComponent {
 	private readonly router = inject(Router);
 
+	protected readonly isServer = inject(IS_SERVER);
 	protected readonly themeRepository = inject(ThemeRepository);
 	protected readonly themes = Theme;
 	protected readonly appName = 'Tender Radar';
