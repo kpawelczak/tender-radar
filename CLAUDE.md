@@ -21,7 +21,7 @@ Each file in a feature has one job:
 | File | Job |
 |---|---|
 | `<name>.infra.ts` | HTTP calls, and nothing else. Returns typed observables. The base URL comes from the app config |
-| `<name>.repository.ts` | State that outlives a page, such as marks or the theme: a private `signal`, exposed with `asReadonly()` and saved in `localStorage` |
+| `<name>.repository.ts` | State that outlives a page, such as marks: a private `signal`, exposed with `asReadonly()` and saved in `localStorage` |
 | `<name>.vm.ts` | Pure functions that turn data into what the template shows: filtering, sorting, labels. No Angular, so it's easy to test. A text with a plural is the template's job: the function returns what to say and the number |
 | `<name>-page.component.ts` | A routed page. Injects infra and repositories, and builds one `vm` with `computed` |
 | `<name>.component.ts` | Presentational. Takes `input()`, emits `output()`, injects no infra or repository |
@@ -33,6 +33,8 @@ State lives in signals:
 - Use `input()`, `output()`, `model()` and `viewChild()`, not the decorators.
 - Filters and sorting live in the URL. The page reads them from the query parameters and changes them by navigating.
 - A failed request shows an error and keeps the last data on screen.
+
+The build also renders the Polish pages, in Node.js and without tenders. Code that runs while a page is created can't rely on `localStorage` or other browser APIs. The first render in the browser has to have the same elements as the build's. What can't work before the app starts checks `IS_SERVER`. `docs/ssg.md` explains how it works and why.
 
 ## Languages
 

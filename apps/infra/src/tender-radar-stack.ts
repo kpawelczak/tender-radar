@@ -219,19 +219,19 @@ export class TenderRadarStack extends Stack {
 	private uploadWeb(bucket: Bucket, distribution: Distribution): void {
 		const files = new BucketDeployment(this, 'WebFiles', {
 			destinationBucket: bucket,
-			sources: [Source.asset(WEB_FOLDER, { exclude: ['index.html'] })],
+			sources: [Source.asset(WEB_FOLDER, { exclude: ['*.html'] })],
 			cacheControl: [CacheControl.fromString('public, max-age=31536000, immutable')],
 			prune: false,
 		});
-		const index = new BucketDeployment(this, 'WebIndex', {
+		const pages = new BucketDeployment(this, 'WebIndex', {
 			destinationBucket: bucket,
-			sources: [Source.asset(WEB_FOLDER, { exclude: ['*', '!en', '!index.html'] })],
+			sources: [Source.asset(WEB_FOLDER, { exclude: ['*', '!en', '!tenders', '!any', '!*.html'] })],
 			cacheControl: [CacheControl.noCache()],
 			prune: false,
 			distribution,
-			distributionPaths: ['/', '/index.html', '/en/index.html'],
+			distributionPaths: ['/', '/index.html', '/en/index.csr.html', '/tenders/any/index.html'],
 		});
-		index.node.addDependency(files);
+		pages.node.addDependency(files);
 	}
 
 	private createFunction(

@@ -1,0 +1,93 @@
+# Static pages (SSG)
+
+Static site generation means that the HTML of a page is rendered before anyone asks for it, and saved as a file. A visitor gets a page that is already there, and the app then starts in it.
+
+This doc says how Tender Radar uses it and why. The short version of each decision is in [architecture.md](architecture.md#decisions).
+
+## What is rendered, and when
+
+| Page | Rendered | Tenders in the HTML | Status |
+|---|---|---|---|
+| Polish list and details | During the build | No, only the page around them while they load | Done in #28 |
+| Polish list and every listed tender | After each daily run | Yes | Planned in #35 |
+| English pages | In the browser | No | Stays this way |
+
+## From the address to a working page
+
+1. CloudFront gets a request, and `apps/web/hosting/app-pages.js` picks the file for its address.
+
+   | Address | File |
+   |---|---|
+   | `/` | `index.html`, the Polish list page |
+   | `/tenders/<id>` | `tenders/any/index.html`, the Polish details page without a tender |
+   | `/en/` and everything under it | `en/index.csr.html`, an empty page in which the browser renders the app |
+
+2. The browser shows the HTML. A short script in it sets the theme before anything is painted.
+3. The app's scripts load, and Angular takes over the elements that are already there instead of creating them again. This is called hydration.
+4. The app loads the tenders from the API.
+
+## Why static pages
+
+There are three places where a page can be rendered:
+
+| | In the browser | On each request (SSR) | Ahead of time (SSG) |
+|---|---|---|---|
+| What the visitor sees first | An empty page until the scripts have loaded | The page | The page |
+| What has to run | Only file storage | A server or a function that renders pages | Only file storage |
+| Cost | Doesn't depend on rendering | Grows with the number of visits | Grows with the number of pages that change |
+| How fresh the HTML is | Always current | Always current | As of the last time it was rendered |
+
+The data changes about once a day, after the daily run, so rendering the same page again for every visitor would be wasted work. Everything that depends on the visitor, such as marks, filters and the theme, exists only in the browser, so a server couldn't render it any better.
+
+## Decisions in the build
+
+### The pages have no tenders
+The build doesn't know them. They change every day, and a deployment doesn't happen every day. So `app.config.server.ts` replaces the requests for tenders with ones that never finish, and the pages are rendered in their loading state. The build doesn't call the API, and never saves an old list or an error.
+
+### One details page for every tender
+The addresses of the tenders aren't known during the build either, so they all get the same file. Without it they would get the list's HTML, and the visitor would see the wrong page first.
+
+### Only Polish
+The office is Polish, and English is there to show the app to others. `app.routes.server.ts` leaves the rendering of the English pages to the browser. The price is that the two languages are served in different ways. Rendering English too would mean adding its routes there and its files to the routing rule.
+
+### CSS picks what differs between the themes
+Every visitor gets the same HTML, and only the script in the browser knows the theme. So the theme switch has the icon and the label for both themes, and `tr-d-none-dark` and `tr-d-none-light` hide the wrong one. If the app picked them, the wrong icon would show until it starts.
+
+### What can't work yet is turned off
+Until the app starts, nobody listens to the filters. They are visible but `inert`, so nothing typed too early is lost. The language switch has no address yet, because the rendered page doesn't know which tender or filters the visitor asked for. Both check `IS_SERVER`. A click on the theme switch needs nothing from the address, so Angular keeps it and applies it once the app has started.
+
+### HTML is never cached for long
+The scripts and the styles have a hash in their names, so they can be cached for a year. The HTML files keep their names and point to the current scripts, so the browser asks for them every time. Old scripts stay on S3, so a page that is still open keeps working after a deployment.
+
+## Decisions for the tenders' pages (#35)
+
+None of this is built yet, and the numbers are estimates. The issue starts with measuring how long rendering takes, and that can still change the plan.
+
+### A Lambda function renders them after scoring
+
+| | Lambda after scoring | A daily build on GitHub |
+|---|---|---|
+| Starts | When scoring succeeds, the way scoring starts after the fetch | AWS needs a GitHub token to start it, or it runs on its own schedule |
+| Access | Only inside AWS | GitHub needs access to AWS |
+| Work | Only renders the pages | Builds the whole app again to update data |
+| Weakness | Angular has to run inside Lambda, for at most 15 minutes | More parts that can fail. GitHub also stops schedules in a public repository without activity for 60 days |
+
+Both cost about the same, so the one with fewer parts wins. The build on GitHub is the fallback if rendering turns out too slow.
+
+### Every page is rendered, and only those that differ are uploaded
+A new tender, a moved deadline, a new score and a new version of the app all give a different page. Comparing the result needs no list of what changed, and uploads are what costs money. At up to 50 new tenders a day, it should stay at a few cents a month.
+
+This works only if the HTML holds nothing but saved data. "9 days left" would be wrong the next day, so the browser adds it, as well as marks and whether a tender has closed.
+
+### Old pages are kept
+They cost almost nothing to store, and links to them keep working. Deleting them would need its own job.
+
+### The empty pages from the build stay in use
+A list address with filters gets the empty list page, because the full one would show the unfiltered list first. A tender without a page of its own gets the empty details page, and the browser loads it as it does now.
+
+## When you change a page
+
+- Code that runs while a page is created also runs in Node.js, where `localStorage` and other browser APIs don't exist.
+- The first render in the browser has to have the same elements as the rendered HTML. Otherwise hydration fails. Angular reports this in full only in a development build.
+- The folder name `any` is in three places: `app.routes.server.ts`, `app-pages.js` and `tender-radar-stack.ts`.
+- To see a page as it is before the app starts, build the app, run `npx nx run web:serve-static`, and block `*.js` in the browser's developer tools.

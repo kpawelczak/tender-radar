@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { ThemeIconComponent } from '@tender-radar/web/components';
-import { LANGUAGE, Language, Theme, ThemeRepository } from '@tender-radar/web/core';
+import { IS_SERVER, LANGUAGE, Language, Theme, ThemeRepository } from '@tender-radar/web/core';
 import { filter, map } from 'rxjs';
 
 /** Each language's link to the other one. Its name is in the language it leads to. */
@@ -22,7 +22,6 @@ const OTHER_LANGUAGES = {
 	encapsulation: ViewEncapsulation.None,
 	imports: [RouterLink, ThemeIconComponent],
 	template: `
-		@let otherTheme = themes.otherTheme();
 		<header class="tr-bg-header tr-color-header">
 			<div class="tr-container tr-d-flex tr-items-center tr-justify-between tr-py-4">
 				<a
@@ -38,7 +37,7 @@ const OTHER_LANGUAGES = {
 						data-testid="language-switch"
 						[attr.lang]="otherLanguage.code"
 						[attr.hreflang]="otherLanguage.code"
-						[href]="otherLanguage.path + address()"
+						[attr.href]="isServer ? null : otherLanguage.path + address()"
 					>
 						{{ otherLanguage.label }}
 						<span class="tr-sr-only">{{ otherLanguage.name }}</span>
@@ -47,10 +46,16 @@ const OTHER_LANGUAGES = {
 						type="button"
 						class="tr-button-icon tr-border-header tr-focus-header"
 						data-testid="theme-switch"
-						[attr.aria-label]="themeLabels[otherTheme]"
-						(click)="themes.toggle()"
+						(click)="themeRepository.toggle()"
 					>
-						<tr-theme-icon [theme]="otherTheme" />
+						<span class="tr-d-flex tr-d-none-dark">
+							<tr-theme-icon [theme]="themes.DARK" />
+							<span class="tr-sr-only" i18n>Switch to the dark theme</span>
+						</span>
+						<span class="tr-d-flex tr-d-none-light">
+							<tr-theme-icon [theme]="themes.LIGHT" />
+							<span class="tr-sr-only" i18n>Switch to the light theme</span>
+						</span>
 					</button>
 				</div>
 			</div>
@@ -60,13 +65,11 @@ const OTHER_LANGUAGES = {
 export class HeaderComponent {
 	private readonly router = inject(Router);
 
-	protected readonly themes = inject(ThemeRepository);
+	protected readonly isServer = inject(IS_SERVER);
+	protected readonly themeRepository = inject(ThemeRepository);
+	protected readonly themes = Theme;
 	protected readonly appName = 'Tender Radar';
 	protected readonly otherLanguage = OTHER_LANGUAGES[inject(LANGUAGE)];
-	protected readonly themeLabels = {
-		[Theme.DARK]: $localize`Switch to the dark theme`,
-		[Theme.LIGHT]: $localize`Switch to the light theme`,
-	};
 
 	/** The current page and its filters, without the language. */
 	protected readonly address = toSignal(

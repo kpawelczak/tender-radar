@@ -24,13 +24,15 @@ test.describe('Theme', () => {
 		await serveTenders(page);
 		const listPage = new TenderListPage(page);
 		await listPage.open();
+		await expect(listPage.header.themeSwitch).toHaveAccessibleName('Włącz jasny motyw');
 		await listPage.header.switchTheme();
 		await expect(listPage.background).toHaveCSS('background-color', LIGHT_PAGE);
 		await page.route('**/*.js', (route) => route.abort());
 
 		await page.reload();
 
-		await expect(listPage.app).toBeEmpty();
+		await expect(listPage.status).toHaveText('Wczytywanie przetargów…');
 		await expect(listPage.background).toHaveCSS('background-color', LIGHT_PAGE);
+		await expect(listPage.header.themeSwitch).toHaveAccessibleName('Włącz ciemny motyw');
 	});
 });
