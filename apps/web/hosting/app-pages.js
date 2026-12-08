@@ -13,7 +13,8 @@ function handler(event) {
 	const page = /^(\/en)?(\/tenders\/[^/]+)?\/?$/.exec(request.uri);
 	if (!page) return request;
 
-	const [, isEnglish, isTender] = page;
+	const isEnglish = page[1];
+	const isTender = page[2];
 	if (isEnglish) request.uri = '/en/index.csr.html';
 	else request.uri = isTender ? '/tenders/any/index.html' : '/index.html';
 	return request;
