@@ -39,6 +39,25 @@ Then run `npm run deploy`.
 
 Keep `--invocation-type Event` in both commands. Without it, AWS neither starts the scoring after the fetch nor sends an alert.
 
+## The readable address
+
+CloudFront's own address is a random name, so visitors use https://przetargio.pages.dev. It's a free Cloudflare Pages project with one script, `apps/web/hosting/cloudflare/_worker.js`, which passes every request on to CloudFront. `npm run deploy` doesn't touch it, and it needs no update when the app changes.
+
+To set it up, create a Cloudflare account and run these once:
+
+```
+npx wrangler@4 login
+npx wrangler@4 pages project create przetargio --production-branch master --compatibility-date 2026-12-01
+npx wrangler@4 pages secret put SITE_URL --project-name przetargio
+npx wrangler@4 pages deploy apps/web/hosting/cloudflare --project-name przetargio --branch master
+```
+
+The second command prints the address. If the name is taken, Cloudflare adds random characters to it. The third one asks for the value: the `SiteUrl` that `npm run deploy` prints. After a change of the script or of `SITE_URL`, run the last command again.
+
+In the first minutes after publishing, some requests can fail with the error 522.
+
+The free plan allows 100,000 requests a day, and one visit makes several. Above that, the address shows an error until midnight UTC, and CloudFront's own address keeps working.
+
 ## The daily run
 
 `JOB_SCHEDULE` starts the fetch, and a fetch that worked starts the scoring. AWS tries a failed fetch two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
