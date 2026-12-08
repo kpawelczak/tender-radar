@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
-import { scoredContent } from '@tender-radar/api/core';
-import { Tender, TenderScore } from '@tender-radar/common/interface';
+import { ScoredContent, scoredContent } from '@tender-radar/api/core';
+import { TenderScore } from '@tender-radar/common/interface';
 import { z } from 'zod';
 import { MAX_REQUIREMENTS, noticeMessage, SCORING_VERSION, SYSTEM_PROMPT } from './scoring-prompt';
 
@@ -61,7 +61,7 @@ export class ClaudeScorer {
 	 * Sends at most `maxCalls` requests. Throws when there is no valid answer, and a
 	 * `ClaudeSetupError` when there can't be one for any other tender either.
 	 */
-	async score(tender: Tender, maxCalls: number): Promise<TenderScore> {
+	async score(tender: ScoredContent, maxCalls: number): Promise<TenderScore> {
 		const { score, reason, requirements } = readAnswer(await this.ask(tender, maxCalls));
 		return {
 			value: score,
@@ -72,7 +72,7 @@ export class ClaudeScorer {
 		};
 	}
 
-	private async ask(tender: Tender, maxCalls: number): Promise<Anthropic.Message> {
+	private async ask(tender: ScoredContent, maxCalls: number): Promise<Anthropic.Message> {
 		try {
 			const message = await this.client.messages.create(
 				{

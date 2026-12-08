@@ -69,7 +69,7 @@ Backend code is handed its storage, HTTP and Claude clients instead of creating 
 | API endpoints | The handler is called as a function with a sample request and in-memory storage |
 | Storage | The same tests run against the local file version and DynamoDB Local |
 | Web app flows | Playwright with fixed test data, so results don't depend on the day's notices |
-| Scoring quality | Real Claude calls on the labelled notices, started by hand |
+| Scoring quality | Real Claude calls on the labelled notices, started by hand. The method and the results are in [docs/scoring](scoring/README.md) |
 
 Automated tests never call TED, Claude or AWS.
 

@@ -9,6 +9,7 @@
 		"start": "nx serve web",
 		"fetch-tenders": "nx run api:fetch-tenders",
 		"score-tenders": "nx run api:score-tenders",
+		"measure-scoring": "nx run api:measure-scoring",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
 	},
