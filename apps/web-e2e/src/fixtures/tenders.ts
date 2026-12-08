@@ -1,5 +1,6 @@
 import { Page } from '@playwright/test';
 import { TenderListItem, TenderScore } from '@tender-radar/common/interface';
+import { tenderScore } from '@tender-radar/common/interface/testing';
 
 /** 9:00 in Poland. */
 const NOW = new Date('2026-12-08T08:00:00Z');
@@ -87,13 +88,7 @@ export async function failToServeTenders(page: Page): Promise<void> {
 }
 
 function score(value: number, reason: string): TenderScore {
-	return {
-		value,
-		reason: { pl: 'Powód po polsku', en: reason },
-		requirements: { pl: [], en: [] },
-		model: 'claude-sonnet-5-5',
-		version: 1,
-	};
+	return tenderScore({ value, reason: { pl: 'Powód po polsku', en: reason } });
 }
 
 function tender(fields: Omit<TenderListItem, 'link' | 'publicationNumber'>): TenderListItem {
