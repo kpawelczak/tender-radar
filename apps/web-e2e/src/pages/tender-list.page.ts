@@ -2,8 +2,10 @@ import { Locator, Page } from '@playwright/test';
 import { Header } from '../components/header.component';
 import { TenderCard } from '../components/tender-card.component';
 import { TenderFilters } from '../components/tender-filters.component';
+import { Language, LANGUAGE_PATHS } from './language';
 
 export class TenderListPage {
+	readonly document: Locator;
 	/** Empty until the app starts. */
 	readonly app: Locator;
 	readonly background: Locator;
@@ -19,6 +21,7 @@ export class TenderListPage {
 
 	constructor(private readonly page: Page) {
 		const root = page.locator('tr-tender-list-page');
+		this.document = page.locator('html');
 		this.app = page.locator('tr-root');
 		this.background = page.locator('body');
 		this.header = new Header(page.locator('tr-header'));
@@ -36,8 +39,8 @@ export class TenderListPage {
 		return new TenderCard(this.cards.filter({ hasText: title }));
 	}
 
-	async open(): Promise<void> {
-		await this.page.goto('/');
+	async open(language = Language.POLISH): Promise<void> {
+		await this.page.goto(`${LANGUAGE_PATHS[language]}/`);
 	}
 
 	async clearFilters(): Promise<void> {
