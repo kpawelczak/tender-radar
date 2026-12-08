@@ -1,0 +1,133 @@
+import { SaveResult, TenderStorage } from '@tender-radar/api/core';
+import { FetchSettings } from './fetch-settings';
+import { fetchTenders, FetchTendersDependencies } from './fetch-tenders';
+import { TED_NOTICE_FIELDS } from './ted-notice';
+
+type Client = FetchTendersDependencies['client'];
+
+const settings: FetchSettings = { categories: ['7132*'], country: 'POL', lookBackDays: 45 };
+
+function notice(publicationNumber: string): Record<string, unknown> {
+	return {
+		'procedure-identifier': `procedure-of-${publicationNumber}`,
+		'publication-number': publicationNumber,
+		'publication-date': '2026-12-04+01:00',
+		'title-proc': { pol: 'Projekt kanalizacji' },
+		links: { html: { POL: `https://ted.example/${publicationNumber}` } },
+	};
+}
+
+function clientWith(...pages: unknown[][]): Client {
+	return {
+		search: async function* () {
+			yield* pages;
+		},
+	};
+}
+
+/** Remembers the publication numbers of what it is told to save. */
+function fakeStorage(...results: SaveResult[]): TenderStorage & { saved: string[] } {
+	const saved: string[] = [];
+	return {
+		saved,
+		save: async (tenders) => {
+			saved.push(...tenders.map((tender) => tender.publicationNumber));
+			return results.shift() ?? { added: tenders.length, updated: 0 };
+		},
+	};
+}
+
+function fakeLogger() {
+	return { info: vi.fn<Console['info']>(), warn: vi.fn<Console['warn']>() };
+}
+
+describe('fetchTenders', () => {
+	it('searches for calls for bids with the categories, country and days from the settings', async () => {
+		const search = vi.fn<Client['search']>(clientWith().search);
+
+		await fetchTenders(
+			{ categories: ['7132*', '45232130'], country: 'POL', lookBackDays: 45 },
+			{ client: { search }, storage: fakeStorage(), logger: fakeLogger() },
+		);
+
+		expect(search).toHaveBeenCalledWith(
+			'form-type IN (competition) AND place-of-performance IN (POL) AND ' +
+				'classification-cpv IN (7132* 45232130) AND publication-date >= today(-45)',
+			TED_NOTICE_FIELDS,
+		);
+	});
+
+	it('saves the tenders of every page', async () => {
+		const client = clientWith([notice('1-2026'), notice('2-2026')], [notice('3-2026')]);
+		const storage = fakeStorage();
+
+		await fetchTenders(settings, { client, storage, logger: fakeLogger() });
+
+		expect(storage.saved).toEqual(['1-2026', '2-2026', '3-2026']);
+	});
+
+	it('logs and skips a notice that cannot be mapped, and saves the rest of the page', async () => {
+		const broken = { ...notice('2-2026'), 'title-proc': undefined };
+		const client = clientWith([notice('1-2026'), broken, notice('3-2026')]);
+		const storage = fakeStorage();
+		const logger = fakeLogger();
+
+		await fetchTenders(settings, { client, storage, logger });
+
+		expect(storage.saved).toEqual(['1-2026', '3-2026']);
+		expect(logger.warn).toHaveBeenCalledExactlyOnceWith(
+			'Skipped the notice 2-2026:',
+			expect.stringContaining('title-proc'),
+		);
+	});
+
+	it.each([
+		{ kind: 'without a number', broken: {} },
+		{ kind: 'that is empty', broken: null },
+	])('logs and skips a notice $kind', async ({ broken }) => {
+		const storage = fakeStorage();
+		const logger = fakeLogger();
+
+		await fetchTenders(settings, {
+			client: clientWith([broken, notice('1-2026')]),
+			storage,
+			logger,
+		});
+
+		expect(storage.saved).toEqual(['1-2026']);
+		expect(logger.warn).toHaveBeenCalledExactlyOnceWith(
+			'Skipped the notice without a number:',
+			expect.any(String),
+		);
+	});
+
+	it('fails when a page cannot be loaded, and keeps the pages before it', async () => {
+		const client: Client = {
+			search: async function* () {
+				yield [notice('1-2026')];
+				throw new Error('TED is down');
+			},
+		};
+		const storage = fakeStorage();
+
+		const result = fetchTenders(settings, { client, storage, logger: fakeLogger() });
+
+		await expect(result).rejects.toThrow('TED is down');
+		expect(storage.saved).toEqual(['1-2026']);
+	});
+
+	it('reports the notices and tenders of all pages together', async () => {
+		const client = clientWith(
+			[notice('1-2026'), notice('2-2026'), {}],
+			[notice('3-2026'), notice('4-2026'), notice('5-2026')],
+		);
+		const storage = fakeStorage({ added: 2, updated: 0 }, { added: 1, updated: 1 });
+		const logger = fakeLogger();
+
+		await fetchTenders(settings, { client, storage, logger });
+
+		expect(logger.info).toHaveBeenCalledExactlyOnceWith(
+			'Read 6 notices, skipped 1. Added 3 tenders, updated 1.',
+		);
+	});
+});
