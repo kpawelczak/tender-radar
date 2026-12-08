@@ -1,7 +1,7 @@
 import { setTimeout } from 'node:timers/promises';
 import { requiredSetting } from '@tender-radar/api/core';
 import { fetchTenders, readFetchSettings, TedClient } from '@tender-radar/api/fetching';
-import { FileTenderStorage } from '@tender-radar/api/storage';
+import { openStorage } from './open-storage';
 
 await fetchTenders(readFetchSettings(process.env), {
 	client: new TedClient({
@@ -9,6 +9,7 @@ await fetchTenders(readFetchSettings(process.env), {
 		http: fetch,
 		wait: setTimeout,
 	}),
-	storage: new FileTenderStorage(requiredSetting(process.env, 'TENDERS_FILE')),
+	storage: openStorage(process.env),
 	logger: console,
+	now: () => new Date(),
 });

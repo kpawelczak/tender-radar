@@ -21,8 +21,23 @@ export interface Tender {
 	hadScore?: true;
 }
 
+/** Everything the API shows about one tender. */
+export type TenderDetails = Omit<Tender, 'hadScore'>;
+
 /** What a list needs, without the long texts. */
-export type TenderListItem = Omit<Tender, 'description' | 'lots' | 'categories' | 'hadScore'>;
+export interface TenderListItem extends Omit<
+	TenderDetails,
+	'description' | 'lots' | 'categories' | 'score'
+> {
+	score?: TenderListScore;
+}
+
+export interface TenderList {
+	/** When the last fetch from TED finished, in ISO 8601. Null before the first one. */
+	fetchedAt: string | null;
+	/** In any order. */
+	tenders: TenderListItem[];
+}
 
 /** How well the tender fits the office, as Claude suggests. */
 export interface TenderScore {
@@ -36,6 +51,8 @@ export interface TenderScore {
 	/** The version of the prompt and the office profile together. */
 	version: number;
 }
+
+export type TenderListScore = Omit<TenderScore, 'requirements'>;
 
 /** The same content in both languages of the app. */
 export interface Translated<T> {

@@ -33,6 +33,11 @@ export function compareDeadlines(a: TenderDeadline, b: TenderDeadline): number {
 	return momentA < momentB ? -1 : 1;
 }
 
+/** Takes and gives `YYYY-MM-DD`. */
+export function addDays(date: string, days: number): string {
+	return new Date(Date.parse(date) + days * MILLISECONDS_IN_DAY).toISOString().slice(0, 10);
+}
+
 /** Counts calendar days, so a deadline tomorrow morning is 1 day away all day today. */
 export function daysUntil(deadline: TenderDeadline, now: PolishTime): number {
 	return (Date.parse(deadline.date) - Date.parse(now.date)) / MILLISECONDS_IN_DAY;
