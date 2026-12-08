@@ -63,7 +63,7 @@ State lives in signals:
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm start` serves the web app on http://localhost:4200.
+Use the Node.js version in `.nvmrc`. `npm start` serves the web app on http://localhost:4200. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`.
 
 | Check | Command |
 |---|---|

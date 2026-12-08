@@ -5,6 +5,9 @@ coverage/
 .angular/
 .nx/
 
+# Tenders saved by the fetch job during development
+/data/
+
 # Test output
 playwright-report/
 test-results/
