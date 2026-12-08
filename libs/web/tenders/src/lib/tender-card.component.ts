@@ -5,7 +5,9 @@ import { Fit, TenderCard } from './tender-card.vm';
 	selector: 'tr-tender-card',
 	template: `
 		@let tender = card();
-		<article class="layout tr-d-grid tr-bg-card tr-border tr-border-card tr-rounded-xl tr-p-4">
+		<article
+			class="layout tr-d-grid tr-gap-3 tr-gap-x-6 tr-bg-card tr-border tr-border-card tr-rounded-xl tr-p-4"
+		>
 			<div data-testid="score">
 				@if (tender.score; as score) {
 					@let classes = fitClasses[score.fit];
@@ -15,14 +17,14 @@ import { Fit, TenderCard } from './tender-card.vm';
 							{{ score.value }}
 						</span>
 						<span
-							class="badge tr-rounded tr-px-2 tr-py-1 tr-text-xs tr-font-bold tr-uppercase"
+							class="tr-tracking-wide tr-rounded tr-px-2 tr-py-1 tr-text-xs tr-font-bold tr-uppercase"
 							[class]="classes.badge"
 						>
 							{{ score.label }}
 						</span>
 					</div>
-					<div class="bar tr-mt-2 tr-bg-track tr-rounded-md tr-overflow-hidden">
-						<div class="filled" [class]="classes.bar" [style.width.%]="score.value"></div>
+					<div class="tr-mt-2 tr-bg-track tr-rounded-md tr-overflow-hidden">
+						<div class="tr-h-4" [class]="classes.bar" [style.width.%]="score.value"></div>
 					</div>
 				} @else {
 					<span class="tr-color-muted">Not scored yet</span>
@@ -38,7 +40,7 @@ import { Fit, TenderCard } from './tender-card.vm';
 					{{ tender.origin }}
 				</p>
 				@if (tender.score; as score) {
-					<p class="reason tr-mt-2" data-testid="reason">{{ score.reason }}</p>
+					<p class="tr-mt-2 tr-max-w-160" data-testid="reason">{{ score.reason }}</p>
 				}
 			</div>
 			<div class="tr-whitespace-nowrap" data-testid="deadline">
@@ -61,20 +63,6 @@ import { Fit, TenderCard } from './tender-card.vm';
 
 		.layout {
 			grid-template-columns: 12rem 1fr 8.5rem;
-			gap: 0.75rem 1.5rem;
-		}
-
-		.badge {
-			letter-spacing: 0.05em;
-		}
-
-		.bar,
-		.filled {
-			height: 1.125rem;
-		}
-
-		.reason {
-			max-width: 41rem;
 		}
 
 		a {

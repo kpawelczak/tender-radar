@@ -21,7 +21,7 @@ const CLOCK_INTERVAL_MS = 60_000;
 		@let view = vm();
 		<main class="tr-container tr-py-8">
 			<h1 class="tr-text-2xl tr-font-bold">Public tenders worth your time</h1>
-			<p class="intro tr-mt-2 tr-color-muted">
+			<p class="tr-mt-2 tr-max-w-160 tr-color-muted">
 				Scored for an example office that designs river, flood protection and sewage works in
 				southern Poland, and does not build them.
 			</p>
@@ -53,11 +53,6 @@ const CLOCK_INTERVAL_MS = 60_000;
 				Claude suggests the scores. Source: TED, the EU's public procurement journal.
 			</p>
 		</main>
-	`,
-	styles: `
-		.intro {
-			max-width: 40rem;
-		}
 	`,
 })
 export class TenderListPageComponent {

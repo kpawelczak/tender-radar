@@ -26,6 +26,7 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 				<input
 					#minScore
 					type="range"
+					class="tr-m-0 tr-h-11 tr-w-full"
 					min="0"
 					max="100"
 					data-testid="min-score"
@@ -49,10 +50,11 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 					}
 				</select>
 			</label>
-			<label class="open-only tr-d-flex tr-items-center tr-gap-2">
+			<label class="tr-self-end tr-h-11 tr-d-flex tr-items-center tr-gap-2">
 				<input
 					#openOnly
 					type="checkbox"
+					class="tr-m-0 tr-h-5 tr-w-5"
 					data-testid="open-only"
 					[checked]="filters().openOnly"
 					(change)="changed.emit({ openOnly: openOnly.checked })"
@@ -64,26 +66,6 @@ import { SCORE_STEP, SORT_OPTIONS, TenderFilters } from './tender-filters.vm';
 	styles: `
 		.filters {
 			grid-template-columns: 2fr 1.3fr 1fr auto;
-		}
-
-		/* In line with the fields next to it, which have a label above them. */
-		.open-only {
-			align-self: end;
-			height: 2.75rem;
-		}
-
-		input[type='range'] {
-			width: 100%;
-			height: 2.75rem;
-			margin: 0;
-			accent-color: var(--tr-accent);
-		}
-
-		input[type='checkbox'] {
-			width: 1.25rem;
-			height: 1.25rem;
-			margin: 0;
-			accent-color: var(--tr-accent);
 		}
 
 		@media (max-width: 1024px) {
