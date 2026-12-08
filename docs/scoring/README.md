@@ -35,6 +35,23 @@ The rule was set before the first run: **the cheapest model that scores no good 
 
 A good fit below 40 is the worst mistake, because nobody reads that far down the list. A difference of one or two notices can be chance, so it's no reason to pay more.
 
+### Results of 8 December 2026
+
+| | [Haiku 5.5](2026-12-08-claude-haiku-5-5-v1.md) | [Sonnet 5.5](2026-12-08-claude-sonnet-5-5-v1.md) |
+|---|---|---|
+| Right | 27 of 30 | 29 of 30 |
+| Good fits scored below 40 | 0 | 0 |
+| Good: precision, recall | 100%, 100% | 100%, 100% |
+| Worth reading: precision, recall | 87%, 100% | 100%, 95% |
+| Cost per 1,000 tenders | $0.80 | $11.80 |
+
+**The job uses Haiku 5.5.** It scores no good fit below 40, and gets two more notices wrong than Sonnet, which is the most that the rule allows. Sonnet costs about 15 times as much.
+
+Both models put all 10 good fits at 80 or higher, and nothing else. They differ further down:
+
+- **Haiku lets too much through.** It scored three poor fits from 45 to 74: road bridges over rivers, the renovation of a building, and the construction of a sewage treatment plant. Twice, its reason says that the office does such work, and the profile says otherwise. In the daily list, this means some extra notices to read among the possible fits.
+- **Sonnet is stricter.** It scored one possible fit at 30, the design of small retention works outside the office's provinces.
+
 ## Measuring again
 
 Measure when the prompt, the profile or the model changes. It costs money, and it never runs in CI.
