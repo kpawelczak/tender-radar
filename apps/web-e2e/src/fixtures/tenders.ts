@@ -1,5 +1,5 @@
 import { Page } from '@playwright/test';
-import { TenderListItem, TenderScore } from '@tender-radar/common/interface';
+import { TenderList, TenderListItem, TenderScore } from '@tender-radar/common/interface';
 import { tenderScore } from '@tender-radar/common/interface/testing';
 
 /** 9:00 in Poland. */
@@ -67,20 +67,23 @@ export const CLOSED = tender({
 	score: score(91, 'Design only, for repairing the bed and right bank of the Olza.'),
 });
 
-const TENDERS = [
-	NOT_SCORED_WITHOUT_DEADLINE,
-	SCHOOL_PARK,
-	NOT_SCORED,
-	CLOSED,
-	FLOOD_PROTECTION,
-	STORM_DRAINS,
-];
+const LIST: TenderList = {
+	fetchedAt: '2026-12-08T05:00:00.000Z',
+	tenders: [
+		NOT_SCORED_WITHOUT_DEADLINE,
+		SCHOOL_PARK,
+		NOT_SCORED,
+		CLOSED,
+		FLOOD_PROTECTION,
+		STORM_DRAINS,
+	],
+};
 
-const TENDERS_URL = '**/api/tenders.json';
+const TENDERS_URL = '**/api/tenders';
 
 export async function serveTenders(page: Page): Promise<void> {
 	await page.clock.setFixedTime(NOW);
-	await page.route(TENDERS_URL, (route) => route.fulfill({ json: TENDERS }));
+	await page.route(TENDERS_URL, (route) => route.fulfill({ json: LIST }));
 }
 
 export async function failToServeTenders(page: Page): Promise<void> {

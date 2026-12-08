@@ -14,7 +14,7 @@ enum Cause {
 
 export interface ScoreTendersDependencies {
 	scorer: Pick<ClaudeScorer, 'score' | 'usage'>;
-	storage: Pick<TenderStorage, 'list' | 'saveScore'>;
+	storage: Pick<TenderStorage, 'list' | 'get' | 'saveScore'>;
 	logger: Pick<Console, 'info' | 'warn'>;
 	now: PolishTime;
 }
@@ -27,7 +27,7 @@ export async function scoreTenders(
 	{ model, maxCalls }: ScoringSettings,
 	{ scorer, storage, logger, now }: ScoreTendersDependencies,
 ): Promise<void> {
-	const queue = scoringQueue(await storage.list(), model, now);
+	const queue = scoringQueue(await storage.list(now.date), model, now);
 	const { usage } = scorer;
 	const scored: Record<Cause, number> = {
 		[Cause.NEW]: 0,
@@ -37,18 +37,22 @@ export async function scoreTenders(
 	let failed = 0;
 
 	try {
-		for (const tender of queue) {
+		for (const { id } of queue) {
 			if (usage.calls >= maxCalls) break;
+			const tender = await storage.get(id);
+			if (!tender) continue;
 
 			const score = await scorer.score(tender, maxCalls - usage.calls).catch((error: Error) => {
 				if (error instanceof ClaudeSetupError) throw error;
 				logger.warn(`Could not score the notice ${tender.publicationNumber}:`, error.message);
 			});
-			if (score) {
-				await storage.saveScore(tender.id, score);
+			if (!score) {
+				failed++;
+			} else if (await storage.saveScore(tender, score)) {
 				scored[causeOf(tender)]++;
 			} else {
 				failed++;
+				logger.warn(`The notice ${tender.publicationNumber} changed while it was being scored`);
 			}
 		}
 	} finally {

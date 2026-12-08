@@ -13,10 +13,10 @@ import { TenderCardComponent } from './tender-card.component';
 import { toCard } from './tender-card.vm';
 import { TenderFiltersComponent } from './tender-filters.component';
 import { DEFAULT_FILTERS, readFilters, TenderFilters, toQueryParams } from './tender-filters.vm';
-import { LoadState, selectTenders, statusLabel } from './tender-list.vm';
+import { LoadState, selectTenders, statusLabel, updatedLabel } from './tender-list.vm';
 import { TendersInfra } from './tenders.infra';
 
-const LOADING: LoadState = { tenders: null, isLoading: true, hasFailed: false };
+const LOADING: LoadState = { list: null, isLoading: true, hasFailed: false };
 
 const CLOCK_INTERVAL_MS = 60_000;
 
@@ -51,6 +51,9 @@ const CLOCK_INTERVAL_MS = 60_000;
 						Try again
 					</button>
 				}
+				@if (view.updated; as updated) {
+					<p class="tr-ml-auto tr-color-muted" data-testid="updated">{{ updated }}</p>
+				}
 			</div>
 			<ul class="tr-d-grid tr-gap-3">
 				@for (card of view.cards; track card.id) {
@@ -75,7 +78,7 @@ export class TenderListPageComponent {
 			startWith(undefined),
 			switchMap(() =>
 				this.infra.list().pipe(
-					map((tenders): Partial<LoadState> => ({ tenders, isLoading: false })),
+					map((list): Partial<LoadState> => ({ list, isLoading: false })),
 					startWith({ isLoading: true, hasFailed: false }),
 					catchError(() => of({ isLoading: false, hasFailed: true })),
 				),
@@ -96,16 +99,17 @@ export class TenderListPageComponent {
 
 	protected readonly vm = computed(() => {
 		const load = this.load();
-		const { tenders, hasFailed } = load;
+		const tenders = load.list?.tenders ?? [];
 		const filters = this.filters();
 		const now = this.now();
-		const cards = selectTenders(tenders ?? [], filters, now).map((tender) => toCard(tender, now));
+		const cards = selectTenders(tenders, filters, now).map((tender) => toCard(tender, now));
 		return {
 			filters,
 			cards,
-			hasFailed,
+			hasFailed: load.hasFailed,
 			status: statusLabel(load, cards.length),
-			canClear: !!tenders?.length && !cards.length,
+			updated: updatedLabel(load),
+			canClear: !!tenders.length && !cards.length,
 		};
 	});
 

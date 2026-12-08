@@ -1,4 +1,4 @@
-import { TenderDeadline, TenderListItem, TenderScore } from '@tender-radar/common/interface';
+import { TenderDeadline, TenderListItem, TenderListScore } from '@tender-radar/common/interface';
 import {
 	daysUntil,
 	GOOD_SCORE,
@@ -69,7 +69,7 @@ function firstAndMore(names: string[]): string {
 	return names.length > 1 ? `${names[0]} +${names.length - 1} more` : (names[0] ?? '');
 }
 
-function toScoreLabel({ value, reason }: TenderScore): ScoreLabel {
+function toScoreLabel({ value, reason }: TenderListScore): ScoreLabel {
 	const fit = toFit(value);
 	return { value, reason: reason.en, fit, label: FIT_LABELS[fit] };
 }
