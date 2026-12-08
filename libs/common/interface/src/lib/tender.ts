@@ -22,11 +22,23 @@ export interface Tender {
 /** What a list needs, without the long texts. */
 export type TenderListItem = Omit<Tender, 'description' | 'lots' | 'categories'>;
 
-/** How well the tender fits the office. */
+/** How well the tender fits the office, as Claude suggests. */
 export interface TenderScore {
 	/** From 0 to 100. */
 	value: number;
-	reason: string;
+	reason: Translated<string>;
+	/** What the notice asks of a bidder, the most important first. May be empty. */
+	requirements: Translated<string[]>;
+	/** The Claude model, such as `claude-sonnet-5-5`. */
+	model: string;
+	/** The version of the prompt and the office profile together. */
+	version: number;
+}
+
+/** The same content in both languages of the app. */
+export interface Translated<T> {
+	pl: T;
+	en: T;
 }
 
 /** A part of a tender that can be bid on separately. A tender that isn't divided has one. */
