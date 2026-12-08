@@ -1,0 +1,54 @@
+# Deployment
+
+Everything on AWS is described in `apps/infra`, and one command creates or updates it:
+
+```
+npm run deploy
+```
+
+It builds the app, deploys it to Frankfurt (`eu-central-1`) and prints the site's address as `SiteUrl`. There is one environment, the live one.
+
+## Before the first deployment
+
+1. Install the AWS CLI and sign in to the account. If the sign-in is in a named profile, set `AWS_PROFILE` to its name.
+2. Prepare the account for CDK, with the account's number in place of `<account>`. `aws sts get-caller-identity` shows it.
+
+   ```
+   npx cdk bootstrap aws://<account>/eu-central-1
+   ```
+
+3. Copy `.env.example` to `.env` and fill in `ALERT_EMAIL`. The deployment also takes the settings of the jobs from this file. It doesn't use `ANTHROPIC_API_KEY`.
+
+Then run `npm run deploy`.
+
+## After the first deployment
+
+1. AWS sends an email to `ALERT_EMAIL`. Confirm the subscription in it, or no alert arrives.
+2. Test the alert while the Claude API key is still missing. Scoring can't start without it, so this run fails and costs nothing:
+
+   ```
+   aws lambda invoke --function-name tender-radar-score-tenders --invocation-type Event --region eu-central-1 dist/response.json
+   ```
+
+3. Enter the key in the AWS Console, in Systems Manager under Parameter Store, with Frankfurt as the region. Create a parameter named `/tender-radar/anthropic-api-key` with the tier Standard, the type SecureString and the default KMS key.
+4. Start the first run, or wait for the schedule. This one calls Claude, up to `SCORING_MAX_CALLS` times:
+
+   ```
+   aws lambda invoke --function-name tender-radar-fetch-tenders --invocation-type Event --region eu-central-1 dist/response.json
+   ```
+
+Keep `--invocation-type Event` in both commands. Without it, AWS neither starts the scoring after the fetch nor sends an alert.
+
+## The daily run
+
+`JOB_SCHEDULE` starts the fetch, and a fetch that worked starts the scoring. AWS tries a failed fetch two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
+
+The logs are in CloudWatch for a month, under `/aws/lambda/tender-radar-<function>`.
+
+To change a setting, change it in `.env` and deploy again. To change the key, edit the parameter. The next run uses it.
+
+## Deleting it
+
+Delete the stack `TenderRadar` in the CloudFormation console. The table stays, because scoring everything again costs money, and so does the parameter with the key.
+
+A new deployment can't create a table that already exists. Import the old one into the stack first, or set another name in `TENDERS_TABLE`.

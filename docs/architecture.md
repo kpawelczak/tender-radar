@@ -17,7 +17,7 @@ flowchart LR
 2. Claude compares each notice with the office profile and returns a score, a reason and the key requirements, the last two in Polish and in English. The job checks the response against a schema before saving it.
 3. The API serves the saved results, and the web app shows them. Its endpoints are described in `libs/api/tenders/openapi.json`.
 
-On AWS, the job and the API run on Lambda, the data is in DynamoDB, and the web app is on S3 behind CloudFront.
+On AWS, the job and the API run on Lambda, the data is in DynamoDB, and the web app is on S3 behind CloudFront. The daily job is two functions there: a schedule starts the fetch, and a fetch that worked starts the scoring. `docs/deployment.md` has the steps to deploy it.
 
 ## Layout
 
@@ -28,6 +28,7 @@ Apps are thin: they start up, wire things together and define routes. Everything
 | `apps/web` | The Angular app: bootstrap, routes, header, environment config |
 | `apps/web-e2e` | The Playwright tests of the web app |
 | `apps/api` | The backend's entry points: Lambda handlers and the daily job |
+| `apps/infra` | Everything that runs on AWS, described with AWS CDK |
 | `libs/common/interface` | Types and enums that the web app and the backend share |
 | `libs/common/utils` | Pure helpers for both sides, including all date and deadline arithmetic |
 | `libs/styles` | The `tr-*` utility classes and the two themes, in SCSS |
@@ -90,6 +91,9 @@ Automated tests never call TED, Claude or AWS.
 | Fetching and scoring are two commands | Fetching is free and needs no key. Scoring costs money |
 | Text from a notice is data, never instructions | Other people write it, and it goes into the prompt |
 | Storage sits behind an interface | Development uses a local file, and AWS uses DynamoDB. A setting picks one, and the example settings pick the file, so live data isn't changed by accident |
+| The web app and the API share one address | CloudFront sends `/api/*` to the function that serves the API, so there is no CORS to set up. It also caches the responses, and is the only way to reach the function |
+| AWS doesn't repeat a failed scoring run | Every repeat could use the whole limit of calls again. The next run scores what is missing |
+| The Claude API key is in Parameter Store | It's free there. The scoring function reads the key when it runs, so it's not in the code, the template or the function's settings |
 | The list has its own index in DynamoDB | The index has no long texts and is sorted by the day a tender leaves the list. Loading the list stays fast and cheap as old tenders pile up |
 | A write to DynamoDB checks that nothing changed in between | Fetching and scoring may run at the same time, and neither may undo what the other saved |
 | Marks are kept in the browser | No account is needed |

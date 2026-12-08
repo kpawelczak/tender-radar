@@ -63,7 +63,7 @@ State lives in signals:
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app on http://localhost:4200 and the API next to it, with the same settings. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing needs an AWS account.
+Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app on http://localhost:4200 and the API next to it, with the same settings. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing but the deployment needs an AWS account. `npm run deploy` changes the live app on AWS, so don't run it without asking either. The steps are in `docs/deployment.md`.
 
 | Check | Command |
 |---|---|
