@@ -89,5 +89,6 @@ A list address with filters gets the empty list page, because the full one would
 
 - Code that runs while a page is created also runs in Node.js, where `localStorage` and other browser APIs don't exist.
 - The first render in the browser has to have the same elements as the rendered HTML. Otherwise hydration fails. Angular reports this in full only in a development build.
+- CloudFront runs `app-pages.js` in its own JavaScript engine, which supports less syntax than Node.js. Lint finds destructuring, which has already broken the site once. Before you deploy a change of this file, run it with `aws cloudfront test-function`.
 - The folder name `any` is in three places: `app.routes.server.ts`, `app-pages.js` and `tender-radar-stack.ts`.
 - To see a page as it is before the app starts, build the app, run `npx nx run web:serve-static`, and block `*.js` in the browser's developer tools.

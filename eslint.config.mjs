@@ -71,6 +71,18 @@ export default defineConfig([
 		},
 	},
 	{
+		files: ['apps/web/hosting/app-pages.js'],
+		rules: {
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector: ':matches(ArrayPattern, ObjectPattern)',
+					message: "CloudFront's functions don't support destructuring.",
+				},
+			],
+		},
+	},
+	{
 		files: ['apps/web-e2e/**/*.ts'],
 		extends: [playwright.configs['flat/recommended']],
 	},
