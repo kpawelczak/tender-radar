@@ -64,7 +64,7 @@ Use the Node.js version in `.nvmrc`. `npm start` serves the web app on http://lo
 | Build | `npx nx run-many -t build` |
 | Playwright | `npx nx run-many -t e2e`. It tests the production build on port 4300. Run `npx playwright install chromium` once first |
 
-To check only what a change affects, as CI does on a pull request:
+CI runs all of these: only for the affected projects on a pull request, and for everything on `master`. To lint, test and build only what a change affects:
 
 ```
 npx nx affected -t lint test build --base=origin/master
