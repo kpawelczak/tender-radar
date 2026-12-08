@@ -36,6 +36,7 @@ For each check, report every hit with `file:line`, what's wrong, and where it sh
 - The same shape or logic declared twice becomes one.
 - A type or enum that both the web app and the backend use lives in `libs/common/interface`. An API response and the model the web app reads it into are one type, not two.
 - Date and deadline arithmetic lives in `libs/common/utils`, not in a component or a service.
+- An `<svg>` in a template is an icon component in `libs/web/components`, even with a single user. What changes its look, such as the theme, is an input. Detect: `git grep -n '<svg' -- 'apps/web/**' 'libs/web/**' ':!libs/web/components'`
 
 ### S2: Reuse what exists
 Flag new code that does what an existing helper, constant, list, component or mode already does. Grep for the name and for the core expression before reporting. If there's an equivalent, the fix is "use it", not "move it". A new helper that repeats its neighbour in the same shared file counts too.
@@ -88,6 +89,8 @@ Only when the PR touches `libs/web/**`. `CLAUDE.md` says what each file in a fea
 Only when the PR touches templates or styles. Read `.claude/commands/style-guide.md` and the SCSS files in `libs/styles` first. Flag:
 - a CSS declaration or inline style that an existing `tr-*` class covers;
 - a declaration in component CSS that has no class yet but fits the library. The fix is to add the class, as the guide's Step 3 says;
+- an icon's styles in component CSS, such as its size, stroke or focus outline. They belong in a shared class in `libs/styles`, like `tr-icon`, even with a single user and even for `:focus-visible`;
+- more than 20 lines of inline `styles` in a component. They belong in `<name>.component.scss`, loaded with `styleUrl`. Detect: count the lines inside each ``styles: ` `` block the PR adds or changes;
 - a value off the scale where a step is close (`0.6rem` → `tr-p-2`);
 - a raw color outside `libs/styles/theme`, or a color added to one theme and not the other;
 - a class the PR adds to `libs/styles` that repeats an existing one, isn't used, or is made for one component;
