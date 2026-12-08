@@ -60,17 +60,7 @@ const JOB_TIMEOUT = Duration.minutes(15);
 const API_FOLDER = join(__dirname, '../api');
 const WEB_FOLDER = join(__dirname, '../web/browser');
 
-/**
- * The app's pages have no files of their own, so `index.html` answers for them. Every other address
- * stays as it is, and a missing file is still an error.
- */
-const SHOW_APP_PAGES = `
-function handler(event) {
-	var request = event.request;
-	if (/^\\/tenders\\/[^/]+\\/?$/.test(request.uri)) request.uri = '/index.html';
-	return request;
-}
-`;
+const APP_PAGES_FILE = join(__dirname, '../../../apps/web/hosting/app-pages.js');
 
 /** Everything that runs on AWS. Nothing in it is billed by the hour. */
 export class TenderRadarStack extends Stack {
@@ -196,7 +186,7 @@ export class TenderRadarStack extends Stack {
 					{
 						eventType: FunctionEventType.VIEWER_REQUEST,
 						function: new CloudFrontFunction(this, 'AppPages', {
-							code: FunctionCode.fromInline(SHOW_APP_PAGES),
+							code: FunctionCode.fromFile({ filePath: APP_PAGES_FILE }),
 							runtime: FunctionRuntime.JS_2_0,
 						}),
 					},
@@ -222,7 +212,10 @@ export class TenderRadarStack extends Stack {
 		new CfnOutput(this, 'SiteUrl', { value: `https://${distribution.domainName}` });
 	}
 
-	/** The old files stay, so a page that is still open keeps working. */
+	/**
+	 * The English version is in the folder `en`, next to the files of the Polish one. The old files
+	 * stay, so a page that is still open keeps working.
+	 */
 	private uploadWeb(bucket: Bucket, distribution: Distribution): void {
 		const files = new BucketDeployment(this, 'WebFiles', {
 			destinationBucket: bucket,
@@ -232,11 +225,11 @@ export class TenderRadarStack extends Stack {
 		});
 		const index = new BucketDeployment(this, 'WebIndex', {
 			destinationBucket: bucket,
-			sources: [Source.asset(WEB_FOLDER, { exclude: ['*', '!index.html'] })],
+			sources: [Source.asset(WEB_FOLDER, { exclude: ['*', '!en', '!index.html'] })],
 			cacheControl: [CacheControl.noCache()],
 			prune: false,
 			distribution,
-			distributionPaths: ['/', '/index.html'],
+			distributionPaths: ['/', '/index.html', '/en/index.html'],
 		});
 		index.node.addDependency(files);
 	}

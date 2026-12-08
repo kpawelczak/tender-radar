@@ -1,5 +1,6 @@
 import { TenderListItem } from '@tender-radar/common/interface';
 import { PolishTime } from '@tender-radar/common/utils';
+import { Language } from '@tender-radar/web/core';
 import { Mark } from './mark.vm';
 import {
 	DeadlineLabel,
@@ -20,19 +21,25 @@ export interface TenderCard {
 	isDimmed: boolean;
 }
 
-export function toCard(tender: TenderListItem, mark: Mark | null, now: PolishTime): TenderCard {
+export function toCard(
+	tender: TenderListItem,
+	mark: Mark | null,
+	now: PolishTime,
+	language: Language,
+): TenderCard {
 	const origin = [firstAndMore(tender.buyers), firstAndMore(placeNames(tender.place))];
 	return {
 		id: tender.id,
 		title: tender.title,
 		origin: origin.filter(Boolean).join(', '),
-		score: tender.score ? toScoreLabel(tender.score) : null,
-		deadline: toDeadlineLabel(tender.deadline, now),
+		score: tender.score ? toScoreLabel(tender.score, language) : null,
+		deadline: toDeadlineLabel(tender.deadline, now, language),
 		mark,
 		isDimmed: mark === Mark.NOT_INTERESTING,
 	};
 }
 
 function firstAndMore(names: string[]): string {
-	return names.length > 1 ? `${names[0]} +${names.length - 1} more` : (names[0] ?? '');
+	const [first = '', ...others] = names;
+	return others.length ? $localize`${first}:name: +${others.length}:count: more` : first;
 }

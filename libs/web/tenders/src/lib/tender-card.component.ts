@@ -8,6 +8,7 @@ import {
 	ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DeadlineTextComponent } from './deadline-text.component';
 import { FitBadgeComponent } from './fit-badge.component';
 import { FIT_CLASSES } from './fit-classes';
 import { Mark } from './mark.vm';
@@ -18,7 +19,7 @@ import { TenderCard } from './tender-card.vm';
 	selector: 'tr-tender-card',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	imports: [FitBadgeComponent, MarkButtonsComponent, RouterLink],
+	imports: [DeadlineTextComponent, FitBadgeComponent, MarkButtonsComponent, RouterLink],
 	template: `
 		@let tender = card();
 		<article
@@ -29,7 +30,7 @@ import { TenderCard } from './tender-card.vm';
 					@let classes = fitClasses[score.fit];
 					<div class="tr-d-flex tr-items-center tr-justify-between">
 						<span class="tr-text-2xl tr-font-bold tr-leading-none" [class]="classes.number">
-							<span class="tr-sr-only">Score</span>
+							<span class="tr-sr-only" i18n>Score</span>
 							{{ score.value }}
 						</span>
 						<tr-fit-badge [score]="score" />
@@ -38,7 +39,7 @@ import { TenderCard } from './tender-card.vm';
 						<div class="tr-h-4" [class]="classes.bar" [style.width.%]="score.value"></div>
 					</div>
 				} @else {
-					<span class="tr-color-muted">Not scored yet</span>
+					<span class="tr-color-muted" i18n>Not scored yet</span>
 				}
 			</div>
 			<div class="tr-break-words">
@@ -63,7 +64,7 @@ import { TenderCard } from './tender-card.vm';
 			<div class="tr-d-flex tr-justify-between tr-gap-2">
 				<div class="tr-whitespace-nowrap" data-testid="deadline">
 					<p class="tr-font-bold" [class.tr-color-urgent]="tender.deadline.isUrgent">
-						{{ tender.deadline.label }}
+						<tr-deadline-text [deadline]="tender.deadline" />
 					</p>
 					@if (tender.deadline.date; as date) {
 						<p class="tr-text-sm tr-color-muted">{{ date }}</p>

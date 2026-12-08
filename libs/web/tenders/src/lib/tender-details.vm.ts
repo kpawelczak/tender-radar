@@ -1,5 +1,6 @@
 import { TenderDetails } from '@tender-radar/common/interface';
 import { PolishTime } from '@tender-radar/common/utils';
+import { Language } from '@tender-radar/web/core';
 import {
 	DeadlineLabel,
 	placeNames,
@@ -25,31 +26,38 @@ export interface NoticeFact {
 	value: string;
 }
 
-export function toDetails(tender: TenderDetails, now: PolishTime): TenderDetailsView {
+export function toDetails(
+	tender: TenderDetails,
+	now: PolishTime,
+	language: Language,
+): TenderDetailsView {
 	return {
 		title: tender.title,
 		link: tender.link,
 		origin: [...tender.buyers, ...placeNames(tender.place)].join(', '),
-		score: tender.score ? toScoreLabel(tender.score) : null,
-		requirements: tender.score?.requirements.en ?? [],
-		deadline: toDeadlineLabel(tender.deadline, now),
-		facts: toFacts(tender),
+		score: tender.score ? toScoreLabel(tender.score, language) : null,
+		requirements: tender.score?.requirements[language] ?? [],
+		deadline: toDeadlineLabel(tender.deadline, now, language),
+		facts: toFacts(tender, language),
 	};
 }
 
-function toFacts({
-	publicationNumber,
-	publishedOn,
-	categories,
-	score,
-}: TenderDetails): NoticeFact[] {
+function toFacts(
+	{ publicationNumber, publishedOn, categories, score }: TenderDetails,
+	language: Language,
+): NoticeFact[] {
 	const [category] = categories;
 	return [
-		{ label: 'Number', value: publicationNumber },
-		{ label: 'Published', value: toDateLabel(publishedOn) },
-		...(category ? [{ label: 'Category', value: `CPV ${category}` }] : []),
+		{ label: $localize`Number`, value: publicationNumber },
+		{ label: $localize`Published`, value: toDateLabel(publishedOn, language) },
+		...(category ? [{ label: $localize`Category`, value: `CPV ${category}` }] : []),
 		...(score
-			? [{ label: 'Scored by', value: `${score.model}, prompt version ${score.version}` }]
+			? [
+					{
+						label: $localize`Scored by`,
+						value: $localize`${score.model}:model:, prompt version ${score.version}:version:`,
+					},
+				]
 			: []),
 	];
 }

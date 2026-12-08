@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LANGUAGE } from '@tender-radar/web/core';
 import { Subject, tap } from 'rxjs';
 import { load } from './load-state';
 import { MarksRepository } from './marks.repository';
@@ -18,7 +19,7 @@ import { toCard } from './tender-card.vm';
 import { TenderFiltersComponent } from './tender-filters.component';
 import { DEFAULT_FILTERS, readFilters, TenderFilters, toQueryParams } from './tender-filters.vm';
 import { TenderListRepository } from './tender-list.repository';
-import { selectTenders, statusLabel, updatedLabel } from './tender-list.vm';
+import { ListStatus, selectTenders, toListStatus, updatedLabel } from './tender-list.vm';
 import { TendersInfra } from './tenders.infra';
 
 @Component({
@@ -29,8 +30,8 @@ import { TendersInfra } from './tenders.infra';
 	template: `
 		@let view = vm();
 		<main class="tr-container tr-py-8">
-			<h1 class="tr-text-2xl tr-font-bold">Public tenders worth your time</h1>
-			<p class="tr-mt-2 tr-max-w-160 tr-color-muted">
+			<h1 class="tr-text-2xl tr-font-bold" i18n>Public tenders worth your time</h1>
+			<p class="tr-mt-2 tr-max-w-160 tr-color-muted" i18n>
 				Scored for an example office that designs river, flood protection and sewage works in
 				southern Poland, and does not build them.
 			</p>
@@ -40,15 +41,33 @@ import { TendersInfra } from './tenders.infra';
 				(changed)="changeFilters($event)"
 			/>
 			<div class="tr-d-flex tr-flex-wrap tr-items-center tr-gap-4 tr-py-4">
-				<p class="tr-color-muted" role="status" data-testid="status">{{ view.status }}</p>
+				<p class="tr-color-muted" role="status" data-testid="status">
+					@switch (view.status) {
+						@case (statuses.LOADING) {
+							<ng-container i18n>Loading the tenders…</ng-container>
+						}
+						@case (statuses.EMPTY) {
+							<ng-container i18n>There are no tenders yet.</ng-container>
+						}
+						@case (statuses.NO_MATCH) {
+							<ng-container i18n>No tenders match these filters.</ng-container>
+						}
+						@case (statuses.SHOWN) {
+							<ng-container i18n>{view.cards.length, plural,
+								=1 {1 tender}
+								other {{{ view.cards.length }} tenders}
+							}</ng-container>
+						}
+					}
+				</p>
 				@if (view.canClear) {
-					<button type="button" class="tr-button" data-testid="clear" (click)="clearFilters()">
+					<button type="button" class="tr-button" data-testid="clear" i18n (click)="clearFilters()">
 						Clear the filters
 					</button>
 				}
 				@if (view.hasFailed) {
-					<p role="alert" data-testid="error">The tenders could not be loaded.</p>
-					<button type="button" class="tr-button" data-testid="retry" (click)="retries.next()">
+					<p role="alert" data-testid="error" i18n>The tenders could not be loaded.</p>
+					<button type="button" class="tr-button" data-testid="retry" i18n (click)="retries.next()">
 						Try again
 					</button>
 				}
@@ -63,7 +82,7 @@ import { TendersInfra } from './tenders.infra';
 					</li>
 				}
 			</ul>
-			<p class="tr-mt-6 tr-text-sm tr-color-muted">
+			<p class="tr-mt-6 tr-text-sm tr-color-muted" i18n>
 				Claude suggests the scores. Your marks are saved in this browser only. Source: TED, the EU's
 				public procurement journal.
 			</p>
@@ -72,6 +91,7 @@ import { TendersInfra } from './tenders.infra';
 })
 export class TenderListPageComponent {
 	private readonly infra = inject(TendersInfra);
+	private readonly language = inject(LANGUAGE);
 	private readonly route = inject(ActivatedRoute);
 	private readonly router = inject(Router);
 	private readonly lastVisit = inject(TenderListRepository);
@@ -79,6 +99,7 @@ export class TenderListPageComponent {
 
 	protected readonly marks = inject(MarksRepository);
 	protected readonly retries = new Subject<void>();
+	protected readonly statuses = ListStatus;
 
 	private readonly load = toSignal(
 		load(
@@ -100,14 +121,14 @@ export class TenderListPageComponent {
 		const now = this.now();
 		const marks = this.marks.marks();
 		const cards = selectTenders(tenders, marks, filters, now).map((tender) =>
-			toCard(tender, marks.get(tender.id) ?? null, now),
+			toCard(tender, marks.get(tender.id) ?? null, now, this.language),
 		);
 		return {
 			filters,
 			cards,
 			hasFailed: load.hasFailed,
-			status: statusLabel(load, cards.length),
-			updated: updatedLabel(load.content),
+			status: toListStatus(load, cards.length),
+			updated: updatedLabel(load.content, this.language),
 			canClear: !!tenders.length && !cards.length,
 		};
 	});

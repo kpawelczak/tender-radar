@@ -25,14 +25,14 @@ Apps are thin: they start up, wire things together and define routes. Everything
 
 | Folder | What goes in it |
 |---|---|
-| `apps/web` | The Angular app: bootstrap, routes, header, environment config |
+| `apps/web` | The Angular app: bootstrap, routes, header, environment config, the Polish translations, and the rule for which HTML answers an address |
 | `apps/web-e2e` | The Playwright tests of the web app |
 | `apps/api` | The backend's entry points: Lambda handlers and the daily job |
 | `apps/infra` | Everything that runs on AWS, described with AWS CDK |
 | `libs/common/interface` | Types and enums that the web app and the backend share |
 | `libs/common/utils` | Pure helpers for both sides, including all date and deadline arithmetic |
 | `libs/styles` | The `tr-*` utility classes and the two themes, in SCSS |
-| `libs/web/core` | What several web features need: app config, theme |
+| `libs/web/core` | What several web features need: app config, language, theme |
 | `libs/web/components` | Generic UI components that know nothing about tenders |
 | `libs/web/<feature>` | One library per feature, such as `libs/web/tenders` for the list and the details |
 | `libs/api/core` | What several backend features need: the storage interface, reading settings |
@@ -99,4 +99,6 @@ Automated tests never call TED, Claude or AWS.
 | Marks are kept in the browser | No account is needed |
 | The browser filters and sorts the list | Marks exist only in the browser, and without the long texts the whole list is small enough to load at once |
 | Filters and sorting live in the URL | A view can be shared, and survives a reload |
-| CloudFront sends `index.html` for the pages of the app | Only the addresses of the pages are rewritten. An error page for the whole site would also replace the 404 responses of the API |
+| CloudFront sends `index.html` for the pages of the app | Only the addresses of the pages are rewritten. An error page for the whole site would also replace the 404 responses of the API. The server for the Playwright tests runs the same file, `apps/web/hosting/app-pages.js` |
+| Polish is at `/`, and English under `/en/` | The office is Polish, and English is there to show the app to others. The address decides the language, so no choice has to be saved |
+| Angular's built-in translations, with a build for each language | A missing translation fails the build, and a visitor loads only one language. Switching loads the page again, which is fine for something done rarely |

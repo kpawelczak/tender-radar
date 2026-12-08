@@ -1,15 +1,31 @@
 import { TenderList, TenderListItem } from '@tender-radar/common/interface';
 import { compareDeadlines, isPast, POLISH_TIME_ZONE, PolishTime } from '@tender-radar/common/utils';
+import { Language } from '@tender-radar/web/core';
 import { LoadState } from './load-state';
 import { Marks } from './mark.vm';
 import { provinces } from './place.vm';
 import { TenderFilters, TenderSort } from './tender-filters.vm';
 
-const UPDATED_FORMAT = new Intl.DateTimeFormat('en-GB', {
+/** What the line above the list says. */
+export enum ListStatus {
+	LOADING = 'loading',
+	/** There is nothing to count, because the tenders could not be loaded. */
+	NOT_LOADED = 'notLoaded',
+	EMPTY = 'empty',
+	NO_MATCH = 'noMatch',
+	SHOWN = 'shown',
+}
+
+const UPDATED_OPTIONS: Intl.DateTimeFormatOptions = {
 	dateStyle: 'medium',
 	timeStyle: 'short',
 	timeZone: POLISH_TIME_ZONE,
-});
+};
+
+const UPDATED_FORMATS: Readonly<Record<Language, Intl.DateTimeFormat>> = {
+	[Language.POLISH]: new Intl.DateTimeFormat('pl', UPDATED_OPTIONS),
+	[Language.ENGLISH]: new Intl.DateTimeFormat('en-GB', UPDATED_OPTIONS),
+};
 
 type Compare = (a: TenderListItem, b: TenderListItem) => number;
 
@@ -31,17 +47,20 @@ export function selectTenders(
 		.sort(compareBy(filters.sort, now));
 }
 
-/** Empty when there is nothing to count, because the tenders could not be loaded. */
-export function statusLabel({ content, isLoading }: LoadState<TenderList>, shown: number): string {
-	if (!content) return isLoading ? 'Loading the tenders…' : '';
-	if (!content.tenders.length) return 'There are no tenders yet.';
-	if (shown === 0) return 'No tenders match these filters.';
-	return shown === 1 ? '1 tender' : `${shown} tenders`;
+export function toListStatus(
+	{ content, isLoading }: LoadState<TenderList>,
+	shown: number,
+): ListStatus {
+	if (!content) return isLoading ? ListStatus.LOADING : ListStatus.NOT_LOADED;
+	if (!content.tenders.length) return ListStatus.EMPTY;
+	return shown === 0 ? ListStatus.NO_MATCH : ListStatus.SHOWN;
 }
 
 /** When the tenders were last fetched, in Polish time like the deadlines. */
-export function updatedLabel(list: TenderList | null): string | null {
-	return list?.fetchedAt ? `Updated ${UPDATED_FORMAT.format(new Date(list.fetchedAt))}` : null;
+export function updatedLabel(list: TenderList | null, language: Language): string | null {
+	if (!list?.fetchedAt) return null;
+	const date = UPDATED_FORMATS[language].format(new Date(list.fetchedAt));
+	return $localize`Updated ${date}:date:`;
 }
 
 function isOpen({ deadline }: TenderListItem, now: PolishTime): boolean {

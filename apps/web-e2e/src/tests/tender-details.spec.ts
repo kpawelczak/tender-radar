@@ -30,16 +30,16 @@ test.describe('Tender details', () => {
 		await expect(detailsPage.origin).toHaveText(
 			'Katowickie Inwestycje S.A., Miasto Katowice, Katowickie Wodociągi S.A., Katowice',
 		);
-		await expect(detailsPage.score).toContainText('55 of 100');
-		await expect(detailsPage.score).toContainText('Possible fit');
+		await expect(detailsPage.score).toContainText('55 na 100');
+		await expect(detailsPage.score).toContainText('Może pasować');
 		await expect(detailsPage.reason).toHaveText(
-			'Stormwater and retention in the region, but design and build.',
+			'Deszczówka i retencja w regionie, ale w trybie zaprojektuj i wybuduj.',
 		);
-		await expect(detailsPage.requirements).toHaveText(['Obtain the permits']);
-		await expect(detailsPage.deadline).toContainText('9 days left');
-		await expect(detailsPage.deadline).toContainText('17 Dec 2026');
-		await expect(detailsPage.facts).toContainText('17 Nov 2026');
-		await expect(detailsPage.facts).toContainText('claude-sonnet-5-5, prompt version 1');
+		await expect(detailsPage.requirements).toHaveText(['Uzyskać pozwolenia']);
+		await expect(detailsPage.deadline).toContainText('Zostało 9 dni');
+		await expect(detailsPage.deadline).toContainText('17 gru 2026');
+		await expect(detailsPage.facts).toContainText('17 lis 2026');
+		await expect(detailsPage.facts).toContainText('claude-sonnet-5-5, wersja promptu 1');
 		await expect(detailsPage.notice).toHaveAttribute('href', STORM_DRAINS.link);
 		await expect(page).toHaveTitle(`${STORM_DRAINS.title} - Tender Radar`);
 	});
@@ -50,7 +50,7 @@ test.describe('Tender details', () => {
 
 		await detailsPage.open(NOT_SCORED.id);
 
-		await expect(detailsPage.score).toHaveText('Not scored yet');
+		await expect(detailsPage.score).toHaveText('Jeszcze bez oceny');
 		await expect(detailsPage.reason).toBeHidden();
 		await expect(detailsPage.requirements).toHaveCount(0);
 	});
@@ -125,7 +125,7 @@ test.describe('Tender details', () => {
 	});
 
 	test('can be marked with the keyboard', async ({ page, detailsPage }) => {
-		const button = page.getByRole('button', { name: 'Interesting', exact: true });
+		const button = page.getByRole('button', { name: 'Ciekawe', exact: true });
 
 		await button.focus();
 		await page.keyboard.press('Space');

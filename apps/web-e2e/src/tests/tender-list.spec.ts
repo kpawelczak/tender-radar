@@ -33,32 +33,32 @@ test.describe('Tender list', () => {
 			NOT_SCORED.title,
 			NOT_SCORED_WITHOUT_DEADLINE.title,
 		]);
-		await expect(listPage.status).toHaveText('5 tenders');
+		await expect(listPage.status).toHaveText('5 przetargów');
 	});
 
 	test('says when the tenders were last updated, in Polish time', async ({ listPage }) => {
-		await expect(listPage.updated).toHaveText('Updated 8 Dec 2026, 06:00');
+		await expect(listPage.updated).toHaveText('Aktualizacja: 8 gru 2026, 06:00');
 	});
 
 	test('shows why a tender is worth opening, and until when', async ({ listPage }) => {
 		const card = listPage.card(STORM_DRAINS.title);
 
 		await expect(card.score).toContainText('55');
-		await expect(card.score).toContainText('Possible fit');
+		await expect(card.score).toContainText('Może pasować');
 		await expect(card.reason).toHaveText(
-			'Stormwater and retention in the region, but design and build.',
+			'Deszczówka i retencja w regionie, ale w trybie zaprojektuj i wybuduj.',
 		);
-		await expect(card.origin).toHaveText('Katowickie Inwestycje S.A. +2 more, Katowice');
-		await expect(card.deadline).toContainText('9 days left');
-		await expect(card.deadline).toContainText('17 Dec 2026');
+		await expect(card.origin).toHaveText('Katowickie Inwestycje S.A. i jeszcze 2, Katowice');
+		await expect(card.deadline).toContainText('Zostało 9 dni');
+		await expect(card.deadline).toContainText('17 gru 2026');
 	});
 
 	test('says when a tender has no score yet', async ({ listPage }) => {
 		const card = listPage.card(NOT_SCORED.title);
 
-		await expect(card.score).toHaveText('Not scored yet');
+		await expect(card.score).toHaveText('Jeszcze bez oceny');
 		await expect(card.reason).toBeHidden();
-		await expect(card.deadline).toContainText('Closes today');
+		await expect(card.deadline).toContainText('Kończy się dziś');
 		await expect(card.deadline).toContainText('11:00');
 	});
 
@@ -96,7 +96,7 @@ test.describe('Tender list', () => {
 		await listPage.filters.includeClosed();
 
 		await expect(listPage.titles).toHaveCount(6);
-		await expect(listPage.card(CLOSED.title).deadline).toContainText('Closed');
+		await expect(listPage.card(CLOSED.title).deadline).toContainText('Zakończony');
 	});
 
 	test('puts the nearest deadline first, and closed tenders last', async ({ listPage }) => {
@@ -144,7 +144,7 @@ test.describe('Tender list', () => {
 
 	test('offers to clear the filters when nothing matches', async ({ listPage }) => {
 		await listPage.filters.searchFor('lotnisko');
-		await expect(listPage.status).toHaveText('No tenders match these filters.');
+		await expect(listPage.status).toHaveText('Żaden przetarg nie spełnia tych warunków.');
 
 		await listPage.clearFilters();
 

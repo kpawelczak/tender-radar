@@ -22,7 +22,7 @@ Each file in a feature has one job:
 |---|---|
 | `<name>.infra.ts` | HTTP calls, and nothing else. Returns typed observables. The base URL comes from the app config |
 | `<name>.repository.ts` | State that outlives a page, such as marks or the theme: a private `signal`, exposed with `asReadonly()` and saved in `localStorage` |
-| `<name>.vm.ts` | Pure functions that turn data into what the template shows: filtering, sorting, labels. No Angular, so it's easy to test |
+| `<name>.vm.ts` | Pure functions that turn data into what the template shows: filtering, sorting, labels. No Angular, so it's easy to test. A text with a plural is the template's job: the function returns what to say and the number |
 | `<name>-page.component.ts` | A routed page. Injects infra and repositories, and builds one `vm` with `computed` |
 | `<name>.component.ts` | Presentational. Takes `input()`, emits `output()`, injects no infra or repository |
 
@@ -33,6 +33,15 @@ State lives in signals:
 - Use `input()`, `output()`, `model()` and `viewChild()`, not the decorators.
 - Filters and sorting live in the URL. The page reads them from the query parameters and changes them by navigating.
 - A failed request shows an error and keeps the last data on screen.
+
+## Languages
+
+The app is in Polish, with an English version under `/en/`. The code has the English texts, and `apps/web/src/locale/messages.pl.xlf` has the Polish ones.
+
+- Mark every text for translation: `i18n` in a template, `i18n-<attribute>` on an attribute, `$localize` in TypeScript. Lint finds an unmarked text in a template, but not in TypeScript.
+- A plural is an ICU expression in a template, because `$localize` doesn't support them. Polish needs `one`, `few`, `many` and `other`.
+- After adding or changing a text, run `npx nx run web:extract-i18n`. Copy the new entries from `dist/i18n/messages.xlf` to the Polish file without their `context-group`, add a `<target>` to each, and delete the entries that are no longer used. A missing translation fails the build.
+- Functions that format dates or pick one of Claude's texts take the `Language`. Components inject it with `LANGUAGE`.
 
 ## Styling
 
@@ -63,7 +72,7 @@ State lives in signals:
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app on http://localhost:4200 and the API next to it, with the same settings. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing but the deployment needs an AWS account. `npm run deploy` changes the live app on AWS, so don't run it without asking either. The steps are in `docs/deployment.md`.
+Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app in Polish on http://localhost:4200 and the API next to it, with the same settings. `npm start -- --configuration=english` serves it in English. The development server has one language at a time, so the language switch works only in the production build. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing but the deployment needs an AWS account. `npm run deploy` changes the live app on AWS, so don't run it without asking either. The steps are in `docs/deployment.md`.
 
 | Check | Command |
 |---|---|

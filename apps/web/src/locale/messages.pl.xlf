@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="pl" datatype="plaintext" original="ng2.template">
+		<body>
+			<trans-unit id="2624896695665887043" datatype="html">
+				<source>Switch to the dark theme</source>
+				<target>Włącz ciemny motyw</target>
+			</trans-unit>
+			<trans-unit id="8903849339331626049" datatype="html">
+				<source>Switch to the light theme</source>
+				<target>Włącz jasny motyw</target>
+			</trans-unit>
+			<trans-unit id="5237541467260626843" datatype="html">
+				<source>No deadline given</source>
+				<target>Brak terminu</target>
+			</trans-unit>
+			<trans-unit id="7860418101283165917" datatype="html">
+				<source>Closed</source>
+				<target>Zakończony</target>
+			</trans-unit>
+			<trans-unit id="4983132743362521428" datatype="html">
+				<source>Closes today</source>
+				<target>Kończy się dziś</target>
+			</trans-unit>
+			<trans-unit id="2698506180705199424" datatype="html">
+				<source>{VAR_PLURAL, plural, =1 {1 day left} other {<x id="INTERPOLATION"/> days left}}</source>
+				<target>{VAR_PLURAL, plural, one {Został 1 dzień} few {Zostały <x id="INTERPOLATION"/> dni} many {Zostało <x id="INTERPOLATION"/> dni} other {Zostało <x id="INTERPOLATION"/> dnia}}</target>
+			</trans-unit>
+			<trans-unit id="1388146760299229262" datatype="html">
+				<source>Interesting</source>
+				<target>Ciekawe</target>
+			</trans-unit>
+			<trans-unit id="7515003419289804899" datatype="html">
+				<source>Not interesting</source>
+				<target>Nieciekawe</target>
+			</trans-unit>
+			<trans-unit id="7123653594948067002" datatype="html">
+				<source>Score</source>
+				<target>Ocena</target>
+			</trans-unit>
+			<trans-unit id="6260611286767417331" datatype="html">
+				<source>of 100</source>
+				<target>na 100</target>
+			</trans-unit>
+			<trans-unit id="881583893533513958" datatype="html">
+				<source>Not scored yet</source>
+				<target>Jeszcze bez oceny</target>
+			</trans-unit>
+			<trans-unit id="5912185539819510093" datatype="html">
+				<source>possible</source>
+				<target>może pasować</target>
+			</trans-unit>
+			<trans-unit id="4274792423332984234" datatype="html">
+				<source>good</source>
+				<target>pasuje</target>
+			</trans-unit>
+			<trans-unit id="843576757792298456" datatype="html">
+				<source><x id="name"/> +<x id="count"/> more</source>
+				<target><x id="name"/> i jeszcze <x id="count"/></target>
+			</trans-unit>
+			<trans-unit id="3084905933995111609" datatype="html">
+				<source>All tenders</source>
+				<target>Wszystkie przetargi</target>
+			</trans-unit>
+			<trans-unit id="4157039150371509143" datatype="html">
+				<source>Deadline: <x id="INTERPOLATION"/></source>
+				<target>Termin: <x id="INTERPOLATION"/></target>
+			</trans-unit>
+			<trans-unit id="8146411861707305140" datatype="html">
+				<source>Read the notice on TED</source>
+				<target>Przeczytaj ogłoszenie w TED</target>
+			</trans-unit>
+			<trans-unit id="7951997222438441865" datatype="html">
+				<source>Why this score</source>
+				<target>Skąd ta ocena</target>
+			</trans-unit>
+			<trans-unit id="4234013186300601875" datatype="html">
+				<source>Key requirements</source>
+				<target>Najważniejsze wymagania</target>
+			</trans-unit>
+			<trans-unit id="3042471551767868839" datatype="html">
+				<source>Notice</source>
+				<target>Ogłoszenie</target>
+			</trans-unit>
+			<trans-unit id="718168194835807672" datatype="html">
+				<source>The score is a suggestion. Check the original notice before you decide. Your marks are saved in this browser only.</source>
+				<target>Ocena jest tylko sugestią. Przed podjęciem decyzji sprawdź oryginalne ogłoszenie. Twoje oznaczenia są zapisane tylko w tej przeglądarce.</target>
+			</trans-unit>
+			<trans-unit id="3145799255059237923" datatype="html">
+				<source>There is no tender at this address</source>
+				<target>Pod tym adresem nie ma przetargu</target>
+			</trans-unit>
+			<trans-unit id="8466372911885800102" datatype="html">
+				<source>Loading the tender…</source>
+				<target>Wczytywanie przetargu…</target>
+			</trans-unit>
+			<trans-unit id="72170695168447441" datatype="html">
+				<source>The tender could not be loaded.</source>
+				<target>Nie udało się wczytać przetargu.</target>
+			</trans-unit>
+			<trans-unit id="5717355661357017349" datatype="html">
+				<source>Try again</source>
+				<target>Spróbuj ponownie</target>
+			</trans-unit>
+			<trans-unit id="6370642728789544052" datatype="html">
+				<source>Number</source>
+				<target>Numer</target>
+			</trans-unit>
+			<trans-unit id="4058575476871566236" datatype="html">
+				<source>Published</source>
+				<target>Opublikowano</target>
+			</trans-unit>
+			<trans-unit id="1806667489382256324" datatype="html">
+				<source>Category</source>
+				<target>Kategoria</target>
+			</trans-unit>
+			<trans-unit id="6370560900941405641" datatype="html">
+				<source>Scored by</source>
+				<target>Ocenione przez</target>
+			</trans-unit>
+			<trans-unit id="1506991124475829059" datatype="html">
+				<source><x id="model"/>, prompt version <x id="version"/></source>
+				<target><x id="model"/>, wersja promptu <x id="version"/></target>
+			</trans-unit>
+			<trans-unit id="3452719778516733081" datatype="html">
+				<source>Filter the tenders</source>
+				<target>Filtruj przetargi</target>
+			</trans-unit>
+			<trans-unit id="4580988005648117665" datatype="html">
+				<source>Search</source>
+				<target>Szukaj</target>
+			</trans-unit>
+			<trans-unit id="1016448413854627265" datatype="html">
+				<source>Title, buyer or place</source>
+				<target>Tytuł, zamawiający lub miejsce</target>
+			</trans-unit>
+			<trans-unit id="6175193568609536894" datatype="html">
+				<source>Minimum score: <x id="INTERPOLATION"/></source>
+				<target>Minimalna ocena: <x id="INTERPOLATION"/></target>
+			</trans-unit>
+			<trans-unit id="2394484134281558557" datatype="html">
+				<source>Marked</source>
+				<target>Oznaczone</target>
+			</trans-unit>
+			<trans-unit id="7699622144571229146" datatype="html">
+				<source>Sort by</source>
+				<target>Sortowanie</target>
+			</trans-unit>
+			<trans-unit id="6380941826621785614" datatype="html">
+				<source>Open only</source>
+				<target>Tylko otwarte</target>
+			</trans-unit>
+			<trans-unit id="1616102757855967475" datatype="html">
+				<source>All</source>
+				<target>Wszystkie</target>
+			</trans-unit>
+			<trans-unit id="7774869061870636244" datatype="html">
+				<source>Best score</source>
+				<target>Najlepsza ocena</target>
+			</trans-unit>
+			<trans-unit id="3565530260214568014" datatype="html">
+				<source>Nearest deadline</source>
+				<target>Najbliższy termin</target>
+			</trans-unit>
+			<trans-unit id="5423991647761194551" datatype="html">
+				<source>Newest</source>
+				<target>Najnowsze</target>
+			</trans-unit>
+			<trans-unit id="7077174332555283264" datatype="html">
+				<source>Good fit</source>
+				<target>Pasuje</target>
+			</trans-unit>
+			<trans-unit id="6809920787768314793" datatype="html">
+				<source>Possible fit</source>
+				<target>Może pasować</target>
+			</trans-unit>
+			<trans-unit id="4538284922018220113" datatype="html">
+				<source>Not a fit</source>
+				<target>Nie pasuje</target>
+			</trans-unit>
+			<trans-unit id="8087213964362949186" datatype="html">
+				<source>Public tenders worth your time</source>
+				<target>Przetargi publiczne warte uwagi</target>
+			</trans-unit>
+			<trans-unit id="4021413822937730552" datatype="html">
+				<source>Scored for an example office that designs river, flood protection and sewage works in southern Poland, and does not build them.</source>
+				<target>Ocenione dla przykładowego biura z południowej Polski, które projektuje roboty na rzekach, ochronę przeciwpowodziową i kanalizację, ale nie prowadzi budów.</target>
+			</trans-unit>
+			<trans-unit id="4502246012734014028" datatype="html">
+				<source>Loading the tenders…</source>
+				<target>Wczytywanie przetargów…</target>
+			</trans-unit>
+			<trans-unit id="6701453452065225252" datatype="html">
+				<source>There are no tenders yet.</source>
+				<target>Nie ma jeszcze żadnych przetargów.</target>
+			</trans-unit>
+			<trans-unit id="6808531497524908606" datatype="html">
+				<source>No tenders match these filters.</source>
+				<target>Żaden przetarg nie spełnia tych warunków.</target>
+			</trans-unit>
+			<trans-unit id="7738701799054350379" datatype="html">
+				<source>{VAR_PLURAL, plural, =1 {1 tender} other {<x id="INTERPOLATION"/> tenders}}</source>
+				<target>{VAR_PLURAL, plural, one {1 przetarg} few {<x id="INTERPOLATION"/> przetargi} many {<x id="INTERPOLATION"/> przetargów} other {<x id="INTERPOLATION"/> przetargu}}</target>
+			</trans-unit>
+			<trans-unit id="2803229604895797858" datatype="html">
+				<source>Clear the filters</source>
+				<target>Wyczyść filtry</target>
+			</trans-unit>
+			<trans-unit id="3399616086241947482" datatype="html">
+				<source>The tenders could not be loaded.</source>
+				<target>Nie udało się wczytać przetargów.</target>
+			</trans-unit>
+			<trans-unit id="4409982261588282485" datatype="html">
+				<source>Claude suggests the scores. Your marks are saved in this browser only. Source: TED, the EU&apos;s public procurement journal.</source>
+				<target>Oceny proponuje Claude. Twoje oznaczenia są zapisane tylko w tej przeglądarce. Źródło: TED, unijny dziennik zamówień publicznych.</target>
+			</trans-unit>
+			<trans-unit id="5281688076720070044" datatype="html">
+				<source>Updated <x id="date"/></source>
+				<target>Aktualizacja: <x id="date"/></target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
