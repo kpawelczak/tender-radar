@@ -1,0 +1,8 @@
+{
+	"name": "common-interface",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "library",
+	"sourceRoot": "libs/common/interface/src",
+	"tags": ["side:common", "type:shared"],
+	"targets": {}
+}

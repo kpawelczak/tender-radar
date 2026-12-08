@@ -13,7 +13,7 @@ flowchart LR
     API --> Web[Angular app]
 ```
 
-1. The daily job fetches new Polish notices from TED and saves them.
+1. The daily job fetches new Polish notices from TED and saves them as tenders. A correction updates the tender it belongs to.
 2. Claude compares each notice with the office profile and returns a score, a reason and the key requirements. The job checks the response against a schema before saving it.
 3. The API serves the saved results, and the web app shows them.
 
@@ -34,6 +34,7 @@ Apps are thin: they start up, wire things together and define routes. Everything
 | `libs/web/core` | What several web features need: app config, theme |
 | `libs/web/components` | Generic UI components that know nothing about tenders |
 | `libs/web/<feature>` | One library per feature, such as `libs/web/tenders` for the list and the details |
+| `libs/api/core` | What several backend features need: the storage interface, reading settings |
 | `libs/api/<feature>` | One library per backend feature, such as fetching, scoring and storage |
 
 ## Import rules
@@ -76,6 +77,8 @@ Automated tests never call TED, Claude or AWS.
 
 | Decision | Why |
 |---|---|
+| A tender is a TED procedure, not a notice | TED publishes every correction as a new notice with a new number. The procedure identifier stays the same, so a moved deadline updates the tender instead of adding a second one |
+| Every run reads the last weeks again | The first run and a missed day need no special handling. Saving the same notice twice changes nothing |
 | One repository for the web app and the backend | They share the tender types, so both sides use one definition |
 | Folders are created on first use | The structure follows what the code needs, and is easy to change until then |
 | Our own `tr-*` utility classes instead of Tailwind | They work like Tailwind's, but the names, the scale and the theme colors are ours, in plain SCSS with no extra dependency |
