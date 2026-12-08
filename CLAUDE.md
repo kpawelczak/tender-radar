@@ -44,6 +44,15 @@ State lives in signals:
 - Colors are CSS variables with a value for the dark and the light theme. Components use color classes, never raw colors.
 - The design is in `docs/mockups/`. Every screen works on a phone, with a keyboard only, and in both themes.
 
+## Tests
+
+**Before writing or changing a test, read its guide:** `docs/unit-tests.md` for Vitest, `docs/playwright-tests.md` for Playwright. In short:
+
+- Test what the user sees and does, not the methods behind it.
+- Arrange, act and assert, separated by an empty line. Each test can be read on its own.
+- `describe` and the test's name read as one sentence, without "should".
+- Elements are found by `data-testid`. Playwright tests go through page and component classes.
+
 ## Conventions
 
 - Named codes are string enums, not string literals.
