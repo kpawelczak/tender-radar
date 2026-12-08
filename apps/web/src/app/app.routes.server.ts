@@ -14,7 +14,6 @@ const polishRoutes: ServerRoute[] = [
 	},
 ];
 
-/** Only the Polish pages are rendered during the build. The browser renders the English ones. */
 export const serverRoutes: ServerRoute[] =
 	$localize.locale === Language.POLISH
 		? polishRoutes
