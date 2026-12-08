@@ -3,7 +3,8 @@
 	"compilerOptions": {
 		"noEmit": true,
 		"lib": ["es2023", "dom", "dom.iterable"],
-		"experimentalDecorators": true
+		"experimentalDecorators": true,
+		"types": ["@angular/localize"]
 	},
 	"angularCompilerOptions": {
 		"strictInjectionParameters": true,

@@ -59,6 +59,18 @@ export default defineConfig([
 		extends: [nx.configs['flat/angular-template']],
 	},
 	{
+		files: ['{apps,libs}/web/**/*.component.html'],
+		rules: {
+			'@angular-eslint/template/i18n': [
+				'error',
+				{
+					checkId: false,
+					ignoreAttributes: ['d', 'data-testid', 'queryParamsHandling'],
+				},
+			],
+		},
+	},
+	{
 		files: ['apps/web-e2e/**/*.ts'],
 		extends: [playwright.configs['flat/recommended']],
 	},

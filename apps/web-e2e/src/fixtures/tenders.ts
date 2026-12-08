@@ -17,10 +17,7 @@ export const FLOOD_PROTECTION = tender({
 	publishedOn: '2026-12-08',
 	deadline: { date: '2027-01-11', time: '10:00:00' },
 	place: { cities: ['Pszczyna'], regions: ['PL22C'] },
-	score: score(
-		94,
-		"Design only, for flood protection of a stream catchment in the office's region.",
-	),
+	score: score(94, 'Sam projekt ochrony przeciwpowodziowej zlewni potoku w regionie biura.'),
 });
 
 export const STORM_DRAINS = tender({
@@ -30,7 +27,7 @@ export const STORM_DRAINS = tender({
 	publishedOn: '2026-11-17',
 	deadline: { date: '2026-12-17', time: '12:00:00' },
 	place: { cities: ['Katowice'], regions: ['PL22A'] },
-	score: score(55, 'Stormwater and retention in the region, but design and build.'),
+	score: score(55, 'Deszczówka i retencja w regionie, ale w trybie zaprojektuj i wybuduj.'),
 });
 
 export const SCHOOL_PARK = tender({
@@ -40,7 +37,7 @@ export const SCHOOL_PARK = tender({
 	publishedOn: '2026-11-20',
 	deadline: { date: '2026-12-21', time: '10:00:00' },
 	place: { cities: [], regions: ['PL721'] },
-	score: score(6, 'A school car park and a recreation park.'),
+	score: score(6, 'Parking przy szkole i teren rekreacyjny.'),
 });
 
 export const NOT_SCORED = tender({
@@ -69,7 +66,7 @@ export const CLOSED = tender({
 	publishedOn: '2026-11-05',
 	deadline: { date: '2026-12-08', time: '08:00:00' },
 	place: { cities: ['Gorzyce'], regions: ['PL227'] },
-	score: score(91, 'Design only, for repairing the bed and right bank of the Olza.'),
+	score: score(91, 'Sam projekt odbudowy koryta i prawego brzegu Olzy.'),
 });
 
 const LIST: TenderList = {
@@ -109,7 +106,7 @@ function details(item: TenderListItem): TenderDetails {
 }
 
 function score(value: number, reason: string): TenderScore {
-	return tenderScore({ value, reason: { pl: 'Powód po polsku', en: reason } });
+	return tenderScore({ value, reason: { pl: reason, en: 'The reason in English' } });
 }
 
 function tender(fields: Omit<TenderListItem, 'link' | 'publicationNumber'>): TenderListItem {

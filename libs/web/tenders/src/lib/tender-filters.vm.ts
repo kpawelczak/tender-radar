@@ -27,14 +27,14 @@ export const DEFAULT_FILTERS: TenderFilters = {
 export const SCORE_STEP = 5;
 
 export const MARK_OPTIONS: readonly { value: Mark | null; label: string }[] = [
-	{ value: null, label: 'All' },
+	{ value: null, label: $localize`All` },
 	...Object.values(Mark).map((value) => ({ value, label: MARK_LABELS[value] })),
 ];
 
 export const SORT_OPTIONS: readonly { value: TenderSort; label: string }[] = [
-	{ value: TenderSort.SCORE, label: 'Best score' },
-	{ value: TenderSort.DEADLINE, label: 'Nearest deadline' },
-	{ value: TenderSort.PUBLISHED, label: 'Newest' },
+	{ value: TenderSort.SCORE, label: $localize`Best score` },
+	{ value: TenderSort.DEADLINE, label: $localize`Nearest deadline` },
+	{ value: TenderSort.PUBLISHED, label: $localize`Newest` },
 ];
 
 /** Anyone can edit the URL, so a value that makes no sense becomes the default. */

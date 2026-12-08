@@ -1,6 +1,6 @@
 {
 	"extends": "./tsconfig.json",
-	"compilerOptions": { "outDir": "../../dist/out-tsc" },
+	"compilerOptions": { "outDir": "../../dist/out-tsc", "types": ["@angular/localize"] },
 	"include": ["src/**/*.ts"],
 	"exclude": ["src/**/*.spec.ts"]
 }

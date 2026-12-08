@@ -8,8 +8,8 @@ export enum Mark {
 export type Marks = ReadonlyMap<string, Mark>;
 
 export const MARK_LABELS: Readonly<Record<Mark, string>> = {
-	[Mark.INTERESTING]: 'Interesting',
-	[Mark.NOT_INTERESTING]: 'Not interesting',
+	[Mark.INTERESTING]: $localize`Interesting`,
+	[Mark.NOT_INTERESTING]: $localize`Not interesting`,
 };
 
 export function readMark(value: unknown): Mark | null {

@@ -6,6 +6,12 @@
 	"sourceRoot": "apps/web/src",
 	"tags": ["side:web", "type:app"],
 	"implicitDependencies": ["styles"],
+	"i18n": {
+		"sourceLocale": "en",
+		"locales": {
+			"pl": { "translation": "apps/web/src/locale/messages.pl.xlf", "subPath": "" }
+		}
+	},
 	"targets": {
 		"build": {
 			"executor": "@angular/build:application",
@@ -14,9 +20,12 @@
 			"options": {
 				"outputPath": "dist/apps/web",
 				"browser": "apps/web/src/main.ts",
+				"polyfills": ["@angular/localize/init"],
 				"tsConfig": "apps/web/tsconfig.app.json",
 				"inlineStyleLanguage": "scss",
-				"styles": ["libs/styles/_index.scss"]
+				"styles": ["libs/styles/_index.scss"],
+				"localize": true,
+				"i18nMissingTranslation": "error"
 			},
 			"configurations": {
 				"production": {
@@ -33,8 +42,10 @@
 				"development": {
 					"optimization": false,
 					"extractLicenses": false,
-					"sourceMap": true
-				}
+					"sourceMap": true,
+					"localize": ["pl"]
+				},
+				"english": { "localize": ["en"] }
 			}
 		},
 		"serve": {
@@ -46,20 +57,20 @@
 			"defaultConfiguration": "development",
 			"configurations": {
 				"production": { "buildTarget": "web:build:production" },
-				"development": { "buildTarget": "web:build:development" }
+				"development": { "buildTarget": "web:build:development" },
+				"english": { "buildTarget": "web:build:development,english" }
 			}
 		},
 		"serve-static": {
 			"continuous": true,
-			"readyWhen": { "signal": true },
+			"readyWhen": { "port": 4300 },
 			"dependsOn": ["build"],
-			"executor": "@nx/web:file-server",
-			"options": {
-				"buildTarget": "web:build",
-				"port": 4300,
-				"staticFilePath": "dist/apps/web/browser",
-				"spa": true
-			}
+			"executor": "nx:run-commands",
+			"options": { "command": "node apps/web/hosting/serve-static.mjs" }
+		},
+		"extract-i18n": {
+			"executor": "@angular/build:extract-i18n",
+			"options": { "buildTarget": "web:build", "outputPath": "dist/i18n" }
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",

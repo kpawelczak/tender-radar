@@ -16,11 +16,11 @@ import { ScoreLabel } from './tender-labels.vm';
 				@let classes = fitClasses[score.fit];
 				<div class="tr-d-flex tr-items-start tr-justify-between">
 					<p class="tr-color-muted">
-						<span class="tr-sr-only">Score</span>
+						<span class="tr-sr-only" i18n>Score</span>
 						<span class="tr-text-3xl tr-font-bold tr-leading-none" [class]="classes.number">{{
 							score.value
 						}}</span>
-						of 100
+						&ngsp;<ng-container i18n>of 100</ng-container>
 					</p>
 					<tr-fit-badge [score]="score" />
 				</div>
@@ -38,7 +38,7 @@ import { ScoreLabel } from './tender-labels.vm';
 					}
 				</div>
 			} @else {
-				<p class="tr-color-muted">Not scored yet</p>
+				<p class="tr-color-muted" i18n>Not scored yet</p>
 			}
 		</div>
 	`,
@@ -60,7 +60,7 @@ export class ScorePanelComponent {
 
 	protected readonly fitClasses = FIT_CLASSES;
 	protected readonly limits = [
-		{ label: 'possible', value: POSSIBLE_SCORE },
-		{ label: 'good', value: GOOD_SCORE },
+		{ label: $localize`possible`, value: POSSIBLE_SCORE },
+		{ label: $localize`good`, value: GOOD_SCORE },
 	];
 }
