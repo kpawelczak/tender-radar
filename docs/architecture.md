@@ -15,7 +15,7 @@ flowchart LR
 
 1. The daily job fetches new Polish notices from TED and saves them as tenders. A correction updates the tender it belongs to.
 2. Claude compares each notice with the office profile and returns a score, a reason and the key requirements, the last two in Polish and in English. The job checks the response against a schema before saving it.
-3. The API serves the saved results, and the web app shows them.
+3. The API serves the saved results, and the web app shows them. Its endpoints are described in `libs/api/tenders/openapi.json`.
 
 On AWS, the job and the API run on Lambda, the data is in DynamoDB, and the web app is on S3 behind CloudFront.
 
@@ -35,7 +35,7 @@ Apps are thin: they start up, wire things together and define routes. Everything
 | `libs/web/components` | Generic UI components that know nothing about tenders |
 | `libs/web/<feature>` | One library per feature, such as `libs/web/tenders` for the list and the details |
 | `libs/api/core` | What several backend features need: the storage interface, reading settings |
-| `libs/api/<feature>` | One library per backend feature, such as fetching, scoring and storage |
+| `libs/api/<feature>` | One library per backend feature, such as fetching, scoring, storage and the endpoints for tenders |
 
 ## Import rules
 
@@ -89,7 +89,9 @@ Automated tests never call TED, Claude or AWS.
 | The prompt doesn't include the deadline | It moves, and then the saved reason would be wrong |
 | Fetching and scoring are two commands | Fetching is free and needs no key. Scoring costs money |
 | Text from a notice is data, never instructions | Other people write it, and it goes into the prompt |
-| Storage sits behind an interface | Development uses a local file, and AWS uses DynamoDB |
+| Storage sits behind an interface | Development uses a local file, and AWS uses DynamoDB. A setting picks one, and the example settings pick the file, so live data isn't changed by accident |
+| The list has its own index in DynamoDB | The index has no long texts and is sorted by the day a tender leaves the list. Loading the list stays fast and cheap as old tenders pile up |
+| A write to DynamoDB checks that nothing changed in between | Fetching and scoring may run at the same time, and neither may undo what the other saved |
 | Marks are kept in the browser | No account is needed |
 | The browser filters and sorts the list | Marks exist only in the browser, and without the long texts the whole list is small enough to load at once |
 | Filters and sorting live in the URL | A view can be shared, and survives a reload |

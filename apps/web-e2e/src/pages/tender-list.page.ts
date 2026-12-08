@@ -11,6 +11,7 @@ export class TenderListPage {
 	readonly filters: TenderFilters;
 	readonly titles: Locator;
 	readonly status: Locator;
+	readonly updated: Locator;
 	readonly error: Locator;
 	private readonly cards: Locator;
 	private readonly clear: Locator;
@@ -25,6 +26,7 @@ export class TenderListPage {
 		this.cards = root.locator('tr-tender-card');
 		this.titles = this.cards.getByTestId('title');
 		this.status = root.getByTestId('status');
+		this.updated = root.getByTestId('updated');
 		this.error = root.getByTestId('error');
 		this.clear = root.getByTestId('clear');
 		this.retry = root.getByTestId('retry');

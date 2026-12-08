@@ -31,7 +31,6 @@
 					}
 				},
 				"development": {
-					"assets": [{ "input": "data", "glob": "tenders.json", "output": "api" }],
 					"optimization": false,
 					"extractLicenses": false,
 					"sourceMap": true
@@ -42,6 +41,8 @@
 			"continuous": true,
 			"readyWhen": { "signal": true },
 			"executor": "@angular/build:dev-server",
+			"dependsOn": [{ "projects": ["api"], "target": "serve" }],
+			"options": { "proxyConfig": "apps/web/proxy.conf.mjs" },
 			"defaultConfiguration": "development",
 			"configurations": {
 				"production": { "buildTarget": "web:build:production" },
