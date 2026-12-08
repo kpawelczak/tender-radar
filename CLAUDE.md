@@ -14,7 +14,7 @@ The layout, the import rules and the reasons for the main decisions are in `docs
 
 ## Angular
 
-Components are standalone and use `OnPush`. Selectors start with `tr-`.
+Components are standalone and use `OnPush`. Both are Angular's defaults, so don't set them. Selectors start with `tr-`.
 
 Each file in a feature has one job:
 
@@ -52,7 +52,19 @@ State lives in signals:
 - The web app never triggers a model call.
 - Issues, PRs, commits and docs are in English and written for any reader of the repo.
 
-## Checks
+## Run and check
+
+Use the Node.js version in `.nvmrc`. `npm start` serves the web app on http://localhost:4200.
+
+| Check | Command |
+|---|---|
+| Formatting | `npm run format:check`, and `npm run format` to fix it. It skips Markdown |
+| Lint | `npx nx run-many -t lint` |
+| Unit tests | `npx nx run-many -t test` |
+| Build | `npx nx run-many -t build` |
+| Playwright | `npx nx run-many -t e2e`. It tests the production build on port 4300. Run `npx playwright install chromium` once first |
+
+To check only what a change affects, as CI does on a pull request:
 
 ```
 npx nx affected -t lint test build --base=origin/master

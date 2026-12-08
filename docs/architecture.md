@@ -26,6 +26,7 @@ Apps are thin: they start up, wire things together and define routes. Everything
 | Folder | What goes in it |
 |---|---|
 | `apps/web` | The Angular app: bootstrap, routes, header, environment config |
+| `apps/web-e2e` | The Playwright tests of the web app |
 | `apps/api` | The backend's entry points: Lambda handlers and the daily job |
 | `libs/common/interface` | Types and enums that the web app and the backend share |
 | `libs/common/utils` | Pure helpers for both sides, including all date and deadline arithmetic |
@@ -42,7 +43,16 @@ Apps are thin: they start up, wire things together and define routes. Everything
 - Features don't import each other. What two of them need moves to `core`, `components` or `common`.
 - Libraries are imported by their alias in `tsconfig.base.json` (`@tender-radar/web/tenders`), and export their public files from `index.ts`.
 
-Lint enforces the first three with Nx tags, such as `side:web`, `side:api` and `side:common`, and `@nx/enforce-module-boundaries`. Issue #2 sets this up.
+Lint enforces the first three with `@nx/enforce-module-boundaries` in `eslint.config.mjs`. Every project has one tag of each kind in its `project.json`:
+
+| Tag | Projects |
+|---|---|
+| `side:web`, `side:api`, `side:common` | The side it belongs to. `libs/styles` is `side:web` |
+| `type:app` | Everything in `apps/` |
+| `type:feature` | `libs/web/<feature>` and `libs/api/<feature>` |
+| `type:shared` | Every other library: `core`, `components`, `styles` and `libs/common` |
+
+A library without tags can't be imported by a tagged project.
 
 ## Testing
 
