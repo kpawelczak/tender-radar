@@ -36,6 +36,7 @@ For each check, report every hit with `file:line`, what's wrong, and where it sh
 - The same shape or logic declared twice becomes one.
 - A type or enum that both the web app and the backend use lives in `libs/common/interface`. An API response and the model the web app reads it into are one type, not two.
 - Date and deadline arithmetic lives in `libs/common/utils`, not in a component or a service.
+- An `<svg>` in a template is an icon component in `libs/web/components`, even with a single user. What changes its look, such as the theme, is an input. Detect: `git grep -n '<svg' -- 'apps/web/**' 'libs/web/**' ':!libs/web/components'`
 
 ### S2: Reuse what exists
 Flag new code that does what an existing helper, constant, list, component or mode already does. Grep for the name and for the core expression before reporting. If there's an equivalent, the fix is "use it", not "move it". A new helper that repeats its neighbour in the same shared file counts too.
