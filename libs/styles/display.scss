@@ -13,3 +13,12 @@
 .tr-d-grid {
 	display: grid;
 }
+
+/* Hidden only in this theme. */
+[data-theme='dark'] .tr-d-none-dark {
+	display: none;
+}
+
+[data-theme='light'] .tr-d-none-light {
+	display: none;
+}

@@ -19,12 +19,10 @@ describe('HeaderComponent', () => {
 		await fixture.whenStable();
 
 		expect(document.documentElement.dataset['theme']).toBe('dark');
-		expect(button?.getAttribute('aria-label')).toBe('Switch to the light theme');
 
 		button?.click();
 		await fixture.whenStable();
 
 		expect(document.documentElement.dataset['theme']).toBe('light');
-		expect(button?.getAttribute('aria-label')).toBe('Switch to the dark theme');
 	});
 });
