@@ -29,7 +29,7 @@ Run the five stages in order without stopping between them. Stop and ask only wh
 - Follow `CLAUDE.md`. Before styling a component, read `.claude/commands/style-guide.md` and follow it, including adding the classes that are missing. Before writing or changing a test, read `docs/unit-tests.md` or `docs/playwright-tests.md` and follow it. Read the files around the change before writing it.
 - Keep the change scoped to the issue. Anything adjacent worth fixing goes in the PR body as a follow-up, not into the diff.
 - Update the docs that describe what you rename, move or remove. If the change alters the layout or an import rule, update `docs/architecture.md` with the reason in the same PR.
-- Don't write new unit tests unless the issue asks for them. Existing tests still have to pass: update the ones the change legitimately breaks. Stage 5 settles the rest.
+- Don't write new unit tests unless the issue asks for them. Write new Playwright tests only when the issue is about nothing else. Existing tests still have to pass: update the ones the change legitimately breaks. Stage 5 settles the rest.
 
 ### Verify
 - `npx nx affected -t lint test build --base=origin/<base>`. `build` also type-checks the code and templates it compiles.
@@ -95,6 +95,7 @@ Do this last, once the code is final.
   ## Files
   - [ ] `<path>`: <the functions added or changed, and the cases worth covering: boundaries, missing input, error paths>
   ```
+- **The change is visible in the web app:** also file one issue for its Playwright tests and accessibility checks, titled `<Area>: Playwright tests for what #<n> shipped`, with the flows to cover.
 
 ## Report
 
