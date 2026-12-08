@@ -50,6 +50,7 @@ Lint enforces the first three with Nx tags, such as `side:web`, `side:api` and `
 |---|---|
 | One repository for the web app and the backend | They share the tender types, so both sides use one definition |
 | Folders are created on first use | The structure follows what the code needs, and is easy to change until then |
+| Our own `tr-*` utility classes instead of Tailwind | They work like Tailwind's, but the names, the scale and the theme colors are ours, in plain SCSS with no extra dependency |
 | Page views never call the model | Visitors only read saved results, so the number of model calls doesn't depend on traffic |
 | Every score has a reason and a link to the notice | The model suggests, a person decides. They need to be able to check the score |
 | The model and prompt version are saved with each score | Scoring quality is measured, so a result has to be traceable to what produced it |
