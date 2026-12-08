@@ -13,9 +13,18 @@
 			"options": {
 				"commands": [
 					"tsc -p apps/api/tsconfig.json",
-					"esbuild apps/api/src/fetch-tenders.ts apps/api/src/score-tenders.ts --bundle --platform=node --main-fields=module,main --target=node22 --format=esm --sourcemap --tsconfig=apps/api/tsconfig.json --outdir=dist/apps/api --out-extension:.js=.mjs"
+					"esbuild apps/api/src/fetch-tenders.ts apps/api/src/score-tenders.ts apps/api/src/serve-api.ts apps/api/src/tenders-api.ts --bundle --platform=node --main-fields=module,main --target=node22 --format=esm --sourcemap --tsconfig=apps/api/tsconfig.json --outdir=dist/apps/api --out-extension:.js=.mjs"
 				],
 				"parallel": false
+			}
+		},
+		"serve": {
+			"executor": "nx:run-commands",
+			"continuous": true,
+			"dependsOn": ["build"],
+			"options": {
+				"command": "node --enable-source-maps dist/apps/api/serve-api.mjs",
+				"readyWhen": "The API is on"
 			}
 		},
 		"fetch-tenders": {

@@ -22,6 +22,7 @@
 			"@tender-radar/api/fetching": ["./libs/api/fetching/src/index.ts"],
 			"@tender-radar/api/scoring": ["./libs/api/scoring/src/index.ts"],
 			"@tender-radar/api/storage": ["./libs/api/storage/src/index.ts"],
+			"@tender-radar/api/tenders": ["./libs/api/tenders/src/index.ts"],
 			"@tender-radar/common/interface": ["./libs/common/interface/src/index.ts"],
 			"@tender-radar/common/interface/testing": ["./libs/common/interface/src/testing/index.ts"],
 			"@tender-radar/common/utils": ["./libs/common/utils/src/index.ts"],
