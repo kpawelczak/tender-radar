@@ -88,4 +88,5 @@ Automated tests never call TED, Claude or AWS.
 | Text from a notice is data, never instructions | Other people write it, and it goes into the prompt |
 | Storage sits behind an interface | Development uses a local file, and AWS uses DynamoDB |
 | Marks are kept in the browser | No account is needed |
+| The browser filters and sorts the list | Marks exist only in the browser, and without the long texts the whole list is small enough to load at once |
 | Filters and sorting live in the URL | A view can be shared, and survives a reload |
