@@ -44,6 +44,24 @@ Apps are thin: they start up, wire things together and define routes. Everything
 
 Lint enforces the first three with Nx tags, such as `side:web`, `side:api` and `side:common`, and `@nx/enforce-module-boundaries`. Issue #2 sets this up.
 
+## Testing
+
+Unit tests run in Vitest, for the web app and the backend. Playwright tests what a visitor does in the web app, at a desktop and a phone size. The issue that builds a screen also adds its Playwright tests and accessibility checks.
+
+Backend code is handed its storage, HTTP and Claude clients instead of creating them, so a test can pass in a fake one. Only the entry points in `apps/api` create the real ones.
+
+| Part | How it's tested |
+|---|---|
+| Mapping notices, dates, filters | Plain unit tests, with saved TED responses as input |
+| TED client | Fake HTTP responses, including paging, timeouts and retries |
+| Scoring | A fake Claude client that returns valid, invalid and failed responses |
+| API endpoints | The handler is called as a function with a sample request and in-memory storage |
+| Storage | The same tests run against the local file version and DynamoDB Local |
+| Web app flows | Playwright with fixed test data, so results don't depend on the day's notices |
+| Scoring quality | Real Claude calls on the labelled notices, started by hand |
+
+Automated tests never call TED, Claude or AWS.
+
 ## Decisions
 
 | Decision | Why |
