@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
-import { Fit, TenderCard } from './tender-card.vm';
+import { Fit } from '@tender-radar/common/interface';
+import { TenderCard } from './tender-card.vm';
 
 @Component({
 	selector: 'tr-tender-card',
