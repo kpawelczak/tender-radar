@@ -1,0 +1,43 @@
+# Scoring quality
+
+How well Claude scores tenders for the example office, and why the job uses the model it does.
+
+## The labelled notices
+
+30 real notices from TED, published in autumn 2026: 10 good fits, 10 possible fits and 10 that are not a fit. They were picked, not drawn at random, because only about 1 in 50 notices is a good fit.
+
+Many of them are hard on purpose: supervision, construction and mowing on water projects in the right provinces, bridges over rivers, a renovation under an engineering category, and design jobs whose title sounds like construction.
+
+- The labels, with a reason and quotes from the notice: [labels.ts](../../libs/api/scoring/src/lib/measuring/labels.ts)
+- The texts that Claude reads: [notices.json](../../libs/api/scoring/src/lib/measuring/notices.json)
+
+## What the numbers mean
+
+A score is right when it falls in the group of the label: good from 80, possible from 40, not a fit below that.
+
+- **Precision** is how many of the notices that Claude put in a group belong there.
+- **Recall** is how many of the notices that belong in a group Claude found.
+
+Both are given for "good" (80 and up) and for "worth reading" (40 and up).
+
+## What they don't mean
+
+- **The labels are not an expert's.** Claude Opus 5.5 made them from the [office profile](../../libs/api/scoring/src/lib/office-profile.json), before any model scored these notices. They show whether the scoring follows the profile, not what a real office would choose.
+- **They may favour Opus 5.5**, which is also one of the models compared. The quotes are there so that anyone can check a label.
+- **Precision looks better here than in the daily list.** A third of this set is a good fit, and far fewer notices are in real life, so more of the daily high scores are mistakes.
+- **The set is small.** One notice is 10% of its group, and the same model can score a notice a little differently the next time.
+
+## Choosing the model
+
+The rule was set before the first run: **the cheapest model that scores no good fit below 40, and gets at most two more notices wrong than the best model.**
+
+A good fit below 40 is the worst mistake, because nobody reads that far down the list. A difference of one or two notices can be chance, so it's no reason to pay more.
+
+## Measuring again
+
+Measure when the prompt, the profile or the model changes. It costs money, and it never runs in CI.
+
+1. Set `SCORING_MODEL` in `.env` to the model to measure.
+2. Run `npm run measure-scoring`. It saves a report in this folder, named after the date, the model and the version.
+
+When a score is wrong, fix the prompt or the profile with a general rule, never with an example from this set. Otherwise the numbers get better and the scoring doesn't. Raise the version with every such change, and keep the old reports.
