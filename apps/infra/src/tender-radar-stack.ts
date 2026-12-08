@@ -14,6 +14,10 @@ import { CfnBudget } from 'aws-cdk-lib/aws-budgets';
 import {
 	CachePolicy,
 	Distribution,
+	Function as CloudFrontFunction,
+	FunctionCode,
+	FunctionEventType,
+	FunctionRuntime,
 	PriceClass,
 	ResponseHeadersPolicy,
 	ViewerProtocolPolicy,
@@ -55,6 +59,18 @@ const JOB_TIMEOUT = Duration.minutes(15);
 /** This file is bundled to `dist/apps/infra`, next to what it deploys. */
 const API_FOLDER = join(__dirname, '../api');
 const WEB_FOLDER = join(__dirname, '../web/browser');
+
+/**
+ * The app's pages have no files of their own, so `index.html` answers for them. Every other address
+ * stays as it is, and a missing file is still an error.
+ */
+const SHOW_APP_PAGES = `
+function handler(event) {
+	var request = event.request;
+	if (/^\\/tenders\\/[^/]+\\/?$/.test(request.uri)) request.uri = '/index.html';
+	return request;
+}
+`;
 
 /** Everything that runs on AWS. Nothing in it is billed by the hour. */
 export class TenderRadarStack extends Stack {
@@ -176,6 +192,15 @@ export class TenderRadarStack extends Stack {
 				origin: S3BucketOrigin.withOriginAccessControl(bucket),
 				viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
 				responseHeadersPolicy: ResponseHeadersPolicy.SECURITY_HEADERS,
+				functionAssociations: [
+					{
+						eventType: FunctionEventType.VIEWER_REQUEST,
+						function: new CloudFrontFunction(this, 'AppPages', {
+							code: FunctionCode.fromInline(SHOW_APP_PAGES),
+							runtime: FunctionRuntime.JS_2_0,
+						}),
+					},
+				],
 			},
 			additionalBehaviors: {
 				'/api/*': {
