@@ -136,7 +136,10 @@ test.describe('Tender list', () => {
 		await expect(listPage.titles).toHaveCount(5);
 	});
 
-	test('can be filtered and opened with the keyboard only', async ({ page, listPage }) => {
+	test('can be filtered with the keyboard, which then moves on to the first tender', async ({
+		page,
+		listPage,
+	}) => {
 		await listPage.filters.search.focus();
 		await page.keyboard.type('wod');
 		await page.keyboard.press('Tab');
@@ -151,7 +154,7 @@ test.describe('Tender list', () => {
 		]);
 		await page.keyboard.press('Tab');
 
-		await expect(page.getByRole('link', { name: FLOOD_PROTECTION.title })).toBeFocused();
+		await expect(listPage.card(FLOOD_PROTECTION.title).title).toBeFocused();
 	});
 
 	test('shows an error when the tenders cannot be loaded, and loads them on request', async ({

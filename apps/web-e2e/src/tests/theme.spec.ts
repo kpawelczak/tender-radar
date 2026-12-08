@@ -13,10 +13,11 @@ test.describe('Theme', () => {
 		test(`is ${colorScheme} on the first visit from a ${colorScheme} device`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme });
 			await serveTenders(page);
+			const listPage = new TenderListPage(page);
 
-			await new TenderListPage(page).open();
+			await listPage.open();
 
-			await expect(page.locator('body')).toHaveCSS('background-color', background);
+			await expect(listPage.background).toHaveCSS('background-color', background);
 		});
 	}
 
@@ -26,12 +27,12 @@ test.describe('Theme', () => {
 		const listPage = new TenderListPage(page);
 		await listPage.open();
 		await listPage.header.switchTheme();
-		await expect(page.locator('body')).toHaveCSS('background-color', LIGHT_PAGE);
+		await expect(listPage.background).toHaveCSS('background-color', LIGHT_PAGE);
 		await page.route('**/*.js', (route) => route.abort());
 
 		await page.reload();
 
-		await expect(page.locator('tr-root')).toBeEmpty();
-		await expect(page.locator('body')).toHaveCSS('background-color', LIGHT_PAGE);
+		await expect(listPage.app).toBeEmpty();
+		await expect(listPage.background).toHaveCSS('background-color', LIGHT_PAGE);
 	});
 });
