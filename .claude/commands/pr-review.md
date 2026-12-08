@@ -54,7 +54,7 @@ Flag these in the added lines, tests included:
 - a host, IP, port, URL or machine path that belongs in config;
 - an environment read with a real value as its fallback.
 
-The fix is to read the setting and fail with its name when it's missing. A default that is product behaviour, such as a page size or a timeout, is fine as a named constant. A new setting is also listed in `.env.example`, without its real value. Never open a real env file to check, and never repeat a secret's value in the report.
+The fix is to read the setting and fail with its name when it's missing. A default that is product behaviour, such as a page size or a timeout, is fine as a named constant. A new setting is also listed in `.env.example`, with its value unless it's a secret. Never open a real env file to check, and never repeat a secret's value in the report.
 
 ### S5: Docs and contracts in step
 - When the PR renames, moves or removes something the docs name, the docs change in the same PR.
