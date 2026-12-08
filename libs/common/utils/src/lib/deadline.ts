@@ -8,11 +8,13 @@ export interface PolishTime {
 	time: string;
 }
 
+export const POLISH_TIME_ZONE = 'Europe/Warsaw';
+
 const MILLISECONDS_IN_DAY = 24 * 60 * 60 * 1000;
 
 /** The Swedish format is the same as ours: `2026-12-08 10:00:00`. */
 const POLISH_CLOCK = new Intl.DateTimeFormat('sv-SE', {
-	timeZone: 'Europe/Warsaw',
+	timeZone: POLISH_TIME_ZONE,
 	dateStyle: 'short',
 	timeStyle: 'medium',
 });

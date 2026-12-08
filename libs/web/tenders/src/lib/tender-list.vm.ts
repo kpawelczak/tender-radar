@@ -1,5 +1,5 @@
 import { TenderList, TenderListItem } from '@tender-radar/common/interface';
-import { compareDeadlines, isPast, PolishTime } from '@tender-radar/common/utils';
+import { compareDeadlines, isPast, POLISH_TIME_ZONE, PolishTime } from '@tender-radar/common/utils';
 import { provinces } from './place.vm';
 import { TenderFilters, TenderSort } from './tender-filters.vm';
 
@@ -13,7 +13,7 @@ export interface LoadState {
 const UPDATED_FORMAT = new Intl.DateTimeFormat('en-GB', {
 	dateStyle: 'medium',
 	timeStyle: 'short',
-	timeZone: 'Europe/Warsaw',
+	timeZone: POLISH_TIME_ZONE,
 });
 
 type Compare = (a: TenderListItem, b: TenderListItem) => number;
