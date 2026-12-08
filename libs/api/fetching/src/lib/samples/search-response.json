@@ -1,0 +1,653 @@
+{
+	"notices": [
+		{
+			"title-proc": {
+				"eng": "Supplementary notice to notice 485884-2022 Tender for Bird Monitoring System BAL02"
+			},
+			"description-lot": {
+				"eng": [
+					"This notice supplements previously published notice from Elektrownia Wiatrowa Baltica – 2 SP. Z o.o. 2022/S 171-485884. This notice is published on a voluntary basis in order to increase transparency and knowledge about the contracting entity’s purchases in EU tender procedures. This notice relates to the contracting entity’s project for the development, construction and operation of one offshore wind project in the Baltic Sea with a total potential capacity of up to 1.5 GW where Ørsted Wind Power A/S is representing the contracting entity in the entire tender procedure (‘Entity represented by Ørsted Wind Power A/S’), specifically to the tender for Bird Monitoring System. Ørsted Wind Power A/S will use the UNCE qualification system for procurement and expects to launch the tender via said qualification system in December 2026 using product codes 3.2.7 and 2.2.12. A supplier wishing to participate in the tender must be registered under both codes."
+				]
+			},
+			"publication-number": "688188-2026",
+			"classification-cpv": ["71700000", "71313450", "71700000", "71313450"],
+			"main-classification-proc": ["71700000"],
+			"publication-date": "2026-10-06+02:00",
+			"buyer-name": {
+				"eng": ["Elektrownia Wiatrowa Baltica - 2 SP. Z o.o."]
+			},
+			"procedure-identifier": "73ed5f03-0bf5-4a4b-b636-344227ae4b35",
+			"links": {
+				"xml": {
+					"MUL": "https://ted.europa.eu/en/notice/688188-2026/xml"
+				},
+				"pdf": {
+					"BUL": "https://ted.europa.eu/bg/notice/688188-2026/pdf",
+					"SPA": "https://ted.europa.eu/es/notice/688188-2026/pdf",
+					"CES": "https://ted.europa.eu/cs/notice/688188-2026/pdf",
+					"DAN": "https://ted.europa.eu/da/notice/688188-2026/pdf",
+					"DEU": "https://ted.europa.eu/de/notice/688188-2026/pdf",
+					"EST": "https://ted.europa.eu/et/notice/688188-2026/pdf",
+					"ELL": "https://ted.europa.eu/el/notice/688188-2026/pdf",
+					"ENG": "https://ted.europa.eu/en/notice/688188-2026/pdf",
+					"FRA": "https://ted.europa.eu/fr/notice/688188-2026/pdf",
+					"GLE": "https://ted.europa.eu/ga/notice/688188-2026/pdf",
+					"HRV": "https://ted.europa.eu/hr/notice/688188-2026/pdf",
+					"ITA": "https://ted.europa.eu/it/notice/688188-2026/pdf",
+					"LAV": "https://ted.europa.eu/lv/notice/688188-2026/pdf",
+					"LIT": "https://ted.europa.eu/lt/notice/688188-2026/pdf",
+					"HUN": "https://ted.europa.eu/hu/notice/688188-2026/pdf",
+					"MLT": "https://ted.europa.eu/mt/notice/688188-2026/pdf",
+					"NLD": "https://ted.europa.eu/nl/notice/688188-2026/pdf",
+					"POL": "https://ted.europa.eu/pl/notice/688188-2026/pdf",
+					"POR": "https://ted.europa.eu/pt/notice/688188-2026/pdf",
+					"RON": "https://ted.europa.eu/ro/notice/688188-2026/pdf",
+					"SLK": "https://ted.europa.eu/sk/notice/688188-2026/pdf",
+					"SLV": "https://ted.europa.eu/sl/notice/688188-2026/pdf",
+					"FIN": "https://ted.europa.eu/fi/notice/688188-2026/pdf",
+					"SWE": "https://ted.europa.eu/sv/notice/688188-2026/pdf"
+				},
+				"pdfs": {
+					"ENG": "https://ted.europa.eu/en/notice/688188-2026/pdfs"
+				},
+				"html": {
+					"BUL": "https://ted.europa.eu/bg/notice/-/detail/688188-2026",
+					"SPA": "https://ted.europa.eu/es/notice/-/detail/688188-2026",
+					"CES": "https://ted.europa.eu/cs/notice/-/detail/688188-2026",
+					"DAN": "https://ted.europa.eu/da/notice/-/detail/688188-2026",
+					"DEU": "https://ted.europa.eu/de/notice/-/detail/688188-2026",
+					"EST": "https://ted.europa.eu/et/notice/-/detail/688188-2026",
+					"ELL": "https://ted.europa.eu/el/notice/-/detail/688188-2026",
+					"ENG": "https://ted.europa.eu/en/notice/-/detail/688188-2026",
+					"FRA": "https://ted.europa.eu/fr/notice/-/detail/688188-2026",
+					"GLE": "https://ted.europa.eu/ga/notice/-/detail/688188-2026",
+					"HRV": "https://ted.europa.eu/hr/notice/-/detail/688188-2026",
+					"ITA": "https://ted.europa.eu/it/notice/-/detail/688188-2026",
+					"LAV": "https://ted.europa.eu/lv/notice/-/detail/688188-2026",
+					"LIT": "https://ted.europa.eu/lt/notice/-/detail/688188-2026",
+					"HUN": "https://ted.europa.eu/hu/notice/-/detail/688188-2026",
+					"MLT": "https://ted.europa.eu/mt/notice/-/detail/688188-2026",
+					"NLD": "https://ted.europa.eu/nl/notice/-/detail/688188-2026",
+					"POL": "https://ted.europa.eu/pl/notice/-/detail/688188-2026",
+					"POR": "https://ted.europa.eu/pt/notice/-/detail/688188-2026",
+					"RON": "https://ted.europa.eu/ro/notice/-/detail/688188-2026",
+					"SLK": "https://ted.europa.eu/sk/notice/-/detail/688188-2026",
+					"SLV": "https://ted.europa.eu/sl/notice/-/detail/688188-2026",
+					"FIN": "https://ted.europa.eu/fi/notice/-/detail/688188-2026",
+					"SWE": "https://ted.europa.eu/sv/notice/-/detail/688188-2026"
+				},
+				"htmlDirect": {
+					"BUL": "https://ted.europa.eu/bg/notice/688188-2026/html",
+					"SPA": "https://ted.europa.eu/es/notice/688188-2026/html",
+					"CES": "https://ted.europa.eu/cs/notice/688188-2026/html",
+					"DAN": "https://ted.europa.eu/da/notice/688188-2026/html",
+					"DEU": "https://ted.europa.eu/de/notice/688188-2026/html",
+					"EST": "https://ted.europa.eu/et/notice/688188-2026/html",
+					"ELL": "https://ted.europa.eu/el/notice/688188-2026/html",
+					"ENG": "https://ted.europa.eu/en/notice/688188-2026/html",
+					"FRA": "https://ted.europa.eu/fr/notice/688188-2026/html",
+					"GLE": "https://ted.europa.eu/ga/notice/688188-2026/html",
+					"HRV": "https://ted.europa.eu/hr/notice/688188-2026/html",
+					"ITA": "https://ted.europa.eu/it/notice/688188-2026/html",
+					"LAV": "https://ted.europa.eu/lv/notice/688188-2026/html",
+					"LIT": "https://ted.europa.eu/lt/notice/688188-2026/html",
+					"HUN": "https://ted.europa.eu/hu/notice/688188-2026/html",
+					"MLT": "https://ted.europa.eu/mt/notice/688188-2026/html",
+					"NLD": "https://ted.europa.eu/nl/notice/688188-2026/html",
+					"POL": "https://ted.europa.eu/pl/notice/688188-2026/html",
+					"POR": "https://ted.europa.eu/pt/notice/688188-2026/html",
+					"RON": "https://ted.europa.eu/ro/notice/688188-2026/html",
+					"SLK": "https://ted.europa.eu/sk/notice/688188-2026/html",
+					"SLV": "https://ted.europa.eu/sl/notice/688188-2026/html",
+					"FIN": "https://ted.europa.eu/fi/notice/688188-2026/html",
+					"SWE": "https://ted.europa.eu/sv/notice/688188-2026/html"
+				}
+			},
+			"title-lot": {
+				"eng": ["Supplementary notice to notice 2022/S 171-485884"]
+			},
+			"description-proc": {
+				"eng": "This notice supplements previously published notice from Elektrownia Wiatrowa Baltica – 2 SP. Z o.o. 2022/S 171-485884. This notice is published on a voluntary basis in order to increase transparency and knowledge about the contracting entity’s purchases in EU tender procedures. This notice relates to the contracting entity’s project for the development, construction and operation of one offshore wind project in the Baltic Sea with a total potential capacity of up to 1.5 GW where Ørsted Wind Power A/S is representing the contracting entity in the entire tender procedure (‘Entity represented by Ørsted Wind Power A/S’), specifically to the tender for Bird Monitoring System. Ørsted Wind Power A/S will use the UNCE qualification system for procurement and expects to launch the tender via said qualification system in December 2026, using product codes 3.2.7 and 2.2.12. A supplier wishing to participate in the tender must be registered under both codes."
+			}
+		},
+		{
+			"title-proc": {
+				"pol": "\"Wyłonienie Generalnego Wykonawcy dla realizacji projektu pn.: \"Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej\""
+			},
+			"deadline-receipt-tender-date-lot": ["2026-12-10+02:00"],
+			"place-of-performance-subdiv-lot": ["PL22A"],
+			"publication-number": "776018-2026",
+			"main-classification-proc": ["45232140"],
+			"procedure-identifier": "efdd8963-bd07-4685-9cd5-0fb2c3a77837",
+			"place-of-performance-city-lot": ["Ruda Śląska "],
+			"description-lot": {
+				"pol": [
+					"Przedmiotem Zamówienia jest wykonanie robót budowlanych związanych z realizacją zadania inwestycyjnego pn.: „Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej” Przedmiot zamówienia obejmuje w szczególności: - budowę sieci ciepłowniczej magistralnej od Elektrociepłowni „Mikołaj” przy ul. Szyb Walenty 32 do Ciepłowni „Bielszowice” przy ul. Halembskiej 160 w Rudzie Śląskiej, - budowę sieci o średnicy 2x Dz 219,1x4,5/315 mm i długości około 4 326,38 mb, - wykonanie przejść pod drogami metodami bezwykopowymi, - wykonanie studni zaworowych wraz z armaturą odcinającą i odwadniającą, - wykonanie odcinków sieci wymagających podgrzewu wstępnego rurociągów zgodnie z uprzednio przygotowanym przez Wykonawcę Projektem montażu z podgrzewem wstępnym, - wykonanie instalacji alarmowej zawilgocenia, - wykonanie prób, badań, odbiorów i dokumentacji powykonawczej."
+				]
+			},
+			"deadline-receipt-tender-time-lot": ["10:00:00+02:00"],
+			"classification-cpv": [
+				"45232140",
+				"45000000",
+				"45100000",
+				"45113000",
+				"44160000",
+				"44161000",
+				"45220000",
+				"45221244",
+				"45223000",
+				"45223100",
+				"45223110",
+				"45223200",
+				"45223210",
+				"45233120",
+				"45233222",
+				"45300000",
+				"45311000",
+				"45311200",
+				"45315600",
+				"51210000",
+				"71300000",
+				"71320000",
+				"71700000",
+				"45232140",
+				"45000000",
+				"45100000",
+				"45111291",
+				"45113000",
+				"44160000",
+				"44161000",
+				"45220000",
+				"45221244",
+				"71300000"
+			],
+			"publication-date": "2026-11-09+01:00",
+			"buyer-name": {
+				"pol": ["WĘGLOKOKS ENERGIA ZCP sp. z o.o"]
+			},
+			"links": {
+				"xml": {
+					"MUL": "https://ted.europa.eu/en/notice/776018-2026/xml"
+				},
+				"pdf": {
+					"BUL": "https://ted.europa.eu/bg/notice/776018-2026/pdf",
+					"SPA": "https://ted.europa.eu/es/notice/776018-2026/pdf",
+					"CES": "https://ted.europa.eu/cs/notice/776018-2026/pdf",
+					"DAN": "https://ted.europa.eu/da/notice/776018-2026/pdf",
+					"DEU": "https://ted.europa.eu/de/notice/776018-2026/pdf",
+					"EST": "https://ted.europa.eu/et/notice/776018-2026/pdf",
+					"ELL": "https://ted.europa.eu/el/notice/776018-2026/pdf",
+					"ENG": "https://ted.europa.eu/en/notice/776018-2026/pdf",
+					"FRA": "https://ted.europa.eu/fr/notice/776018-2026/pdf",
+					"GLE": "https://ted.europa.eu/ga/notice/776018-2026/pdf",
+					"HRV": "https://ted.europa.eu/hr/notice/776018-2026/pdf",
+					"ITA": "https://ted.europa.eu/it/notice/776018-2026/pdf",
+					"LAV": "https://ted.europa.eu/lv/notice/776018-2026/pdf",
+					"LIT": "https://ted.europa.eu/lt/notice/776018-2026/pdf",
+					"HUN": "https://ted.europa.eu/hu/notice/776018-2026/pdf",
+					"MLT": "https://ted.europa.eu/mt/notice/776018-2026/pdf",
+					"NLD": "https://ted.europa.eu/nl/notice/776018-2026/pdf",
+					"POL": "https://ted.europa.eu/pl/notice/776018-2026/pdf",
+					"POR": "https://ted.europa.eu/pt/notice/776018-2026/pdf",
+					"RON": "https://ted.europa.eu/ro/notice/776018-2026/pdf",
+					"SLK": "https://ted.europa.eu/sk/notice/776018-2026/pdf",
+					"SLV": "https://ted.europa.eu/sl/notice/776018-2026/pdf",
+					"FIN": "https://ted.europa.eu/fi/notice/776018-2026/pdf",
+					"SWE": "https://ted.europa.eu/sv/notice/776018-2026/pdf"
+				},
+				"pdfs": {
+					"POL": "https://ted.europa.eu/pl/notice/776018-2026/pdfs"
+				},
+				"html": {
+					"BUL": "https://ted.europa.eu/bg/notice/-/detail/776018-2026",
+					"SPA": "https://ted.europa.eu/es/notice/-/detail/776018-2026",
+					"CES": "https://ted.europa.eu/cs/notice/-/detail/776018-2026",
+					"DAN": "https://ted.europa.eu/da/notice/-/detail/776018-2026",
+					"DEU": "https://ted.europa.eu/de/notice/-/detail/776018-2026",
+					"EST": "https://ted.europa.eu/et/notice/-/detail/776018-2026",
+					"ELL": "https://ted.europa.eu/el/notice/-/detail/776018-2026",
+					"ENG": "https://ted.europa.eu/en/notice/-/detail/776018-2026",
+					"FRA": "https://ted.europa.eu/fr/notice/-/detail/776018-2026",
+					"GLE": "https://ted.europa.eu/ga/notice/-/detail/776018-2026",
+					"HRV": "https://ted.europa.eu/hr/notice/-/detail/776018-2026",
+					"ITA": "https://ted.europa.eu/it/notice/-/detail/776018-2026",
+					"LAV": "https://ted.europa.eu/lv/notice/-/detail/776018-2026",
+					"LIT": "https://ted.europa.eu/lt/notice/-/detail/776018-2026",
+					"HUN": "https://ted.europa.eu/hu/notice/-/detail/776018-2026",
+					"MLT": "https://ted.europa.eu/mt/notice/-/detail/776018-2026",
+					"NLD": "https://ted.europa.eu/nl/notice/-/detail/776018-2026",
+					"POL": "https://ted.europa.eu/pl/notice/-/detail/776018-2026",
+					"POR": "https://ted.europa.eu/pt/notice/-/detail/776018-2026",
+					"RON": "https://ted.europa.eu/ro/notice/-/detail/776018-2026",
+					"SLK": "https://ted.europa.eu/sk/notice/-/detail/776018-2026",
+					"SLV": "https://ted.europa.eu/sl/notice/-/detail/776018-2026",
+					"FIN": "https://ted.europa.eu/fi/notice/-/detail/776018-2026",
+					"SWE": "https://ted.europa.eu/sv/notice/-/detail/776018-2026"
+				},
+				"htmlDirect": {
+					"BUL": "https://ted.europa.eu/bg/notice/776018-2026/html",
+					"SPA": "https://ted.europa.eu/es/notice/776018-2026/html",
+					"CES": "https://ted.europa.eu/cs/notice/776018-2026/html",
+					"DAN": "https://ted.europa.eu/da/notice/776018-2026/html",
+					"DEU": "https://ted.europa.eu/de/notice/776018-2026/html",
+					"EST": "https://ted.europa.eu/et/notice/776018-2026/html",
+					"ELL": "https://ted.europa.eu/el/notice/776018-2026/html",
+					"ENG": "https://ted.europa.eu/en/notice/776018-2026/html",
+					"FRA": "https://ted.europa.eu/fr/notice/776018-2026/html",
+					"GLE": "https://ted.europa.eu/ga/notice/776018-2026/html",
+					"HRV": "https://ted.europa.eu/hr/notice/776018-2026/html",
+					"ITA": "https://ted.europa.eu/it/notice/776018-2026/html",
+					"LAV": "https://ted.europa.eu/lv/notice/776018-2026/html",
+					"LIT": "https://ted.europa.eu/lt/notice/776018-2026/html",
+					"HUN": "https://ted.europa.eu/hu/notice/776018-2026/html",
+					"MLT": "https://ted.europa.eu/mt/notice/776018-2026/html",
+					"NLD": "https://ted.europa.eu/nl/notice/776018-2026/html",
+					"POL": "https://ted.europa.eu/pl/notice/776018-2026/html",
+					"POR": "https://ted.europa.eu/pt/notice/776018-2026/html",
+					"RON": "https://ted.europa.eu/ro/notice/776018-2026/html",
+					"SLK": "https://ted.europa.eu/sk/notice/776018-2026/html",
+					"SLV": "https://ted.europa.eu/sl/notice/776018-2026/html",
+					"FIN": "https://ted.europa.eu/fi/notice/776018-2026/html",
+					"SWE": "https://ted.europa.eu/sv/notice/776018-2026/html"
+				}
+			},
+			"title-lot": {
+				"pol": [
+					"Wyłonienie Generalnego Wykonawcy dla realizacji projektu pn.: \"Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej"
+				]
+			},
+			"description-proc": {
+				"pol": "Przedmiotem Zamówienia jest wykonanie robót budowlanych związanych z realizacją zadania inwestycyjnego pn.: „Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej” Przedmiot zamówienia obejmuje w szczególności: - budowę sieci ciepłowniczej magistralnej od Elektrociepłowni „Mikołaj” przy ul. Szyb Walenty 32 do Ciepłowni „Bielszowice” przy ul. Halembskiej 160 w Rudzie Śląskiej, - budowę sieci o średnicy 2x Dz 219,1x4,5/315 mm i długości około 4 326,38 mb, - wykonanie przejść pod drogami metodami bezwykopowymi, - wykonanie studni zaworowych wraz z armaturą odcinającą i odwadniającą, - wykonanie odcinków sieci wymagających podgrzewu wstępnego rurociągów zgodnie z uprzednio przygotowanym przez Wykonawcę Projektem montażu z podgrzewem wstępnym, - wykonanie instalacji alarmowej zawilgocenia, - wykonanie prób, badań, odbiorów i dokumentacji powykonawczej."
+			}
+		},
+		{
+			"title-proc": {
+				"pol": "\"Wyłonienie Generalnego Wykonawcy dla realizacji projektu pn.: \"Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej\""
+			},
+			"deadline-receipt-tender-date-lot": ["2027-01-04+02:00"],
+			"place-of-performance-subdiv-lot": ["PL22A"],
+			"publication-number": "843521-2026",
+			"main-classification-proc": ["45232140"],
+			"procedure-identifier": "efdd8963-bd07-4685-9cd5-0fb2c3a77837",
+			"place-of-performance-city-lot": ["Ruda Śląska "],
+			"description-lot": {
+				"pol": [
+					"Przedmiotem Zamówienia jest wykonanie robót budowlanych związanych z realizacją zadania inwestycyjnego pn.: „Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej” Przedmiot zamówienia obejmuje w szczególności: - budowę sieci ciepłowniczej magistralnej od Elektrociepłowni „Mikołaj” przy ul. Szyb Walenty 32 do Ciepłowni „Bielszowice” przy ul. Halembskiej 160 w Rudzie Śląskiej, - budowę sieci o średnicy 2x Dz 219,1x4,5/315 mm i długości około 4 326,38 mb, - wykonanie przejść pod drogami metodami bezwykopowymi, - wykonanie studni zaworowych wraz z armaturą odcinającą i odwadniającą, - wykonanie odcinków sieci wymagających podgrzewu wstępnego rurociągów zgodnie z uprzednio przygotowanym przez Wykonawcę Projektem montażu z podgrzewem wstępnym, - wykonanie instalacji alarmowej zawilgocenia, - wykonanie prób, badań, odbiorów i dokumentacji powykonawczej."
+				]
+			},
+			"deadline-receipt-tender-time-lot": ["11:00:00+02:00"],
+			"classification-cpv": [
+				"45232140",
+				"45000000",
+				"45100000",
+				"45113000",
+				"44160000",
+				"44161000",
+				"45220000",
+				"45221244",
+				"45223000",
+				"45223100",
+				"45223110",
+				"45223200",
+				"45223210",
+				"45233120",
+				"45233222",
+				"45300000",
+				"45311000",
+				"45311200",
+				"45315600",
+				"51210000",
+				"71300000",
+				"71320000",
+				"71700000",
+				"45232140",
+				"45000000",
+				"45100000",
+				"45111291",
+				"45113000",
+				"44160000",
+				"44161000",
+				"45220000",
+				"45221244",
+				"71300000"
+			],
+			"publication-date": "2026-12-04+01:00",
+			"buyer-name": {
+				"pol": ["WĘGLOKOKS ENERGIA ZCP sp. z o.o"]
+			},
+			"links": {
+				"xml": {
+					"MUL": "https://ted.europa.eu/en/notice/843521-2026/xml"
+				},
+				"pdf": {
+					"BUL": "https://ted.europa.eu/bg/notice/843521-2026/pdf",
+					"SPA": "https://ted.europa.eu/es/notice/843521-2026/pdf",
+					"CES": "https://ted.europa.eu/cs/notice/843521-2026/pdf",
+					"DAN": "https://ted.europa.eu/da/notice/843521-2026/pdf",
+					"DEU": "https://ted.europa.eu/de/notice/843521-2026/pdf",
+					"EST": "https://ted.europa.eu/et/notice/843521-2026/pdf",
+					"ELL": "https://ted.europa.eu/el/notice/843521-2026/pdf",
+					"ENG": "https://ted.europa.eu/en/notice/843521-2026/pdf",
+					"FRA": "https://ted.europa.eu/fr/notice/843521-2026/pdf",
+					"GLE": "https://ted.europa.eu/ga/notice/843521-2026/pdf",
+					"HRV": "https://ted.europa.eu/hr/notice/843521-2026/pdf",
+					"ITA": "https://ted.europa.eu/it/notice/843521-2026/pdf",
+					"LAV": "https://ted.europa.eu/lv/notice/843521-2026/pdf",
+					"LIT": "https://ted.europa.eu/lt/notice/843521-2026/pdf",
+					"HUN": "https://ted.europa.eu/hu/notice/843521-2026/pdf",
+					"MLT": "https://ted.europa.eu/mt/notice/843521-2026/pdf",
+					"NLD": "https://ted.europa.eu/nl/notice/843521-2026/pdf",
+					"POL": "https://ted.europa.eu/pl/notice/843521-2026/pdf",
+					"POR": "https://ted.europa.eu/pt/notice/843521-2026/pdf",
+					"RON": "https://ted.europa.eu/ro/notice/843521-2026/pdf",
+					"SLK": "https://ted.europa.eu/sk/notice/843521-2026/pdf",
+					"SLV": "https://ted.europa.eu/sl/notice/843521-2026/pdf",
+					"FIN": "https://ted.europa.eu/fi/notice/843521-2026/pdf",
+					"SWE": "https://ted.europa.eu/sv/notice/843521-2026/pdf"
+				},
+				"pdfs": {
+					"POL": "https://ted.europa.eu/pl/notice/843521-2026/pdfs"
+				},
+				"html": {
+					"BUL": "https://ted.europa.eu/bg/notice/-/detail/843521-2026",
+					"SPA": "https://ted.europa.eu/es/notice/-/detail/843521-2026",
+					"CES": "https://ted.europa.eu/cs/notice/-/detail/843521-2026",
+					"DAN": "https://ted.europa.eu/da/notice/-/detail/843521-2026",
+					"DEU": "https://ted.europa.eu/de/notice/-/detail/843521-2026",
+					"EST": "https://ted.europa.eu/et/notice/-/detail/843521-2026",
+					"ELL": "https://ted.europa.eu/el/notice/-/detail/843521-2026",
+					"ENG": "https://ted.europa.eu/en/notice/-/detail/843521-2026",
+					"FRA": "https://ted.europa.eu/fr/notice/-/detail/843521-2026",
+					"GLE": "https://ted.europa.eu/ga/notice/-/detail/843521-2026",
+					"HRV": "https://ted.europa.eu/hr/notice/-/detail/843521-2026",
+					"ITA": "https://ted.europa.eu/it/notice/-/detail/843521-2026",
+					"LAV": "https://ted.europa.eu/lv/notice/-/detail/843521-2026",
+					"LIT": "https://ted.europa.eu/lt/notice/-/detail/843521-2026",
+					"HUN": "https://ted.europa.eu/hu/notice/-/detail/843521-2026",
+					"MLT": "https://ted.europa.eu/mt/notice/-/detail/843521-2026",
+					"NLD": "https://ted.europa.eu/nl/notice/-/detail/843521-2026",
+					"POL": "https://ted.europa.eu/pl/notice/-/detail/843521-2026",
+					"POR": "https://ted.europa.eu/pt/notice/-/detail/843521-2026",
+					"RON": "https://ted.europa.eu/ro/notice/-/detail/843521-2026",
+					"SLK": "https://ted.europa.eu/sk/notice/-/detail/843521-2026",
+					"SLV": "https://ted.europa.eu/sl/notice/-/detail/843521-2026",
+					"FIN": "https://ted.europa.eu/fi/notice/-/detail/843521-2026",
+					"SWE": "https://ted.europa.eu/sv/notice/-/detail/843521-2026"
+				},
+				"htmlDirect": {
+					"BUL": "https://ted.europa.eu/bg/notice/843521-2026/html",
+					"SPA": "https://ted.europa.eu/es/notice/843521-2026/html",
+					"CES": "https://ted.europa.eu/cs/notice/843521-2026/html",
+					"DAN": "https://ted.europa.eu/da/notice/843521-2026/html",
+					"DEU": "https://ted.europa.eu/de/notice/843521-2026/html",
+					"EST": "https://ted.europa.eu/et/notice/843521-2026/html",
+					"ELL": "https://ted.europa.eu/el/notice/843521-2026/html",
+					"ENG": "https://ted.europa.eu/en/notice/843521-2026/html",
+					"FRA": "https://ted.europa.eu/fr/notice/843521-2026/html",
+					"GLE": "https://ted.europa.eu/ga/notice/843521-2026/html",
+					"HRV": "https://ted.europa.eu/hr/notice/843521-2026/html",
+					"ITA": "https://ted.europa.eu/it/notice/843521-2026/html",
+					"LAV": "https://ted.europa.eu/lv/notice/843521-2026/html",
+					"LIT": "https://ted.europa.eu/lt/notice/843521-2026/html",
+					"HUN": "https://ted.europa.eu/hu/notice/843521-2026/html",
+					"MLT": "https://ted.europa.eu/mt/notice/843521-2026/html",
+					"NLD": "https://ted.europa.eu/nl/notice/843521-2026/html",
+					"POL": "https://ted.europa.eu/pl/notice/843521-2026/html",
+					"POR": "https://ted.europa.eu/pt/notice/843521-2026/html",
+					"RON": "https://ted.europa.eu/ro/notice/843521-2026/html",
+					"SLK": "https://ted.europa.eu/sk/notice/843521-2026/html",
+					"SLV": "https://ted.europa.eu/sl/notice/843521-2026/html",
+					"FIN": "https://ted.europa.eu/fi/notice/843521-2026/html",
+					"SWE": "https://ted.europa.eu/sv/notice/843521-2026/html"
+				}
+			},
+			"title-lot": {
+				"pol": [
+					"Wyłonienie Generalnego Wykonawcy dla realizacji projektu pn.: \"Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej"
+				]
+			},
+			"description-proc": {
+				"pol": "Przedmiotem Zamówienia jest wykonanie robót budowlanych związanych z realizacją zadania inwestycyjnego pn.: „Budowa sieci ciepłowniczej magistralnej z EC Mikołaj do dzielnicy Bielszowice w Rudzie Śląskiej” Przedmiot zamówienia obejmuje w szczególności: - budowę sieci ciepłowniczej magistralnej od Elektrociepłowni „Mikołaj” przy ul. Szyb Walenty 32 do Ciepłowni „Bielszowice” przy ul. Halembskiej 160 w Rudzie Śląskiej, - budowę sieci o średnicy 2x Dz 219,1x4,5/315 mm i długości około 4 326,38 mb, - wykonanie przejść pod drogami metodami bezwykopowymi, - wykonanie studni zaworowych wraz z armaturą odcinającą i odwadniającą, - wykonanie odcinków sieci wymagających podgrzewu wstępnego rurociągów zgodnie z uprzednio przygotowanym przez Wykonawcę Projektem montażu z podgrzewem wstępnym, - wykonanie instalacji alarmowej zawilgocenia, - wykonanie prób, badań, odbiorów i dokumentacji powykonawczej."
+			}
+		},
+		{
+			"title-proc": {
+				"pol": "Opracowanie dokumentacji na budowę centrum symulatorów w m. Latkowo z. 11931"
+			},
+			"place-of-performance-subdiv-lot": ["PL712"],
+			"publication-number": "845930-2026",
+			"main-classification-proc": ["71300000"],
+			"procedure-identifier": "181f7a43-477a-4cb8-9937-2d48cffc16fe",
+			"place-of-performance-city-lot": ["Latkowo"],
+			"deadline-receipt-request-time-lot": ["10:05:00+01:00"],
+			"description-lot": {
+				"pol": ["Opracowanie dokumentacji na budowę centrum symulatorów w m. Latkowo z. 11931"]
+			},
+			"classification-cpv": ["71300000", "71300000"],
+			"publication-date": "2026-12-04+01:00",
+			"buyer-name": {
+				"pol": ["Rejonowy Zarząd Infrastruktury w Bydgoszczy"]
+			},
+			"links": {
+				"xml": {
+					"MUL": "https://ted.europa.eu/en/notice/845930-2026/xml"
+				},
+				"pdf": {
+					"BUL": "https://ted.europa.eu/bg/notice/845930-2026/pdf",
+					"SPA": "https://ted.europa.eu/es/notice/845930-2026/pdf",
+					"CES": "https://ted.europa.eu/cs/notice/845930-2026/pdf",
+					"DAN": "https://ted.europa.eu/da/notice/845930-2026/pdf",
+					"DEU": "https://ted.europa.eu/de/notice/845930-2026/pdf",
+					"EST": "https://ted.europa.eu/et/notice/845930-2026/pdf",
+					"ELL": "https://ted.europa.eu/el/notice/845930-2026/pdf",
+					"ENG": "https://ted.europa.eu/en/notice/845930-2026/pdf",
+					"FRA": "https://ted.europa.eu/fr/notice/845930-2026/pdf",
+					"GLE": "https://ted.europa.eu/ga/notice/845930-2026/pdf",
+					"HRV": "https://ted.europa.eu/hr/notice/845930-2026/pdf",
+					"ITA": "https://ted.europa.eu/it/notice/845930-2026/pdf",
+					"LAV": "https://ted.europa.eu/lv/notice/845930-2026/pdf",
+					"LIT": "https://ted.europa.eu/lt/notice/845930-2026/pdf",
+					"HUN": "https://ted.europa.eu/hu/notice/845930-2026/pdf",
+					"MLT": "https://ted.europa.eu/mt/notice/845930-2026/pdf",
+					"NLD": "https://ted.europa.eu/nl/notice/845930-2026/pdf",
+					"POL": "https://ted.europa.eu/pl/notice/845930-2026/pdf",
+					"POR": "https://ted.europa.eu/pt/notice/845930-2026/pdf",
+					"RON": "https://ted.europa.eu/ro/notice/845930-2026/pdf",
+					"SLK": "https://ted.europa.eu/sk/notice/845930-2026/pdf",
+					"SLV": "https://ted.europa.eu/sl/notice/845930-2026/pdf",
+					"FIN": "https://ted.europa.eu/fi/notice/845930-2026/pdf",
+					"SWE": "https://ted.europa.eu/sv/notice/845930-2026/pdf"
+				},
+				"pdfs": {
+					"POL": "https://ted.europa.eu/pl/notice/845930-2026/pdfs"
+				},
+				"html": {
+					"BUL": "https://ted.europa.eu/bg/notice/-/detail/845930-2026",
+					"SPA": "https://ted.europa.eu/es/notice/-/detail/845930-2026",
+					"CES": "https://ted.europa.eu/cs/notice/-/detail/845930-2026",
+					"DAN": "https://ted.europa.eu/da/notice/-/detail/845930-2026",
+					"DEU": "https://ted.europa.eu/de/notice/-/detail/845930-2026",
+					"EST": "https://ted.europa.eu/et/notice/-/detail/845930-2026",
+					"ELL": "https://ted.europa.eu/el/notice/-/detail/845930-2026",
+					"ENG": "https://ted.europa.eu/en/notice/-/detail/845930-2026",
+					"FRA": "https://ted.europa.eu/fr/notice/-/detail/845930-2026",
+					"GLE": "https://ted.europa.eu/ga/notice/-/detail/845930-2026",
+					"HRV": "https://ted.europa.eu/hr/notice/-/detail/845930-2026",
+					"ITA": "https://ted.europa.eu/it/notice/-/detail/845930-2026",
+					"LAV": "https://ted.europa.eu/lv/notice/-/detail/845930-2026",
+					"LIT": "https://ted.europa.eu/lt/notice/-/detail/845930-2026",
+					"HUN": "https://ted.europa.eu/hu/notice/-/detail/845930-2026",
+					"MLT": "https://ted.europa.eu/mt/notice/-/detail/845930-2026",
+					"NLD": "https://ted.europa.eu/nl/notice/-/detail/845930-2026",
+					"POL": "https://ted.europa.eu/pl/notice/-/detail/845930-2026",
+					"POR": "https://ted.europa.eu/pt/notice/-/detail/845930-2026",
+					"RON": "https://ted.europa.eu/ro/notice/-/detail/845930-2026",
+					"SLK": "https://ted.europa.eu/sk/notice/-/detail/845930-2026",
+					"SLV": "https://ted.europa.eu/sl/notice/-/detail/845930-2026",
+					"FIN": "https://ted.europa.eu/fi/notice/-/detail/845930-2026",
+					"SWE": "https://ted.europa.eu/sv/notice/-/detail/845930-2026"
+				},
+				"htmlDirect": {
+					"BUL": "https://ted.europa.eu/bg/notice/845930-2026/html",
+					"SPA": "https://ted.europa.eu/es/notice/845930-2026/html",
+					"CES": "https://ted.europa.eu/cs/notice/845930-2026/html",
+					"DAN": "https://ted.europa.eu/da/notice/845930-2026/html",
+					"DEU": "https://ted.europa.eu/de/notice/845930-2026/html",
+					"EST": "https://ted.europa.eu/et/notice/845930-2026/html",
+					"ELL": "https://ted.europa.eu/el/notice/845930-2026/html",
+					"ENG": "https://ted.europa.eu/en/notice/845930-2026/html",
+					"FRA": "https://ted.europa.eu/fr/notice/845930-2026/html",
+					"GLE": "https://ted.europa.eu/ga/notice/845930-2026/html",
+					"HRV": "https://ted.europa.eu/hr/notice/845930-2026/html",
+					"ITA": "https://ted.europa.eu/it/notice/845930-2026/html",
+					"LAV": "https://ted.europa.eu/lv/notice/845930-2026/html",
+					"LIT": "https://ted.europa.eu/lt/notice/845930-2026/html",
+					"HUN": "https://ted.europa.eu/hu/notice/845930-2026/html",
+					"MLT": "https://ted.europa.eu/mt/notice/845930-2026/html",
+					"NLD": "https://ted.europa.eu/nl/notice/845930-2026/html",
+					"POL": "https://ted.europa.eu/pl/notice/845930-2026/html",
+					"POR": "https://ted.europa.eu/pt/notice/845930-2026/html",
+					"RON": "https://ted.europa.eu/ro/notice/845930-2026/html",
+					"SLK": "https://ted.europa.eu/sk/notice/845930-2026/html",
+					"SLV": "https://ted.europa.eu/sl/notice/845930-2026/html",
+					"FIN": "https://ted.europa.eu/fi/notice/845930-2026/html",
+					"SWE": "https://ted.europa.eu/sv/notice/845930-2026/html"
+				}
+			},
+			"title-lot": {
+				"pol": ["Opracowanie dokumentacji na budowę centrum symulatorów w m. Latkowo z. 11931"]
+			},
+			"deadline-receipt-request-date-lot": ["2027-01-11+01:00"],
+			"description-proc": {
+				"pol": "Opracowanie dokumentacji na budowę centrum symulatorów w m. Latkowo z. 11931"
+			}
+		},
+		{
+			"title-proc": {
+				"pol": "Monitoring przedmiotów ochrony w obszarach Natura 2000 w ramach projektu FEnIKS, w podziale na części"
+			},
+			"deadline-receipt-tender-date-lot": ["2027-01-08+01:00", "2027-01-08+01:00"],
+			"place-of-performance-subdiv-lot": ["PL22A", "PL22A"],
+			"publication-number": "850061-2026",
+			"main-classification-proc": ["90711500"],
+			"procedure-identifier": "73003a28-7bee-4296-bcea-342d3942cbf1",
+			"description-lot": {
+				"pol": [
+					"Przedmiotem zamówienia jest wykonanie ekspertyzy pn. „Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 – jaskinie i nietoperze”. Szczegółowy zakres przedmiotu zamówienia określa Załącznik nr 1.1 do SWZ – Opis Przedmiotu Zamówienia (OPZ). Pozostałe warunki dotyczące realizacji zamówienia zostały określone w Projektowanych postanowieniach umowy (PPU), stanowiących Załącznik nr 2.1 do SWZ. Wymagania związane z realizacją zamówienia w zakresie zatrudnienia przez Wykonawcę lub podwykonawcę na podstawie stosunku pracy osób wykonujących wskazane przez Zamawiającego czynności w zakresie realizacji zamówienia, jeżeli wykonanie tych czynności polega na wykonywaniu pracy w sposób określony w art. 22 § 1 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy (t.j. Dz. U. z 2026 r. poz. 1245): Zamawiający nie określa żadnych wymagań.",
+					"Przedmiotem zamówienia jest wykonanie ekspertyzy pn.: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 - siedliska przyrodnicze i mszaki Szczegółowy zakres przedmiotu zamówienia określa Załącznik nr 1.2 do SWZ – Opis Przedmiotu Zamówienia (OPZ). Pozostałe warunki dotyczące realizacji zamówienia zostały określone w Projektowanych postanowieniach umowy (PPU), stanowiących Załącznik nr 2.2 do SWZ. Wymagania związane z realizacją zamówienia w zakresie zatrudnienia przez Wykonawcę lub podwykonawcę na podstawie stosunku pracy osób wykonujących wskazane przez Zamawiającego czynności w zakresie realizacji zamówienia, jeżeli wykonanie tych czynności polega na wykonywaniu pracy w sposób określony w art. 22 § 1 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy (t.j. Dz. U. z 2026 r. poz. 1245): Zamawiający nie określa żadnych wymagań."
+				]
+			},
+			"deadline-receipt-tender-time-lot": ["09:00:00+01:00", "09:00:00+01:00"],
+			"classification-cpv": [
+				"90711500",
+				"90710000",
+				"90711500",
+				"90711500",
+				"90710000",
+				"90710000"
+			],
+			"publication-date": "2026-12-07+01:00",
+			"buyer-name": {
+				"pol": ["Regionalna Dyrekcja Ochrony Środowiska w Katowicach"]
+			},
+			"links": {
+				"xml": {
+					"MUL": "https://ted.europa.eu/en/notice/850061-2026/xml"
+				},
+				"pdf": {
+					"BUL": "https://ted.europa.eu/bg/notice/850061-2026/pdf",
+					"SPA": "https://ted.europa.eu/es/notice/850061-2026/pdf",
+					"CES": "https://ted.europa.eu/cs/notice/850061-2026/pdf",
+					"DAN": "https://ted.europa.eu/da/notice/850061-2026/pdf",
+					"DEU": "https://ted.europa.eu/de/notice/850061-2026/pdf",
+					"EST": "https://ted.europa.eu/et/notice/850061-2026/pdf",
+					"ELL": "https://ted.europa.eu/el/notice/850061-2026/pdf",
+					"ENG": "https://ted.europa.eu/en/notice/850061-2026/pdf",
+					"FRA": "https://ted.europa.eu/fr/notice/850061-2026/pdf",
+					"GLE": "https://ted.europa.eu/ga/notice/850061-2026/pdf",
+					"HRV": "https://ted.europa.eu/hr/notice/850061-2026/pdf",
+					"ITA": "https://ted.europa.eu/it/notice/850061-2026/pdf",
+					"LAV": "https://ted.europa.eu/lv/notice/850061-2026/pdf",
+					"LIT": "https://ted.europa.eu/lt/notice/850061-2026/pdf",
+					"HUN": "https://ted.europa.eu/hu/notice/850061-2026/pdf",
+					"MLT": "https://ted.europa.eu/mt/notice/850061-2026/pdf",
+					"NLD": "https://ted.europa.eu/nl/notice/850061-2026/pdf",
+					"POL": "https://ted.europa.eu/pl/notice/850061-2026/pdf",
+					"POR": "https://ted.europa.eu/pt/notice/850061-2026/pdf",
+					"RON": "https://ted.europa.eu/ro/notice/850061-2026/pdf",
+					"SLK": "https://ted.europa.eu/sk/notice/850061-2026/pdf",
+					"SLV": "https://ted.europa.eu/sl/notice/850061-2026/pdf",
+					"FIN": "https://ted.europa.eu/fi/notice/850061-2026/pdf",
+					"SWE": "https://ted.europa.eu/sv/notice/850061-2026/pdf"
+				},
+				"pdfs": {
+					"POL": "https://ted.europa.eu/pl/notice/850061-2026/pdfs"
+				},
+				"html": {
+					"BUL": "https://ted.europa.eu/bg/notice/-/detail/850061-2026",
+					"SPA": "https://ted.europa.eu/es/notice/-/detail/850061-2026",
+					"CES": "https://ted.europa.eu/cs/notice/-/detail/850061-2026",
+					"DAN": "https://ted.europa.eu/da/notice/-/detail/850061-2026",
+					"DEU": "https://ted.europa.eu/de/notice/-/detail/850061-2026",
+					"EST": "https://ted.europa.eu/et/notice/-/detail/850061-2026",
+					"ELL": "https://ted.europa.eu/el/notice/-/detail/850061-2026",
+					"ENG": "https://ted.europa.eu/en/notice/-/detail/850061-2026",
+					"FRA": "https://ted.europa.eu/fr/notice/-/detail/850061-2026",
+					"GLE": "https://ted.europa.eu/ga/notice/-/detail/850061-2026",
+					"HRV": "https://ted.europa.eu/hr/notice/-/detail/850061-2026",
+					"ITA": "https://ted.europa.eu/it/notice/-/detail/850061-2026",
+					"LAV": "https://ted.europa.eu/lv/notice/-/detail/850061-2026",
+					"LIT": "https://ted.europa.eu/lt/notice/-/detail/850061-2026",
+					"HUN": "https://ted.europa.eu/hu/notice/-/detail/850061-2026",
+					"MLT": "https://ted.europa.eu/mt/notice/-/detail/850061-2026",
+					"NLD": "https://ted.europa.eu/nl/notice/-/detail/850061-2026",
+					"POL": "https://ted.europa.eu/pl/notice/-/detail/850061-2026",
+					"POR": "https://ted.europa.eu/pt/notice/-/detail/850061-2026",
+					"RON": "https://ted.europa.eu/ro/notice/-/detail/850061-2026",
+					"SLK": "https://ted.europa.eu/sk/notice/-/detail/850061-2026",
+					"SLV": "https://ted.europa.eu/sl/notice/-/detail/850061-2026",
+					"FIN": "https://ted.europa.eu/fi/notice/-/detail/850061-2026",
+					"SWE": "https://ted.europa.eu/sv/notice/-/detail/850061-2026"
+				},
+				"htmlDirect": {
+					"BUL": "https://ted.europa.eu/bg/notice/850061-2026/html",
+					"SPA": "https://ted.europa.eu/es/notice/850061-2026/html",
+					"CES": "https://ted.europa.eu/cs/notice/850061-2026/html",
+					"DAN": "https://ted.europa.eu/da/notice/850061-2026/html",
+					"DEU": "https://ted.europa.eu/de/notice/850061-2026/html",
+					"EST": "https://ted.europa.eu/et/notice/850061-2026/html",
+					"ELL": "https://ted.europa.eu/el/notice/850061-2026/html",
+					"ENG": "https://ted.europa.eu/en/notice/850061-2026/html",
+					"FRA": "https://ted.europa.eu/fr/notice/850061-2026/html",
+					"GLE": "https://ted.europa.eu/ga/notice/850061-2026/html",
+					"HRV": "https://ted.europa.eu/hr/notice/850061-2026/html",
+					"ITA": "https://ted.europa.eu/it/notice/850061-2026/html",
+					"LAV": "https://ted.europa.eu/lv/notice/850061-2026/html",
+					"LIT": "https://ted.europa.eu/lt/notice/850061-2026/html",
+					"HUN": "https://ted.europa.eu/hu/notice/850061-2026/html",
+					"MLT": "https://ted.europa.eu/mt/notice/850061-2026/html",
+					"NLD": "https://ted.europa.eu/nl/notice/850061-2026/html",
+					"POL": "https://ted.europa.eu/pl/notice/850061-2026/html",
+					"POR": "https://ted.europa.eu/pt/notice/850061-2026/html",
+					"RON": "https://ted.europa.eu/ro/notice/850061-2026/html",
+					"SLK": "https://ted.europa.eu/sk/notice/850061-2026/html",
+					"SLV": "https://ted.europa.eu/sl/notice/850061-2026/html",
+					"FIN": "https://ted.europa.eu/fi/notice/850061-2026/html",
+					"SWE": "https://ted.europa.eu/sv/notice/850061-2026/html"
+				}
+			},
+			"title-lot": {
+				"pol": [
+					"Część 1: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 – jaskinie i nietoperze",
+					"Część 2: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 - siedliska przyrodnicze i mszaki"
+				]
+			},
+			"description-proc": {
+				"pol": "Monitoring przedmiotów ochrony w obszarach Natura 2000 w ramach projektu FEnIKS, w podziale na części Część 1: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 – jaskinie i nietoperze Część 2: Monitoring przyrodniczy w obszarze Natura 2000 Beskid Mały PLH240023 - siedliska przyrodnicze i mszaki"
+			}
+		}
+	],
+	"totalNoticeCount": 5,
+	"iterationNextToken": "AAABolSoqjoARL68c02e9NFwJnkrqiY79zy5DXdnbGyJSy6DX9cSNAZqXhFLD5N2T0WVDZEtcwoW+j3l+vnWT43/EmwouI68VGLNXuEKmE2d39+5JizaJQ==",
+	"timedOut": false
+}
