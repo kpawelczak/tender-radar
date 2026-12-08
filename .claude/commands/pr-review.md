@@ -90,6 +90,7 @@ Only when the PR touches templates or styles. Read `.claude/commands/style-guide
 - a CSS declaration or inline style that an existing `tr-*` class covers;
 - a declaration in component CSS that has no class yet but fits the library. The fix is to add the class, as the guide's Step 3 says;
 - an icon's styles in component CSS, such as its size, stroke or focus outline. They belong in a shared class in `libs/styles`, like `tr-icon`, even with a single user and even for `:focus-visible`;
+- more than 20 lines of inline `styles` in a component. They belong in `<name>.component.scss`, loaded with `styleUrl`. Detect: count the lines inside each ``styles: ` `` block the PR adds or changes;
 - a value off the scale where a step is close (`0.6rem` → `tr-p-2`);
 - a raw color outside `libs/styles/theme`, or a color added to one theme and not the other;
 - a class the PR adds to `libs/styles` that repeats an existing one, isn't used, or is made for one component;
