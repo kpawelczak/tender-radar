@@ -21,7 +21,20 @@ describe('FileTenderStorage', () => {
 
 		await new FileTenderStorage(path).save([tender()]);
 
-		expect(JSON.parse(await readFile(path, 'utf8'))).toEqual([tender()]);
+		expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({
+			fetchedAt: null,
+			tenders: [tender()],
+		});
+	});
+
+	it('reads a file from before it had the time of the last fetch', async () => {
+		const path = join(folder, 'tenders.json');
+		await writeFile(path, JSON.stringify([tender()]));
+		const storage = new FileTenderStorage(path);
+
+		const saved = [await storage.get('procedure-1'), await storage.fetchedAt()];
+
+		expect(saved).toEqual([tender(), null]);
 	});
 
 	it('fails without overwriting a file that it cannot read', async () => {

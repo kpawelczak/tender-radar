@@ -63,13 +63,13 @@ State lives in signals:
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app on http://localhost:4200, with the tenders that the job saved in `data/tenders.json`.
+Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app on http://localhost:4200 and the API next to it, with the same settings. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing needs an AWS account.
 
 | Check | Command |
 |---|---|
 | Formatting | `npm run format:check`, and `npm run format` to fix it. It skips Markdown |
 | Lint | `npx nx run-many -t lint` |
-| Unit tests | `npx nx run-many -t test` |
+| Unit tests | `npx nx run-many -t test`. The tests of the DynamoDB storage are skipped unless `DYNAMODB_TEST_URL` has the address of DynamoDB Local |
 | Build | `npx nx run-many -t build` |
 | Playwright | `npx nx run-many -t e2e`. It tests the production build on port 4300. Run `npx playwright install chromium` once first |
 

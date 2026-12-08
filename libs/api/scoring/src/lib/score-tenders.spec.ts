@@ -47,7 +47,11 @@ function fakeStorage(saved: Tender[]): Storage & { scores: Map<string, TenderSco
 	return {
 		scores,
 		list: async () => saved,
-		saveScore: async (id, score) => void scores.set(id, score),
+		get: async (id) => saved.find((tender) => tender.id === id) ?? null,
+		saveScore: async ({ id }, score) => {
+			scores.set(id, score);
+			return true;
+		},
 	};
 }
 
@@ -122,6 +126,21 @@ describe('scoreTenders', () => {
 
 		await expect(result).rejects.toThrow('The disk is full');
 		expect(scorer.usage.calls).toBe(1);
+	});
+
+	it('counts a score as failed when the tender changed in the meantime, and goes on', async () => {
+		const storage = fakeStorage(tenders('1', '2'));
+		storage.saveScore = async ({ id }) => id !== '1';
+		const logger = fakeLogger();
+
+		await scoreTenders(settings(50), { scorer: fakeScorer(), storage, logger, now });
+
+		expect(logger.warn).toHaveBeenCalledExactlyOnceWith(
+			'The notice 1-2026 changed while it was being scored',
+		);
+		expect(logger.info).toHaveBeenCalledExactlyOnceWith(
+			expect.stringMatching(/^Scored 1 tenders: .* Failed 1. 1 are left/),
+		);
 	});
 
 	it('reports what was scored, what is left, and what it used', async () => {

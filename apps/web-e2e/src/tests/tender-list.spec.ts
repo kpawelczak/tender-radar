@@ -36,6 +36,10 @@ test.describe('Tender list', () => {
 		await expect(listPage.status).toHaveText('5 tenders');
 	});
 
+	test('says when the tenders were last updated, in Polish time', async ({ listPage }) => {
+		await expect(listPage.updated).toHaveText('Updated 8 Dec 2026, 06:00');
+	});
+
 	test('shows why a tender is worth opening, and until when', async ({ listPage }) => {
 		const card = listPage.card(STORM_DRAINS.title);
 

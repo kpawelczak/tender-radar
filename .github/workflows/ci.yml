@@ -23,6 +23,12 @@ jobs:
     name: Format, lint, test, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      dynamodb:
+        image: amazon/dynamodb-local:3.3.2
+        ports: ['8000:8000']
+    env:
+      DYNAMODB_TEST_URL: http://localhost:8000
     steps:
       - uses: actions/checkout@v7
         with:

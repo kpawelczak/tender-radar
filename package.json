@@ -20,6 +20,8 @@
 		"@angular/platform-browser": "~22.2.0",
 		"@angular/router": "~22.2.0",
 		"@anthropic-ai/sdk": "^1.18.0",
+		"@aws-sdk/client-dynamodb": "^3.1186.0",
+		"@aws-sdk/lib-dynamodb": "^3.1186.0",
 		"rxjs": "~7.8.0",
 		"tslib": "^2.3.0",
 		"zod": "^4.6.7"
@@ -41,7 +43,9 @@
 		"@nx/web": "24.1.1",
 		"@playwright/test": "^1.65.2",
 		"@schematics/angular": "~22.2.0",
+		"@types/aws-lambda": "^8.10.164",
 		"@types/node": "^22.0.0",
+		"ajv": "^8.20.0",
 		"angular-eslint": "^22.5.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.0.0",
