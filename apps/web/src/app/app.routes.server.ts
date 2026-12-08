@@ -1,7 +1,10 @@
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
 import { Language } from '@tender-radar/web/core';
 
-/** The folder of the details page without a tender. `app-pages.js` sends it for every tender. */
+/**
+ * The folder of the details page without a tender. `app-pages.js` sends the page for every tender,
+ * and `tender-radar-stack.ts` uploads it, both by this name.
+ */
 const ANY_TENDER = 'any';
 
 const polishRoutes: ServerRoute[] = [

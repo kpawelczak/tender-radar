@@ -223,7 +223,7 @@ export class TenderRadarStack extends Stack {
 			cacheControl: [CacheControl.fromString('public, max-age=31536000, immutable')],
 			prune: false,
 		});
-		const index = new BucketDeployment(this, 'WebIndex', {
+		const pages = new BucketDeployment(this, 'WebIndex', {
 			destinationBucket: bucket,
 			sources: [Source.asset(WEB_FOLDER, { exclude: ['*', '!en', '!tenders', '!any', '!*.html'] })],
 			cacheControl: [CacheControl.noCache()],
@@ -231,7 +231,7 @@ export class TenderRadarStack extends Stack {
 			distribution,
 			distributionPaths: ['/', '/index.html', '/en/index.csr.html', '/tenders/any/index.html'],
 		});
-		index.node.addDependency(files);
+		pages.node.addDependency(files);
 	}
 
 	private createFunction(
