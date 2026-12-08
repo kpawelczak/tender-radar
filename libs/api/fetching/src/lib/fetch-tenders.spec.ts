@@ -1,9 +1,11 @@
-import { SaveResult, TenderStorage } from '@tender-radar/api/core';
+import { SaveResult } from '@tender-radar/api/core';
+import { fakeLogger } from '@tender-radar/api/core/testing';
 import { FetchSettings } from './fetch-settings';
 import { fetchTenders, FetchTendersDependencies } from './fetch-tenders';
 import { TED_NOTICE_FIELDS } from './ted-notice';
 
 type Client = FetchTendersDependencies['client'];
+type Storage = FetchTendersDependencies['storage'];
 
 const settings: FetchSettings = { categories: ['7132*'], country: 'POL', lookBackDays: 45 };
 
@@ -26,7 +28,7 @@ function clientWith(...pages: unknown[][]): Client {
 }
 
 /** Remembers the publication numbers of what it is told to save. */
-function fakeStorage(...results: SaveResult[]): TenderStorage & { saved: string[] } {
+function fakeStorage(...results: SaveResult[]): Storage & { saved: string[] } {
 	const saved: string[] = [];
 	return {
 		saved,
@@ -35,10 +37,6 @@ function fakeStorage(...results: SaveResult[]): TenderStorage & { saved: string[
 			return results.shift() ?? { added: tenders.length, updated: 0 };
 		},
 	};
-}
-
-function fakeLogger() {
-	return { info: vi.fn<Console['info']>(), warn: vi.fn<Console['warn']>() };
 }
 
 describe('fetchTenders', () => {

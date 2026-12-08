@@ -7,7 +7,7 @@ import { TED_NOTICE_FIELDS } from './ted-notice';
 
 export interface FetchTendersDependencies {
 	client: Pick<TedClient, 'search'>;
-	storage: TenderStorage;
+	storage: Pick<TenderStorage, 'save'>;
 	logger: Pick<Console, 'info' | 'warn'>;
 }
 

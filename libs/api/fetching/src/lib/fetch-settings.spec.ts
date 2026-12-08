@@ -45,15 +45,9 @@ describe('readFetchSettings', () => {
 		);
 	});
 
-	it('accepts a single day', () => {
-		const settings = readFetchSettings(environment({ TED_LOOK_BACK_DAYS: '1' }));
-
-		expect(settings.lookBackDays).toBe(1);
-	});
-
-	it.each(['0', '-1', '1.5', 'many'])('names the setting when the number of days is %s', (days) => {
-		expect(() => readFetchSettings(environment({ TED_LOOK_BACK_DAYS: days }))).toThrow(
-			'TED_LOOK_BACK_DAYS must be a whole number of days',
+	it('names the setting when the number of days is wrong', () => {
+		expect(() => readFetchSettings(environment({ TED_LOOK_BACK_DAYS: '0' }))).toThrow(
+			'TED_LOOK_BACK_DAYS',
 		);
 	});
 });

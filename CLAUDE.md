@@ -63,7 +63,7 @@ State lives in signals:
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm start` serves the web app on http://localhost:4200, with the tenders that the job saved in `data/tenders.json`.
+Use the Node.js version in `.nvmrc`. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. It needs an API key and costs money, so don't run it without asking. `npm start` serves the web app on http://localhost:4200, with the tenders that the job saved in `data/tenders.json`.
 
 | Check | Command |
 |---|---|

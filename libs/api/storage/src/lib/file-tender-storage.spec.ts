@@ -1,8 +1,9 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { tender } from '@tender-radar/common/interface/testing';
 import { FileTenderStorage } from './file-tender-storage';
-import { tender, testTenderStorage } from './test-tender-storage';
+import { testTenderStorage } from './test-tender-storage';
 
 describe('FileTenderStorage', () => {
 	let folder: string;
@@ -13,13 +14,7 @@ describe('FileTenderStorage', () => {
 
 	afterEach(() => rm(folder, { recursive: true }));
 
-	testTenderStorage(async () => {
-		const path = join(folder, 'tenders.json');
-		return {
-			storage: new FileTenderStorage(path),
-			readSaved: async () => JSON.parse(await readFile(path, 'utf8')),
-		};
-	});
+	testTenderStorage(async () => new FileTenderStorage(join(folder, 'tenders.json')));
 
 	it('creates the file and its folders when they are missing', async () => {
 		const path = join(folder, 'new', 'data', 'tenders.json');

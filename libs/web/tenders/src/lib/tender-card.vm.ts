@@ -1,5 +1,11 @@
 import { TenderDeadline, TenderListItem, TenderScore } from '@tender-radar/common/interface';
-import { daysUntil, isPast, PolishTime } from '@tender-radar/common/utils';
+import {
+	daysUntil,
+	GOOD_SCORE,
+	isPast,
+	PolishTime,
+	POSSIBLE_SCORE,
+} from '@tender-radar/common/utils';
 import { provinces } from './place.vm';
 
 export enum Fit {
@@ -18,7 +24,9 @@ export interface TenderCard {
 	deadline: DeadlineLabel;
 }
 
-export interface ScoreLabel extends TenderScore {
+export interface ScoreLabel {
+	value: number;
+	reason: string;
 	fit: Fit;
 	label: string;
 }
@@ -28,10 +36,6 @@ export interface DeadlineLabel {
 	date: string | null;
 	isUrgent: boolean;
 }
-
-/** The lowest scores of a good and a possible fit. Placeholders until scoring is measured (#7). */
-const GOOD_SCORE = 80;
-const POSSIBLE_SCORE = 40;
 
 const URGENT_DAYS = 10;
 
@@ -65,9 +69,9 @@ function firstAndMore(names: string[]): string {
 	return names.length > 1 ? `${names[0]} +${names.length - 1} more` : (names[0] ?? '');
 }
 
-function toScoreLabel(score: TenderScore): ScoreLabel {
-	const fit = toFit(score.value);
-	return { ...score, fit, label: FIT_LABELS[fit] };
+function toScoreLabel({ value, reason }: TenderScore): ScoreLabel {
+	const fit = toFit(value);
+	return { value, reason: reason.en, fit, label: FIT_LABELS[fit] };
 }
 
 function toFit(score: number): Fit {

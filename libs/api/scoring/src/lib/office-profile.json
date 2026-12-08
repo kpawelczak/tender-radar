@@ -1,0 +1,31 @@
+{
+	"designs": [
+		"river works",
+		"flood protection",
+		"water retention",
+		"stormwater drainage",
+		"sewer networks",
+		"sewage treatment plants",
+		"water supply networks"
+	],
+	"designIncludes": ["obtaining permits", "designer's supervision (nadzór autorski)"],
+	"regions": {
+		"PL21": "małopolskie",
+		"PL22": "śląskie",
+		"PL51": "dolnośląskie",
+		"PL52": "opolskie",
+		"PL82": "podkarpackie"
+	},
+	"size": "a small team that can take one large project at a time",
+	"onlyWithPartner": [
+		"design and build",
+		"other work that includes design, such as land clean-up with a design part"
+	],
+	"doesNotDo": [
+		"construction without design",
+		"supervising someone else's construction (nadzór inwestorski, inżynier kontraktu)",
+		"nature surveys",
+		"land clean-up without design",
+		"design of roads or buildings"
+	]
+}
