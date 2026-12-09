@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { CreateTableCommand, DynamoDBClient, waitUntilTableExists } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import {
+	BatchGetCommandInput,
+	DynamoDBDocumentClient,
+	PutCommandInput,
+} from '@aws-sdk/lib-dynamodb';
 import { requiredSetting } from '@tender-radar/api/core';
 import { tender, tenderScore } from '@tender-radar/common/interface/testing';
 import { DynamoTenderStorage } from './dynamo-tender-storage';
@@ -17,6 +21,46 @@ function openClient(): DynamoDBDocumentClient {
 		credentials: { accessKeyId: 'local', secretAccessKey: 'local' },
 	});
 	return DynamoDBDocumentClient.from(client);
+}
+
+type Keys = Record<string, unknown>[];
+
+const TABLE = 'tenders';
+
+/**
+ * Keeps the records in a map and never sends a request. It reads at most `keysAtOnce` keys,
+ * and leaves the others unprocessed. It saves every record without checking the condition.
+ */
+function fakeClient(
+	records: Map<unknown, unknown>,
+	keysAtOnce: number,
+	onRead?: (keys: Keys) => void,
+): DynamoDBDocumentClient {
+	const client = DynamoDBDocumentClient.from(new DynamoDBClient({ region: 'local' }));
+	client.middlewareStack.add(
+		(_next, { commandName }) =>
+			async ({ input }) => {
+				if (commandName === 'PutItemCommand') {
+					const { Item } = input as PutCommandInput;
+					records.set(Item?.['key'], Item);
+					return { output: { $metadata: {} }, response: null };
+				}
+				if (commandName !== 'BatchGetItemCommand') throw new Error(`No answer to ${commandName}`);
+
+				const keys = (input as BatchGetCommandInput).RequestItems?.[TABLE].Keys ?? [];
+				onRead?.(keys);
+				const found = keys.slice(0, keysAtOnce).flatMap(({ key }) => records.get(key) ?? []);
+				const unprocessed = keys.slice(keysAtOnce);
+				const output = {
+					$metadata: {},
+					Responses: { [TABLE]: found },
+					UnprocessedKeys: unprocessed.length ? { [TABLE]: { Keys: unprocessed } } : {},
+				};
+				return { output, response: null };
+			},
+		{ step: 'initialize' },
+	);
+	return client;
 }
 
 describe.skipIf(isSkipped)('DynamoTenderStorage', () => {
@@ -80,5 +124,29 @@ describe.skipIf(isSkipped)('DynamoTenderStorage', () => {
 		expect(result).toEqual({ added: 0, updated: 1, tooLarge: [] });
 		expect(isScored).toBe(true);
 		expect(await storage.get('procedure-1')).toEqual({ ...correction, score: tenderScore() });
+	});
+});
+
+describe('DynamoTenderStorage on a busy table', () => {
+	it.each([
+		{ name: 'asks once when every key is read', count: 2, keysAtOnce: 2, asked: [2] },
+		{ name: 'asks again for the keys that are left', count: 5, keysAtOnce: 2, asked: [5, 3, 1] },
+		{
+			name: 'asks for the keys that are left together with the next ones',
+			count: 150,
+			keysAtOnce: 60,
+			asked: [100, 90, 30],
+		},
+	])('$name', async ({ count, keysAtOnce, asked }) => {
+		const records = new Map<unknown, unknown>();
+		const tenders = Array.from({ length: count }, (_, index) => tender({ id: `${index}` }));
+		await new DynamoTenderStorage(fakeClient(records, 100), TABLE).save(tenders);
+		const onRead = vi.fn<(keys: Keys) => void>();
+		const storage = new DynamoTenderStorage(fakeClient(records, keysAtOnce, onRead), TABLE);
+
+		const result = await storage.save(tenders);
+
+		expect(result).toEqual({ added: 0, updated: 0, tooLarge: [] });
+		expect(onRead.mock.calls.map(([keys]) => keys.length)).toEqual(asked);
 	});
 });

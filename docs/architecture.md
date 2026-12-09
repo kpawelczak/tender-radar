@@ -68,7 +68,7 @@ Backend code is handed its storage, HTTP and Claude clients instead of creating 
 | TED client | Fake HTTP responses, including paging, timeouts and retries |
 | Scoring | A fake Claude client that returns valid, invalid and failed responses |
 | API endpoints | The handler is called as a function with a sample request and in-memory storage |
-| Storage | The same tests run against the local file version and DynamoDB Local |
+| Storage | The same tests run against the local file version and DynamoDB Local. A fake client covers what DynamoDB Local never does, such as leaving keys unprocessed |
 | Infrastructure | Checks on the CloudFormation template that CDK creates, without an AWS account |
 | Web app flows | Playwright with fixed test data, so results don't depend on the day's notices |
 | Scoring quality | Real Claude calls on the labelled notices, started by hand. The method and the results are in [docs/scoring](scoring/README.md) |
