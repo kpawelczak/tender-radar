@@ -16,7 +16,6 @@ const now = { date: '2026-12-08', time: '10:00:00' };
 const FIRST = '00000000-0000-4000-8000-000000000001';
 const SECOND = '00000000-0000-4000-8000-000000000002';
 
-/** Keeps the pages in memory, by their path. */
 class MemoryPageStore implements PageStore {
 	readonly pages = new Map<string, string>();
 
@@ -36,7 +35,6 @@ function fakeRenderer() {
 	};
 }
 
-/** `get` finds every listed tender, unless `saved` says otherwise. */
 function fakeStorage(listed: Tender[], saved: Tender[] = listed): Storage {
 	return {
 		list: async () => listed,
