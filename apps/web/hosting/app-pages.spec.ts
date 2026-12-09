@@ -1,20 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { loadAppPages } from './load-app-pages.mjs';
 
-interface PageRequest {
-	uri: string;
-	querystring: Record<string, { value: string }>;
-}
-
-type Handler = (event: { request: PageRequest }) => Promise<PageRequest>;
-
-// CloudFront needs a file without exports, so it can't be imported. A script can't import either,
-// so the import of `cloudfront` becomes a variable, with no ready pages.
-const appPages = readFileSync('apps/web/hosting/app-pages.js', 'utf8');
-const handler: Handler = runInNewContext(
-	`${appPages.replace("import cf from 'cloudfront';", '')}; handler`,
-	{ cf: { kvs: () => ({ exists: async () => false }) } },
-);
+const handler = loadAppPages({ exists: async () => false });
 
 describe('The CloudFront rule for the pages', () => {
 	it.each([
