@@ -24,7 +24,7 @@ export interface TenderCard {
 export function toCard(
 	tender: TenderListItem,
 	mark: Mark | null,
-	now: PolishTime,
+	now: PolishTime | null,
 	language: Language,
 ): TenderCard {
 	const origin = [firstAndMore(tender.buyers), firstAndMore(placeNames(tender.place))];

@@ -23,7 +23,7 @@
 			"options": {
 				"commands": [
 					"tsc -p apps/api/tsconfig.json",
-					"esbuild apps/api/src/fetch-tenders.ts apps/api/src/run-fetch-tenders.ts apps/api/src/score-tenders.ts apps/api/src/run-score-tenders.ts apps/api/src/measure-scoring.ts apps/api/src/save-examples.ts apps/api/src/serve-api.ts apps/api/src/tenders-api.ts --bundle --platform=node --main-fields=module,main --target=node22 --format=esm --sourcemap --tsconfig=apps/api/tsconfig.json --outdir=dist/apps/api --out-extension:.js=.mjs"
+					"esbuild apps/api/src/fetch-tenders.ts apps/api/src/run-fetch-tenders.ts apps/api/src/score-tenders.ts apps/api/src/run-score-tenders.ts apps/api/src/measure-scoring.ts apps/api/src/run-render-pages.ts apps/api/src/save-examples.ts apps/api/src/serve-api.ts apps/api/src/tenders-api.ts --bundle --platform=node --main-fields=module,main --target=node22 --format=esm --sourcemap --tsconfig=apps/api/tsconfig.json --outdir=dist/apps/api --out-extension:.js=.mjs"
 				],
 				"parallel": false
 			}
@@ -56,6 +56,13 @@
 			"dependsOn": ["build"],
 			"options": {
 				"command": "node --enable-source-maps dist/apps/api/run-score-tenders.mjs"
+			}
+		},
+		"render-pages": {
+			"executor": "nx:run-commands",
+			"dependsOn": ["build", { "projects": ["web"], "target": "build" }],
+			"options": {
+				"command": "node --enable-source-maps dist/apps/api/run-render-pages.mjs"
 			}
 		},
 		"measure-scoring": {

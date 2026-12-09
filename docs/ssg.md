@@ -9,7 +9,7 @@ This doc says how Tender Radar uses it and why. The short version of each decisi
 | Page | Rendered | Tenders in the HTML | Status |
 |---|---|---|---|
 | Polish list and details | During the build | No, only the page around them while they load | Done in #28 |
-| Polish list and every listed tender | After each daily run | Yes | Planned in #35 |
+| Polish list and every listed tender | After each daily run | Yes | `npm run render-pages` renders them into a folder. Rendering on AWS and serving them is planned in #35 |
 | English pages | In the browser | No | Stays this way |
 
 ## From the address to a working page
@@ -61,7 +61,22 @@ The scripts and the styles have a hash in their names, so they can be cached for
 
 ## Decisions for the tenders' pages (#35)
 
-None of this is built yet, and the numbers are estimates. The issue starts with measuring how long rendering takes, and that can still change the plan.
+The rendering is built. Running it on AWS and serving the pages are not yet.
+
+### How a page is rendered with saved data
+The build keeps its server code (`outputMode: 'server'`), and `main.server.ts` exports `renderPage`. It renders an address with Angular's `renderApplication`, and gets the data through `PAGE_DATA`, which only it provides. On the server, `ReadyTendersInfra` takes the place of `TendersInfra`: it gives that data, and without any it never answers, as during the build.
+
+`libs/api/rendering` decides which pages to render, and saves the ones that changed. The backend never imports the web app's code, so `WebPageRenderer` loads the server build from its folder when the job runs. Angular asks for a server entry to keep that build, so `server.ts` is there, and nothing runs it.
+
+Rendering a tender's page takes about 16 ms on a desktop, and the list about 150 ms. The numbers are in #35.
+
+### The browser starts with the same data
+The page carries the data it was rendered with, in Angular's `TransferState`. `TendersInfra` gives it first, so the browser's first render shows the same tenders as the HTML, and Angular keeps the elements. Then it loads the current data, so a page that is older than the data corrects itself. Only the first request of a page uses it. [transfer-state.md](transfer-state.md) says why it's `TransferState` under our own keys, and not Angular's HTTP transfer cache.
+
+### What depends on the time or the visitor waits for the app
+`HAS_STARTED` is false on the server and in the browser's first render, and true once the app has rendered. Until then, the clock is null and there are no marks. So a page shows the deadline's date but not the days left, every tender counts as open, and no tender is marked. Then the app adds them.
+
+The list leaves out the tenders that were closed when it was rendered, because they stay closed. The browser hides the ones that close later.
 
 ### A Lambda function renders them after scoring
 
@@ -89,6 +104,8 @@ A list address with filters gets the empty list page, because the full one would
 
 - Code that runs while a page is created also runs in Node.js, where `localStorage` and other browser APIs don't exist.
 - The first render in the browser has to have the same elements as the rendered HTML. Otherwise hydration fails. Angular reports this in full only in a development build.
+- What depends on the time or the visitor waits for `HAS_STARTED`, because the pages rendered after the build have tenders in them.
+- To see the pages with tenders, run `npm run render-pages`. It renders the saved tenders into `PAGES_FOLDER`.
 - CloudFront runs `app-pages.js` in its own JavaScript engine, which supports less syntax than Node.js. Lint finds destructuring, which has already broken the site once. Before you deploy a change of this file, run it with `aws cloudfront test-function`.
 - The folder name `any` is in three places: `app.routes.server.ts`, `app-pages.js` and `tender-radar-stack.ts`.
 - To see a page as it is before the app starts, build the app, run `npx nx run web:serve-static`, and block `*.js` in the browser's developer tools.

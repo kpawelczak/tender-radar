@@ -1,13 +1,18 @@
-import { DOCUMENT, inject, Injectable, signal } from '@angular/core';
+import { computed, DOCUMENT, inject, Injectable, signal } from '@angular/core';
+import { HAS_STARTED } from './has-started';
 import { Mark, Marks, readMark } from './mark.vm';
 
 const STORAGE_KEY = 'marks';
 
+const NO_MARKS: Marks = new Map();
+
 @Injectable({ providedIn: 'root' })
 export class MarksRepository {
 	private readonly current = signal(readMarks());
+	private readonly hasStarted = inject(HAS_STARTED);
 
-	readonly marks = this.current.asReadonly();
+	/** Empty until the app has started, because a page rendered ahead has no marks. */
+	readonly marks = computed(() => (this.hasStarted() ? this.current() : NO_MARKS));
 
 	constructor() {
 		// The browser sends this only to the other tabs.
