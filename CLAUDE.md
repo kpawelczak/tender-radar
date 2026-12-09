@@ -98,4 +98,5 @@ npx nx affected -t lint test build --base=origin/master
 | `/style-guide` | How to style a component with the `tr-*` classes, and how to add a missing one |
 | `/ship-issue <n>` | Takes an issue to a reviewed PR |
 | `/pr-review [n]` | Reviews a PR's structure against the rules above |
+| `/check-comments [target]` | Checks whether review comments are right, with the proof, before anyone acts on them |
 | `/merge <n>` | Merges a PR once every review comment is handled |
