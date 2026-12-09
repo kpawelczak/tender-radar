@@ -15,6 +15,8 @@ export enum DeadlineStatus {
 	CLOSED = 'closed',
 	CLOSES_TODAY = 'closesToday',
 	OPEN = 'open',
+	/** The days left wait until the app has started. Until then, only the date shows. */
+	NOT_COUNTED = 'notCounted',
 }
 
 /** `tr-deadline-text` puts the status into words. */
@@ -62,7 +64,7 @@ export function toScoreLabel({ value, reason }: TenderListScore, language: Langu
 
 export function toDeadlineLabel(
 	deadline: TenderDeadline | null,
-	now: PolishTime,
+	now: PolishTime | null,
 	language: Language,
 ): DeadlineLabel {
 	if (!deadline) {
@@ -70,6 +72,7 @@ export function toDeadlineLabel(
 	}
 
 	const date = toDateLabel(deadline.date, language);
+	if (!now) return { status: DeadlineStatus.NOT_COUNTED, daysLeft: 0, date, isUrgent: false };
 	if (isPast(deadline, now)) {
 		return { status: DeadlineStatus.CLOSED, daysLeft: 0, date, isUrgent: false };
 	}

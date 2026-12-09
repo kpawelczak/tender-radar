@@ -28,7 +28,7 @@ export interface NoticeFact {
 
 export function toDetails(
 	tender: TenderDetails,
-	now: PolishTime,
+	now: PolishTime | null,
 	language: Language,
 ): TenderDetailsView {
 	return {

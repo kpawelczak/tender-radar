@@ -33,7 +33,7 @@ export function selectTenders(
 	tenders: readonly TenderListItem[],
 	marks: Marks,
 	filters: TenderFilters,
-	now: PolishTime,
+	now: PolishTime | null,
 ): TenderListItem[] {
 	const words = simplify(filters.search).split(/\s+/).filter(Boolean);
 	return tenders
@@ -63,8 +63,9 @@ export function updatedLabel(list: TenderList | null, language: Language): strin
 	return $localize`Updated ${date}:date:`;
 }
 
-function isOpen({ deadline }: TenderListItem, now: PolishTime): boolean {
-	return !deadline || !isPast(deadline, now);
+/** Without the time, every tender counts as open until the app has started. */
+function isOpen({ deadline }: TenderListItem, now: PolishTime | null): boolean {
+	return !deadline || !now || !isPast(deadline, now);
 }
 
 function hasWords(tender: TenderListItem, words: string[]): boolean {
@@ -83,7 +84,7 @@ function simplify(text: string): string {
 		.replaceAll('ł', 'l');
 }
 
-function compareBy(sort: TenderSort, now: PolishTime): Compare {
+function compareBy(sort: TenderSort, now: PolishTime | null): Compare {
 	const byDeadline = compareByDeadline(now);
 	switch (sort) {
 		case TenderSort.SCORE:
@@ -96,7 +97,7 @@ function compareBy(sort: TenderSort, now: PolishTime): Compare {
 }
 
 /** The nearest deadline first, then the tenders without one, then the closed ones, latest first. */
-function compareByDeadline(now: PolishTime): Compare {
+function compareByDeadline(now: PolishTime | null): Compare {
 	const group = (tender: TenderListItem) => (!isOpen(tender, now) ? 2 : tender.deadline ? 0 : 1);
 	return (a, b) => {
 		const order = a.deadline && b.deadline ? compareDeadlines(a.deadline, b.deadline) : 0;

@@ -1,6 +1,14 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { HAS_STARTED } from '@tender-radar/web/core';
 import { Mark } from './mark.vm';
 import { MarksRepository } from './marks.repository';
+
+/** Marks show only once the app has started in the browser. */
+function startedRepository(): MarksRepository {
+	TestBed.configureTestingModule({ providers: [{ provide: HAS_STARTED, useValue: signal(true) }] });
+	return TestBed.inject(MarksRepository);
+}
 
 describe('MarksRepository', () => {
 	beforeEach(() => localStorage.clear());
@@ -11,7 +19,7 @@ describe('MarksRepository', () => {
 		// Visitors already have this key and these values, so a rename must fail here.
 		localStorage.setItem('marks', '{"a":"interesting","b":"notInteresting"}');
 
-		const repository = TestBed.inject(MarksRepository);
+		const repository = startedRepository();
 
 		expect([...repository.marks()]).toEqual([
 			['a', Mark.INTERESTING],
@@ -22,7 +30,7 @@ describe('MarksRepository', () => {
 	it('skips an unknown mark and keeps the others', () => {
 		localStorage.setItem('marks', '{"a":"maybe","b":null,"c":"interesting"}');
 
-		const repository = TestBed.inject(MarksRepository);
+		const repository = startedRepository();
 
 		expect([...repository.marks()]).toEqual([['c', Mark.INTERESTING]]);
 	});
@@ -32,7 +40,7 @@ describe('MarksRepository', () => {
 		(saved) => {
 			localStorage.setItem('marks', saved);
 
-			const repository = TestBed.inject(MarksRepository);
+			const repository = startedRepository();
 
 			expect([...repository.marks()]).toEqual([]);
 		},
@@ -44,14 +52,14 @@ describe('MarksRepository', () => {
 			throw new DOMException('Access is denied', 'SecurityError');
 		});
 
-		const repository = TestBed.inject(MarksRepository);
+		const repository = startedRepository();
 
 		expect([...repository.marks()]).toEqual([]);
 	});
 
 	it('takes over the marks that another tab saved', () => {
 		localStorage.setItem('marks', '{"a":"interesting"}');
-		const repository = TestBed.inject(MarksRepository);
+		const repository = startedRepository();
 		expect([...repository.marks()]).toEqual([['a', Mark.INTERESTING]]);
 
 		localStorage.setItem('marks', '{"b":"notInteresting"}');
