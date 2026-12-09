@@ -1,0 +1,7 @@
+{
+	"name": "api-rendering",
+	"$schema": "../../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "library",
+	"sourceRoot": "libs/api/rendering/src",
+	"tags": ["side:api", "type:feature"]
+}
