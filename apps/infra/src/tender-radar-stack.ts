@@ -46,6 +46,10 @@ import { Construct } from 'constructs';
 export interface TenderRadarStackProps extends StackProps {
 	/** The settings that the jobs also use, and those for the deployment. */
 	environment: Environment;
+	/** The built files of the Lambda functions. */
+	apiFolder: string;
+	/** The built files of the web app. */
+	webFolder: string;
 }
 
 /** Entered by hand, because CloudFormation can't create an encrypted parameter. */
@@ -56,20 +60,24 @@ const MONTHLY_BUDGET_USD = 5;
 /** The longest that Lambda allows. */
 const JOB_TIMEOUT = Duration.minutes(15);
 
-/** This file is bundled to `dist/apps/infra`, next to what it deploys. */
-const API_FOLDER = join(__dirname, '../api');
-const WEB_FOLDER = join(__dirname, '../web/browser');
-
 const APP_PAGES_FILE = join(__dirname, '../../../apps/web/hosting/app-pages.js');
 
 /** Everything that runs on AWS. Nothing in it is billed by the hour. */
 export class TenderRadarStack extends Stack {
 	private readonly environmentSettings: Environment;
+	private readonly apiFolder: string;
+	private readonly webFolder: string;
 	private readonly table: ITable;
 
-	constructor(scope: Construct, id: string, { environment, ...props }: TenderRadarStackProps) {
+	constructor(
+		scope: Construct,
+		id: string,
+		{ environment, apiFolder, webFolder, ...props }: TenderRadarStackProps,
+	) {
 		super(scope, id, props);
 		this.environmentSettings = environment;
+		this.apiFolder = apiFolder;
+		this.webFolder = webFolder;
 		this.table = this.createTable();
 
 		const email = this.setting('ALERT_EMAIL');
@@ -219,13 +227,15 @@ export class TenderRadarStack extends Stack {
 	private uploadWeb(bucket: Bucket, distribution: Distribution): void {
 		const files = new BucketDeployment(this, 'WebFiles', {
 			destinationBucket: bucket,
-			sources: [Source.asset(WEB_FOLDER, { exclude: ['*.html'] })],
+			sources: [Source.asset(this.webFolder, { exclude: ['*.html'] })],
 			cacheControl: [CacheControl.fromString('public, max-age=31536000, immutable')],
 			prune: false,
 		});
 		const pages = new BucketDeployment(this, 'WebIndex', {
 			destinationBucket: bucket,
-			sources: [Source.asset(WEB_FOLDER, { exclude: ['*', '!en', '!tenders', '!any', '!*.html'] })],
+			sources: [
+				Source.asset(this.webFolder, { exclude: ['*', '!en', '!tenders', '!any', '!*.html'] }),
+			],
 			cacheControl: [CacheControl.noCache()],
 			prune: false,
 			distribution,
@@ -245,7 +255,7 @@ export class TenderRadarStack extends Stack {
 			runtime: Runtime.NODEJS_22_X,
 			architecture: Architecture.ARM_64,
 			memorySize: 512,
-			code: Code.fromAsset(API_FOLDER, { exclude: ['*', `!${file}.mjs`] }),
+			code: Code.fromAsset(this.apiFolder, { exclude: ['*', `!${file}.mjs`] }),
 			handler: `${file}.handler`,
 			environment: {
 				TENDER_STORAGE: StorageKind.DYNAMODB,
