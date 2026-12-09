@@ -21,7 +21,8 @@ export interface ScoreTendersDependencies {
 
 /**
  * Saves each score right away, so a run that is interrupted keeps what it already paid for. Logs
- * what it used even when it stops early.
+ * what it used even when it stops early. Throws when every score failed, such as after the credit
+ * ran out, so the run counts as failed and sends an alert.
  */
 export async function scoreTenders(
 	{ model, maxCalls }: ScoringSettings,
@@ -34,6 +35,7 @@ export async function scoreTenders(
 		[Cause.CONTENT_CHANGED]: 0,
 		[Cause.VERSION_OR_MODEL_CHANGED]: 0,
 	};
+	const total = () => Object.values(scored).reduce((sum, count) => sum + count);
 	let failed = 0;
 
 	try {
@@ -56,13 +58,16 @@ export async function scoreTenders(
 			}
 		}
 	} finally {
-		const total = Object.values(scored).reduce((sum, count) => sum + count);
 		logger.info(
-			`Scored ${total} tenders: ${scored[Cause.NEW]} new, ${scored[Cause.CONTENT_CHANGED]} with changed content, ` +
+			`Scored ${total()} tenders: ${scored[Cause.NEW]} new, ${scored[Cause.CONTENT_CHANGED]} with changed content, ` +
 				`${scored[Cause.VERSION_OR_MODEL_CHANGED]} after a change of version or model. ` +
-				`Failed ${failed}. ${queue.length - total} are left for the next run. ` +
+				`Failed ${failed}. ${queue.length - total()} are left for the next run. ` +
 				`Used ${usage.calls} calls, ${usage.inputTokens} input and ${usage.outputTokens} output tokens.`,
 		);
+	}
+
+	if (failed > 0 && total() === 0) {
+		throw new Error(`Every score in the run failed: ${failed} tenders. The log says why`);
 	}
 }
 
