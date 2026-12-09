@@ -34,7 +34,7 @@ Run the five stages in order without stopping between them. Stop and ask only wh
 ### Verify
 - `npx nx affected -t lint test build --base=origin/<base>`. `build` also type-checks the code and templates it compiles.
 - `npm run format:check`, and `npx nx affected -t e2e --base=origin/<base>`. CI runs both. If Playwright's browser isn't installed, ask before downloading it, or say in the PR body that only CI ran these tests.
-- If the change is visible in the web app, look at it there: at desktop and phone width, in the dark and the light theme, next to the images in `docs/mockups/`.
+- If the change is visible in the web app, look at it there: at desktop and phone width, in the dark and the light theme, with the keyboard only, in Polish and in English (`npm start -- --configuration=english`), next to the images in `docs/mockups/`.
 - If you change dependencies, check that a clean `npm ci` works in a scratch copy. An old `node_modules` can hide a missing package.
 - Fix failures before moving on. Don't open a PR on a red build. If something was already failing on `<base>`, show that it was, and say so in the PR body.
 - If there is nothing to run yet, say so in the PR body rather than claiming it was verified.
@@ -57,6 +57,11 @@ Make one commit per logical step. Write the subject in the imperative with the i
 
   ## Verification
   <each check run and its result>
+
+  ## Done when
+  <each "Done when" item of the issue, as it is there:>
+  - [x] <item>: <how it was checked, and what it showed>
+  - [ ] <item>: not verified, <why, such as "needs the deployment">
 
   ## Rollout
   <what has to be done by hand after the merge: migrations, env keys, a redeploy, a change in another repo. Or "Nothing manual.">
@@ -104,6 +109,7 @@ End with:
 - the commits on the branch (`git log --oneline origin/<base>..HEAD`);
 - the results of the checks;
 - the rollout notes;
+- the "Done when" items that are not verified, and why;
 - the test issue's link, or why there is none;
 - anything left open: undecided smells, follow-ups, failures you couldn't fix.
 
