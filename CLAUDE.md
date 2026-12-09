@@ -34,7 +34,7 @@ State lives in signals:
 - Filters and sorting live in the URL. The page reads them from the query parameters and changes them by navigating.
 - A failed request shows an error and keeps the last data on screen.
 
-The build also renders the Polish pages, in Node.js and without tenders. Code that runs while a page is created can't rely on `localStorage` or other browser APIs. The first render in the browser has to have the same elements as the build's. What can't work before the app starts checks `IS_SERVER`. `docs/ssg.md` explains how it works and why.
+The build also renders the Polish pages, in Node.js and without tenders. Code that runs while a page is created can't rely on `localStorage` or other browser APIs. The first render in the browser has to have the same elements as the build's. What can't work before the app starts checks `IS_SERVER`. The daily pages also have tenders in them, so what depends on the time or the visitor, such as days left and marks, waits for `HAS_STARTED`. `docs/ssg.md` explains how it works and why.
 
 ## Languages
 
@@ -74,7 +74,7 @@ The app is in Polish, with an English version under `/en/`. The code has the Eng
 
 ## Run and check
 
-Use the Node.js version in `.nvmrc`. `npm run start:dev` starts the web app in English and the API, with the example tenders in `apps/api/src/example-tenders.json`. It installs missing packages, and doesn't use `.env` or the saved tenders. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app in Polish on http://localhost:4200 and the API next to it, with the same settings. `npm start -- --configuration=english` serves it in English. The development server has one language at a time, so the language switch works only in the production build. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing but the deployment needs an AWS account. `npm run deploy` changes the live app on AWS, so don't run it without asking either. The steps are in `docs/deployment.md`.
+Use the Node.js version in `.nvmrc`. `npm run start:dev` starts the web app in English and the API, with the example tenders in `apps/api/src/example-tenders.json`. It installs missing packages, and doesn't use `.env` or the saved tenders. `npm run fetch-tenders` runs the fetch job once, with the settings from `.env`. `npm run score-tenders` then scores the saved tenders with Claude. `npm run render-pages` renders the Polish list and tender pages with the saved tenders into `dist/pages`. `npm run measure-scoring` scores the labelled notices with the model in `SCORING_MODEL` and saves a report in `docs/scoring/`. Both need an API key and cost money, so don't run them without asking. `npm start` serves the web app in Polish on http://localhost:4200 and the API next to it, with the same settings. `npm start -- --configuration=english` serves it in English. The development server has one language at a time, so the language switch works only in the production build. By default, the jobs and the API keep the tenders in `data/tenders.json`, and nothing but the deployment needs an AWS account. `npm run deploy` changes the live app on AWS, so don't run it without asking either. The steps are in `docs/deployment.md`.
 
 | Check | Command |
 |---|---|
