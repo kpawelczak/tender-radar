@@ -4,7 +4,7 @@
 		"noEmit": true,
 		"lib": ["es2023", "dom", "dom.iterable"],
 		"experimentalDecorators": true,
-		"types": ["@angular/localize"]
+		"types": ["vitest/globals", "@angular/localize"]
 	},
 	"angularCompilerOptions": {
 		"strictInjectionParameters": true,

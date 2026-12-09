@@ -4,5 +4,14 @@
 	"projectType": "library",
 	"sourceRoot": "libs/web/tenders/src",
 	"tags": ["side:web", "type:feature"],
-	"targets": {}
+	"targets": {
+		"test": {
+			"executor": "@angular/build:unit-test",
+			"options": {
+				"buildTarget": "web:build:development",
+				"tsConfig": "libs/web/tenders/tsconfig.json",
+				"watch": false
+			}
+		}
+	}
 }
