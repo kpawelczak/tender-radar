@@ -8,4 +8,5 @@ new TenderRadarStack(new App(), 'TenderRadar', {
 	// This file is bundled to `dist/apps/infra`, next to what it deploys.
 	apiFolder: join(__dirname, '../api'),
 	webFolder: join(__dirname, '../web/browser'),
+	webServerFolder: join(__dirname, '../web/server'),
 });
