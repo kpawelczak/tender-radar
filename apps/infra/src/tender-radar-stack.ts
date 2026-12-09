@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { Environment, requiredSetting } from '@tender-radar/api/core';
+import { Environment, requiredCount, requiredSetting } from '@tender-radar/api/core';
 import { StorageKind, tenderTable } from '@tender-radar/api/storage';
 import {
 	CfnOutput,
@@ -11,6 +11,8 @@ import {
 	TimeZone,
 } from 'aws-cdk-lib';
 import { CfnBudget } from 'aws-cdk-lib/aws-budgets';
+import { Alarm, ComparisonOperator, Stats, TreatMissingData } from 'aws-cdk-lib/aws-cloudwatch';
+import { SnsAction } from 'aws-cdk-lib/aws-cloudwatch-actions';
 import {
 	CachePolicy,
 	Distribution,
@@ -38,7 +40,7 @@ import { BlockPublicAccess, Bucket } from 'aws-cdk-lib/aws-s3';
 import { BucketDeployment, CacheControl, Source } from 'aws-cdk-lib/aws-s3-deployment';
 import { Schedule, ScheduleExpression } from 'aws-cdk-lib/aws-scheduler';
 import { LambdaInvoke } from 'aws-cdk-lib/aws-scheduler-targets';
-import { Topic } from 'aws-cdk-lib/aws-sns';
+import { ITopic, Topic } from 'aws-cdk-lib/aws-sns';
 import { EmailSubscription } from 'aws-cdk-lib/aws-sns-subscriptions';
 import { StringParameter } from 'aws-cdk-lib/aws-ssm';
 import { Construct } from 'constructs';
@@ -59,6 +61,9 @@ const MONTHLY_BUDGET_USD = 5;
 
 /** The longest that Lambda allows. */
 const JOB_TIMEOUT = Duration.minutes(15);
+
+/** The longest that a CloudWatch alarm can look back: 7 days. */
+const MAX_ALERT_AFTER_HOURS = 168;
 
 const APP_PAGES_FILE = join(__dirname, '../../../apps/web/hosting/app-pages.js');
 
@@ -110,7 +115,10 @@ export class TenderRadarStack extends Stack {
 		return api;
 	}
 
-	/** The schedule starts the fetch, and a fetch that worked starts the scoring. */
+	/**
+	 * The schedule starts the fetch, and a fetch that worked starts the scoring. A run that fails
+	 * sends an alert, and so does a run that doesn't start.
+	 */
 	private createJobs(email: string): void {
 		const alerts = new Topic(this, 'Alerts', { displayName: 'Tender Radar' });
 		alerts.addSubscription(new EmailSubscription(email));
@@ -151,6 +159,35 @@ export class TenderRadarStack extends Stack {
 			),
 			target: new LambdaInvoke(fetch),
 		});
+		this.alertWhenNoRun(fetch, alerts);
+	}
+
+	/**
+	 * An hour without a run counts as missing data, so a schedule that is disabled or broken also
+	 * sends the alert. The alarm looks back over a sliding window, not over calendar days.
+	 */
+	private alertWhenNoRun(fetch: LambdaFunction, alerts: ITopic): void {
+		const hours = this.alertAfterHours();
+		const alarm = new Alarm(this, 'NoRun', {
+			alarmName: 'tender-radar-no-run',
+			alarmDescription: `The daily run of Tender Radar hasn't started for ${hours} hours.`,
+			metric: fetch.metricInvocations({ period: Duration.hours(1), statistic: Stats.SUM }),
+			comparisonOperator: ComparisonOperator.LESS_THAN_THRESHOLD,
+			threshold: 1,
+			evaluationPeriods: hours,
+			datapointsToAlarm: hours,
+			treatMissingData: TreatMissingData.BREACHING,
+		});
+		alarm.addAlarmAction(new SnsAction(alerts));
+	}
+
+	private alertAfterHours(): number {
+		const name = 'JOB_ALERT_AFTER_HOURS';
+		const hours = requiredCount(this.environmentSettings, name);
+		if (hours > MAX_ALERT_AFTER_HOURS) {
+			throw new Error(`The setting ${name} can be at most ${MAX_ALERT_AFTER_HOURS}`);
+		}
+		return hours;
 	}
 
 	private createBudget(email: string): void {

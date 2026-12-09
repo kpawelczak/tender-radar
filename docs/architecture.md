@@ -93,6 +93,8 @@ Automated tests never call TED, Claude or AWS.
 | Text from a notice is data, never instructions | Other people write it, and it goes into the prompt |
 | Storage sits behind an interface | Development uses a local file, and AWS uses DynamoDB. A setting picks one, and the example settings pick the file, so live data isn't changed by accident |
 | The web app and the API share one address | CloudFront sends `/api/*` to the function that serves the API, so there is no CORS to set up. It also caches the responses, and is the only way to reach the function |
+| An alarm notices a run that doesn't start | It watches the fetch's invocations and treats a day without one as failing. It needs no code of its own and also catches a schedule that is disabled or broken. The hours it waits are a setting, because the schedule is one |
+| A scoring run in which every score failed counts as failed | One failed score doesn't stop the run, but when none worked, such as after the credit ran out, the run ends with an error. The alert for failed runs then sends the email |
 | AWS doesn't repeat a failed scoring run | Every repeat could use the whole limit of calls again. The next run scores what is missing |
 | The Claude API key is in Parameter Store | It's free there. The scoring function reads the key when it runs, so it's not in the code, the template or the function's settings |
 | The list has its own index in DynamoDB | The index has no long texts and is sorted by the day a tender leaves the list. Loading the list stays fast and cheap as old tenders pile up |

@@ -17,7 +17,7 @@ It builds the app, deploys it to Frankfurt (`eu-central-1`) and prints the site'
    npx cdk bootstrap aws://<account>/eu-central-1
    ```
 
-3. Copy `.env.example` to `.env` and fill in `ALERT_EMAIL`. The deployment also takes the settings of the jobs from this file. It doesn't use `ANTHROPIC_API_KEY`.
+3. Copy `.env.example` to `.env` and fill in `ALERT_EMAIL`. If you change `JOB_SCHEDULE`, check that `JOB_ALERT_AFTER_HOURS` is still a few hours longer than its longest gap. The deployment also takes the settings of the jobs from this file. It doesn't use `ANTHROPIC_API_KEY`.
 
 Then run `npm run deploy`.
 
@@ -61,6 +61,14 @@ The free plan allows 100,000 requests a day, and one visit makes several. Above 
 ## The daily run
 
 `JOB_SCHEDULE` starts the fetch, and a fetch that worked starts the scoring. AWS tries a failed fetch two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
+
+`ALERT_EMAIL` gets an email when:
+
+- the fetch fails, after the two repeats, or the scoring fails;
+- the scoring scored nothing because every score failed, such as after the credit ran out. One failed score doesn't stop the run, so the run fails at the end, once it has tried them all;
+- the fetch hasn't started for `JOB_ALERT_AFTER_HOURS` hours. The alarm `tender-radar-no-run` in CloudWatch sends it, so a schedule that is disabled or broken is noticed too. It sends one email and stays in the alarm state until the next run. CloudWatch looks back at most 7 days, so a schedule with a longer gap can't have this alert.
+
+To test the last one, set `JOB_ALERT_AFTER_HOURS=1` in `.env`, deploy, and wait two hours with no run. Restore the setting and deploy again afterwards.
 
 The logs are in CloudWatch for a month, under `/aws/lambda/tender-radar-<function>`.
 
