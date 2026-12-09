@@ -3,12 +3,13 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	DestroyRef,
 	effect,
 	inject,
 	ViewEncapsulation,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BackIconComponent, ExternalLinkIconComponent } from '@tender-radar/web/components';
 import { LANGUAGE } from '@tender-radar/web/core';
@@ -23,6 +24,9 @@ import { ScorePanelComponent } from './score-panel.component';
 import { toDetails } from './tender-details.vm';
 import { TenderListRepository } from './tender-list.repository';
 import { TendersInfra } from './tenders.infra';
+
+/** The tags that describe a tender in the head, for search engines and link previews. */
+const HEAD_TAGS = ["name='description'", "property='og:title'", "property='og:description'"];
 
 @Component({
 	selector: 'tr-tender-details-page',
@@ -186,9 +190,17 @@ export class TenderDetailsPageComponent {
 		inject(ViewportScroller).scrollToPosition([0, 0]);
 
 		const pageTitle = inject(Title);
+		const meta = inject(Meta);
 		effect(() => {
 			const tender = this.vm().tender;
-			if (tender) pageTitle.setTitle(`${tender.title} - Tender Radar`);
+			if (!tender) return;
+			pageTitle.setTitle(`${tender.title} - Tender Radar`);
+			meta.updateTag({ name: 'description', content: tender.summary });
+			meta.updateTag({ property: 'og:title', content: tender.title });
+			meta.updateTag({ property: 'og:description', content: tender.summary });
+		});
+		inject(DestroyRef).onDestroy(() => {
+			for (const selector of HEAD_TAGS) meta.removeTag(selector);
 		});
 	}
 

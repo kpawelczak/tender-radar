@@ -19,12 +19,17 @@ export interface TenderDetailsView {
 	requirements: string[];
 	deadline: DeadlineLabel;
 	facts: NoticeFact[];
+	/** For search engines and link previews: the reason for the score, or the notice's own text. */
+	summary: string;
 }
 
 export interface NoticeFact {
 	label: string;
 	value: string;
 }
+
+/** About what search engines show of a description. */
+const SUMMARY_LENGTH = 160;
 
 export function toDetails(
 	tender: TenderDetails,
@@ -39,7 +44,16 @@ export function toDetails(
 		requirements: tender.score?.requirements[language] ?? [],
 		deadline: toDeadlineLabel(tender.deadline, now, language),
 		facts: toFacts(tender, language),
+		summary: shorten(tender.score?.reason[language] ?? tender.description ?? ''),
 	};
+}
+
+/** Cuts a long text after a whole word. */
+function shorten(text: string): string {
+	if (text.length <= SUMMARY_LENGTH) return text;
+	const cut = text.slice(0, SUMMARY_LENGTH);
+	const lastSpace = cut.lastIndexOf(' ');
+	return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
 }
 
 function toFacts(
