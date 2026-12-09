@@ -78,4 +78,56 @@ describe('toDetails', () => {
 
 		expect(details.origin).toBe(origin);
 	});
+
+	describe('the summary for search engines and link previews', () => {
+		it('is the reason for the score in the language of the page', () => {
+			const score = tenderScore({ reason: { pl: 'Sam projekt', en: 'Design only' } });
+
+			const details = toDetails(tender({ score }), NOW, Language.POLISH);
+
+			expect(details.summary).toBe('Sam projekt');
+		});
+
+		it("is the notice's description when there is no score", () => {
+			const description = 'Projekt kanalizacji sanitarnej';
+
+			const details = toDetails(tender({ score: undefined, description }), NOW, Language.ENGLISH);
+
+			expect(details.summary).toBe('Projekt kanalizacji sanitarnej');
+		});
+
+		it('is empty without a score or a description', () => {
+			const details = toDetails(
+				tender({ score: undefined, description: null }),
+				NOW,
+				Language.ENGLISH,
+			);
+
+			expect(details.summary).toBe('');
+		});
+
+		it('keeps a text of exactly 160 characters', () => {
+			const description = 'a'.repeat(155) + ' bbbb';
+
+			const details = toDetails(tender({ score: undefined, description }), NOW, Language.ENGLISH);
+
+			expect(details.summary).toBe(description);
+		});
+
+		it('cuts a longer text after a whole word', () => {
+			const description = 'a'.repeat(155) + ' bbbbbb';
+
+			const details = toDetails(tender({ score: undefined, description }), NOW, Language.ENGLISH);
+
+			expect(details.summary).toBe('a'.repeat(155) + '…');
+		});
+
+		it('cuts a longer text without spaces at 160 characters', () => {
+			const description = 'a'.repeat(200);
+
+			const details = toDetails(tender({ score: undefined, description }), NOW, Language.ENGLISH);
+
+			expect(details.summary).toBe('a'.repeat(160) + '…');
+		});
+	});
 });
