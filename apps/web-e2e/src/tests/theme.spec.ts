@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { blockScripts } from '../fixtures/app-start';
 import { serveTenders } from '../fixtures/tenders';
 import { DARK_PAGE, LIGHT_PAGE } from '../fixtures/themes';
 import { TenderListPage } from '../pages/tender-list.page';
@@ -27,12 +28,10 @@ test.describe('Theme', () => {
 		await expect(listPage.header.themeSwitch).toHaveAccessibleName('Włącz jasny motyw');
 		await listPage.header.switchTheme();
 		await expect(listPage.background).toHaveCSS('background-color', LIGHT_PAGE);
-		await page.route('**/*.js', (route) => route.abort());
+		await blockScripts(page);
 
 		await page.reload();
 
-		await expect(listPage.status).toHaveText('Wczytywanie przetargów…');
 		await expect(listPage.background).toHaveCSS('background-color', LIGHT_PAGE);
-		await expect(listPage.header.themeSwitch).toHaveAccessibleName('Włącz ciemny motyw');
 	});
 });

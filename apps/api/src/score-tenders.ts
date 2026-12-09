@@ -1,3 +1,4 @@
+import { SSMClient } from '@aws-sdk/client-ssm';
 import { ClaudeScorer, readScoringSettings, scoreTenders } from '@tender-radar/api/scoring';
 import { toPolishTime } from '@tender-radar/common/utils';
 import { openStorage } from './open-storage';
@@ -9,7 +10,7 @@ export async function handler(): Promise<void> {
 
 	await scoreTenders(settings, {
 		scorer: new ClaudeScorer({
-			apiKey: await readApiKey(process.env),
+			apiKey: await readApiKey(process.env, new SSMClient()),
 			model: settings.model,
 			http: fetch,
 		}),

@@ -4,5 +4,14 @@
 	"projectType": "library",
 	"sourceRoot": "libs/web/core/src",
 	"tags": ["side:web", "type:shared"],
-	"targets": {}
+	"targets": {
+		"test": {
+			"executor": "@angular/build:unit-test",
+			"options": {
+				"buildTarget": "web:build:development",
+				"tsConfig": "libs/web/core/tsconfig.json",
+				"watch": false
+			}
+		}
+	}
 }
