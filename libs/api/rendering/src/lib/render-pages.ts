@@ -10,9 +10,12 @@ export interface PageRenderer {
 
 /** Where the pages are kept, by their path: `index.html` and `tenders/<id>/index.html`. */
 export interface PageStore {
-	/** The `pageHash` of every saved page, by its path. */
+	/** The `pageHash` of every published page, by its path. */
 	hashes(): Promise<Map<string, string>>;
+	/** Saves a page. Visitors may not get it before it's published. */
 	save(path: string, html: string): Promise<void>;
+	/** Gives visitors the pages saved since, with their `pageHash` by their path. */
+	publish(hashes: Map<string, string>): Promise<void>;
 }
 
 export interface RenderPagesDependencies {
@@ -48,14 +51,15 @@ export async function renderPages({
 	// The same data gives the same page, also when the storage returns it in another order.
 	const tenders = listed.toSorted((a, b) => a.id.localeCompare(b.id));
 	let rendered = 0;
-	let changed = 0;
+	const changed = new Map<string, string>();
 
 	const renderPage = async (path: string, url: string, data: PageData) => {
 		const html = await renderer.render(url, data);
 		rendered++;
-		if (saved.get(path) === pageHash(html)) return;
+		const hash = pageHash(html);
+		if (saved.get(path) === hash) return;
 		await pages.save(path, html);
-		changed++;
+		changed.set(path, hash);
 	};
 
 	for (const { id } of tenders) {
@@ -78,5 +82,7 @@ export async function renderPages({
 	};
 	await renderPage('index.html', '/', { list });
 
-	logger.info(`Rendered ${rendered} pages, and saved the ${changed} that changed`);
+	// Together at the end, because every update of the KeyValueStore is a request of its own.
+	if (changed.size) await pages.publish(changed);
+	logger.info(`Rendered ${rendered} pages, and saved the ${changed.size} that changed`);
 }
