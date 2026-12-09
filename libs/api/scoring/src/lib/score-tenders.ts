@@ -22,7 +22,7 @@ export interface ScoreTendersDependencies {
 /**
  * Saves each score right away, so a run that is interrupted keeps what it already paid for. Logs
  * what it used even when it stops early. Throws when every score failed, such as after the credit
- * ran out, so the run counts as failed and sends an alert.
+ * ran out, so the run counts as failed.
  */
 export async function scoreTenders(
 	{ model, maxCalls }: ScoringSettings,
