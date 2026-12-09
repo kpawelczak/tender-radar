@@ -40,6 +40,11 @@ export class TenderListPage {
 		await this.page.goto(`${LANGUAGE_PATHS[language]}/`);
 	}
 
+	/** Doesn't wait for the scripts, so the page can be used before the app starts. */
+	async openWithoutWaiting(query = ''): Promise<void> {
+		await this.page.goto(`/${query}`, { waitUntil: 'commit' });
+	}
+
 	async clearFilters(): Promise<void> {
 		await this.clear.click();
 	}
