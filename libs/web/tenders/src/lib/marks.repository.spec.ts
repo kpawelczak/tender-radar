@@ -67,4 +67,41 @@ describe('MarksRepository', () => {
 
 		expect([...repository.marks()]).toEqual([['b', Mark.NOT_INTERESTING]]);
 	});
+
+	describe('before the app has started', () => {
+		it('shows the saved marks only once the app has started', () => {
+			localStorage.setItem('marks', '{"a":"interesting"}');
+			const hasStarted = signal(false);
+			TestBed.configureTestingModule({
+				providers: [{ provide: HAS_STARTED, useValue: hasStarted }],
+			});
+			const repository = TestBed.inject(MarksRepository);
+			expect([...repository.marks()]).toEqual([]);
+
+			hasStarted.set(true);
+
+			expect([...repository.marks()]).toEqual([['a', Mark.INTERESTING]]);
+		});
+
+		it('keeps a mark toggled before the start, with the saved ones', () => {
+			localStorage.setItem('marks', '{"a":"interesting"}');
+			const hasStarted = signal(false);
+			TestBed.configureTestingModule({
+				providers: [{ provide: HAS_STARTED, useValue: hasStarted }],
+			});
+			const repository = TestBed.inject(MarksRepository);
+
+			repository.toggle('b', Mark.NOT_INTERESTING);
+			hasStarted.set(true);
+
+			expect([...repository.marks()]).toEqual([
+				['a', Mark.INTERESTING],
+				['b', Mark.NOT_INTERESTING],
+			]);
+			expect(JSON.parse(localStorage.getItem('marks') ?? '')).toEqual({
+				a: 'interesting',
+				b: 'notInteresting',
+			});
+		});
+	});
 });
