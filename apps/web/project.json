@@ -76,7 +76,10 @@
 		},
 		"test": {
 			"executor": "@angular/build:unit-test",
-			"options": { "watch": false }
+			"options": {
+				"include": ["**/*.spec.ts", "../hosting/**/*.spec.ts"],
+				"watch": false
+			}
 		}
 	}
 }
