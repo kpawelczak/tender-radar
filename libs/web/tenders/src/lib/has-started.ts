@@ -1,5 +1,5 @@
 import { afterNextRender, inject, InjectionToken, Signal, signal } from '@angular/core';
-import { IS_SERVER } from './is-server';
+import { IS_SERVER } from '@tender-radar/web/core';
 
 /**
  * False while a page is rendered ahead and in the browser's first render, which has to match that

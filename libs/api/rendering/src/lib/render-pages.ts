@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { TenderStorage } from '@tender-radar/api/core';
+import { TENDER_ID, TenderStorage, toTenderDetails } from '@tender-radar/api/core';
 import { PageData, TenderList } from '@tender-radar/common/interface';
 import { isPast, PolishTime } from '@tender-radar/common/utils';
 
@@ -22,9 +22,6 @@ export interface RenderPagesDependencies {
 	logger: Pick<Console, 'info' | 'warn'>;
 	now: PolishTime;
 }
-
-/** TED's procedure identifiers are UUIDs. Anything else could lead out of the folder. */
-const TENDER_ID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/;
 
 /** MD5 in hex, which is also what S3 gives as the ETag of a file uploaded in one part. */
 export function pageHash(html: string): string {
@@ -62,13 +59,15 @@ export async function renderPages({
 	};
 
 	for (const { id } of tenders) {
+		// Anything but a UUID could lead out of the folder.
 		const tender = TENDER_ID.test(id) ? await storage.get(id) : null;
 		if (!tender) {
 			logger.warn(`Skipped the tender ${id}, which has no page`);
 			continue;
 		}
-		const { hadScore, ...details } = tender;
-		await renderPage(`tenders/${id}/index.html`, `/tenders/${id}`, { tender: details });
+		await renderPage(`tenders/${id}/index.html`, `/tenders/${id}`, {
+			tender: toTenderDetails(tender),
+		});
 	}
 
 	// A tender that is closed now stays closed, so the list leaves those out. The browser hides

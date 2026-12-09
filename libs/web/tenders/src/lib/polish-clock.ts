@@ -1,8 +1,8 @@
 import { computed, inject, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PolishTime, toPolishTime } from '@tender-radar/common/utils';
-import { HAS_STARTED } from '@tender-radar/web/core';
 import { interval, map } from 'rxjs';
+import { HAS_STARTED } from './has-started';
 
 const INTERVAL_MS = 60_000;
 

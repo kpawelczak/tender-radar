@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { HAS_STARTED } from '@tender-radar/web/core';
+import { HAS_STARTED } from './has-started';
 import { Mark } from './mark.vm';
 import { MarksRepository } from './marks.repository';
 

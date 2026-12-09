@@ -1,5 +1,5 @@
 import { computed, DOCUMENT, inject, Injectable, signal } from '@angular/core';
-import { HAS_STARTED } from '@tender-radar/web/core';
+import { HAS_STARTED } from './has-started';
 import { Mark, Marks, readMark } from './mark.vm';
 
 const STORAGE_KEY = 'marks';

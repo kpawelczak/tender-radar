@@ -1,4 +1,4 @@
-import { TenderStorage } from '@tender-radar/api/core';
+import { TENDER_ID, TenderStorage, toTenderDetails } from '@tender-radar/api/core';
 import { TenderDetails, TenderList } from '@tender-radar/common/interface';
 import { toPolishTime } from '@tender-radar/common/utils';
 import { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
@@ -37,9 +37,6 @@ export interface ApiError {
 
 /** How long a response may be reused, so new data shows within 5 minutes. */
 const MAX_AGE_SECONDS = 5 * 60;
-
-/** TED's procedure identifiers are UUIDs. */
-const TENDER_ID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/;
 
 /** Read-only, for API Gateway's HTTP APIs and Lambda's function URLs. Both send the same events. */
 export class TendersApi {
@@ -83,8 +80,7 @@ export class TendersApi {
 		const tender = await this.dependencies.storage.get(id);
 		if (!tender) return failure(404, ApiErrorCode.NOT_FOUND, 'There is no tender with this ID');
 
-		const { hadScore, ...details } = tender;
-		return success<TenderDetails>(details);
+		return success(toTenderDetails(tender));
 	}
 }
 
