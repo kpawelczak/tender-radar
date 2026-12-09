@@ -82,7 +82,7 @@ export async function renderPages({
 	};
 	await renderPage('index.html', '/', { list });
 
-	// Together at the end, because every update of the KeyValueStore is a request of its own.
+	// Together at the end, so that a store can publish many pages in one request.
 	if (changed.size) await pages.publish(changed);
 	logger.info(`Rendered ${rendered} pages, and saved the ${changed.size} that changed`);
 }
