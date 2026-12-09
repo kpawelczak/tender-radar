@@ -80,7 +80,7 @@ Use the Node.js version in `.nvmrc`. `npm run start:dev` starts the web app in E
 |---|---|
 | Formatting | `npm run format:check`, and `npm run format` to fix it. It skips Markdown |
 | Lint | `npx nx run-many -t lint` |
-| Unit tests | `npx nx run-many -t test`. The tests of the DynamoDB storage are skipped unless `DYNAMODB_TEST_URL` has the address of DynamoDB Local |
+| Unit tests | `npx nx run-many -t test`. The tests that need a DynamoDB table are skipped unless `DYNAMODB_TEST_URL` has the address of DynamoDB Local |
 | Build | `npx nx run-many -t build` |
 | Playwright | `npx nx run-many -t e2e`. It tests the production build on port 4300. Run `npx playwright install chromium` once first |
 
