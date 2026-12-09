@@ -95,31 +95,32 @@ describe('selectTenders', () => {
 
 		expect(ids(result)).toEqual(['match']);
 	});
-});
 
-describe('selectTenders before the app has started', () => {
-	it('keeps every tender with "Open only", also one whose deadline has passed', () => {
-		const tenders = [
-			tender({ id: 'closed in 2020', deadline: { date: '2020-01-10', time: null } }),
-			tender({ id: 'open', deadline: { date: '2027-01-11', time: null } }),
-		];
+	describe('before the app has started', () => {
+		it('keeps every tender with "Open only", also one whose deadline has passed', () => {
+			const tenders = [
+				tender({ id: 'closed in 2020', deadline: { date: '2020-01-10', time: null } }),
+				tender({ id: 'open', deadline: { date: '2027-01-11', time: null } }),
+			];
+			const filters = { ...DEFAULT_FILTERS, openOnly: true };
 
-		const result = selectTenders(tenders, new Map(), { ...DEFAULT_FILTERS, openOnly: true }, null);
+			const result = selectTenders(tenders, new Map(), filters, null);
 
-		expect(ids(result)).toEqual(['closed in 2020', 'open']);
-	});
+			expect(ids(result)).toEqual(['closed in 2020', 'open']);
+		});
 
-	it('sorts by deadline without putting the passed ones last', () => {
-		const tenders = [
-			tender({ id: 'no deadline', deadline: null }),
-			tender({ id: '2027', deadline: { date: '2027-01-11', time: null } }),
-			tender({ id: '2020', deadline: { date: '2020-01-10', time: null } }),
-		];
-		const filters = { ...DEFAULT_FILTERS, openOnly: false, sort: TenderSort.DEADLINE };
+		it('sorts by deadline without putting the passed ones last', () => {
+			const tenders = [
+				tender({ id: 'no deadline', deadline: null }),
+				tender({ id: '2027', deadline: { date: '2027-01-11', time: null } }),
+				tender({ id: '2020', deadline: { date: '2020-01-10', time: null } }),
+			];
+			const filters = { ...DEFAULT_FILTERS, openOnly: false, sort: TenderSort.DEADLINE };
 
-		const result = selectTenders(tenders, new Map(), filters, null);
+			const result = selectTenders(tenders, new Map(), filters, null);
 
-		expect(ids(result)).toEqual(['2020', '2027', 'no deadline']);
+			expect(ids(result)).toEqual(['2020', '2027', 'no deadline']);
+		});
 	});
 });
 
