@@ -71,7 +71,7 @@ The build keeps its server code (`outputMode: 'server'`), and `main.server.ts` e
 Rendering a tender's page takes about 16 ms on a desktop, and the list about 150 ms. The numbers are in #35.
 
 ### The browser starts with the same data
-The page carries the data it was rendered with, in Angular's `TransferState`. `TendersInfra` gives it first, so the browser's first render shows the same tenders as the HTML, and Angular keeps the elements. Then it loads the current data, so a page that is older than the data corrects itself. Only the first request of a page uses it.
+The page carries the data it was rendered with, in Angular's `TransferState`. `TendersInfra` gives it first, so the browser's first render shows the same tenders as the HTML, and Angular keeps the elements. Then it loads the current data, so a page that is older than the data corrects itself. Only the first request of a page uses it. [transfer-state.md](transfer-state.md) says why it's `TransferState` under our own keys, and not Angular's HTTP transfer cache.
 
 ### What depends on the time or the visitor waits for the app
 `HAS_STARTED` is false on the server and in the browser's first render, and true once the app has rendered. Until then, the clock is null and there are no marks. So a page shows the deadline's date but not the days left, every tender counts as open, and no tender is marked. Then the app adds them.
