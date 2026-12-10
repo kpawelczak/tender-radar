@@ -16,15 +16,21 @@ const now = { date: '2026-12-08', time: '10:00:00' };
 const FIRST = '00000000-0000-4000-8000-000000000001';
 const SECOND = '00000000-0000-4000-8000-000000000002';
 
+/** Like the real stores, it knows the hash of a page only once the page is published. */
 class MemoryPageStore implements PageStore {
 	readonly pages = new Map<string, string>();
+	private readonly published = new Map<string, string>();
 
 	async hashes(): Promise<Map<string, string>> {
-		return new Map([...this.pages].map(([path, html]) => [path, pageHash(html)]));
+		return new Map(this.published);
 	}
 
 	async save(path: string, html: string): Promise<void> {
 		this.pages.set(path, html);
+	}
+
+	async publish(hashes: Map<string, string>): Promise<void> {
+		for (const [path, hash] of hashes) this.published.set(path, hash);
 	}
 }
 
@@ -123,6 +129,7 @@ describe('renderPages', () => {
 			now,
 		});
 		const save = vi.spyOn(pages, 'save');
+		const publish = vi.spyOn(pages, 'publish');
 
 		await renderPages({
 			renderer: fakeRenderer(),
@@ -133,6 +140,38 @@ describe('renderPages', () => {
 		});
 
 		expect(save).not.toHaveBeenCalled();
+		expect(publish).not.toHaveBeenCalled();
+	});
+
+	it('publishes the saved pages together, with their hashes, after saving all of them', async () => {
+		const pages = new MemoryPageStore();
+		const steps: string[] = [];
+		vi.spyOn(pages, 'save').mockImplementation(async (path) => {
+			steps.push(`save ${path}`);
+		});
+		const publish = vi.spyOn(pages, 'publish').mockImplementation(async () => {
+			steps.push('publish');
+		});
+		const renderer = fakeRenderer();
+
+		await renderPages({
+			renderer,
+			storage: fakeStorage([tender({ id: FIRST })]),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+
+		expect(steps).toEqual([`save tenders/${FIRST}/index.html`, 'save index.html', 'publish']);
+		const [tenderHtml, listHtml] = await Promise.all(
+			renderer.render.mock.results.map(({ value }) => value),
+		);
+		expect(publish).toHaveBeenCalledExactlyOnceWith(
+			new Map([
+				[`tenders/${FIRST}/index.html`, pageHash(tenderHtml)],
+				['index.html', pageHash(listHtml)],
+			]),
+		);
 	});
 
 	it('leaves the closed tenders out of the list, and still renders their pages', async () => {
