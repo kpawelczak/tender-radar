@@ -17,7 +17,7 @@ It builds the app, deploys it to Frankfurt (`eu-central-1`) and prints the site'
    npx cdk bootstrap aws://<account>/eu-central-1
    ```
 
-3. Copy `.env.example` to `.env` and fill in `ALERT_EMAIL`. The deployment also takes the settings of the jobs from this file. It doesn't use `ANTHROPIC_API_KEY`.
+3. Copy `.env.example` to `.env` and fill in `ALERT_EMAIL`. If you change `JOB_SCHEDULE`, check that `JOB_ALERT_AFTER_HOURS` is still a few hours longer than its longest gap. The deployment also takes the settings of the jobs from this file. It doesn't use `ANTHROPIC_API_KEY`.
 
 Then run `npm run deploy`.
 
@@ -67,6 +67,14 @@ A deployment that changes the web app also renders the pages, once its files are
 ```
 aws lambda invoke --function-name tender-radar-render-pages --invocation-type Event --region eu-central-1 dist/response.json
 ```
+
+`ALERT_EMAIL` gets an email when:
+
+- the fetch or the rendering fails, after the two repeats, or the scoring fails;
+- the scoring scored nothing because every score failed, such as after the credit ran out. One failed score doesn't stop the run, so the run fails at the end, once it has tried them all;
+- the fetch hasn't started for `JOB_ALERT_AFTER_HOURS` hours. The alarm `tender-radar-no-run` in CloudWatch sends it, so a schedule that is disabled or broken is noticed too. It sends one email and stays in the alarm state until the next run. CloudWatch looks back at most 7 days, so a schedule with a longer gap can't have this alert.
+
+To test the last one, set `JOB_ALERT_AFTER_HOURS=1` in `.env`, deploy, and wait two hours with no run. Restore the setting and deploy again afterwards.
 
 The logs are in CloudWatch for a month, under `/aws/lambda/tender-radar-<function>`.
 

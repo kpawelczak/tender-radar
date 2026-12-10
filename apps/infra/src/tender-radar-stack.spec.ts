@@ -13,6 +13,7 @@ interface Grant {
 
 const SETTINGS: Environment = {
 	ALERT_EMAIL: 'alerts@example.com',
+	JOB_ALERT_AFTER_HOURS: '80',
 	JOB_SCHEDULE: '0 11 ? * MON-FRI *',
 	SCORING_MAX_CALLS: '50',
 	SCORING_MODEL: 'some-model',
