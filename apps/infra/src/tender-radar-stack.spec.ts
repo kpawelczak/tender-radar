@@ -222,6 +222,7 @@ describe('TenderRadarStack', () => {
 		expect(s3).toEqual([
 			{
 				actions: expect.arrayContaining(['s3:PutObject']),
+				// CloudFront's rule sends visitors to this folder, so a rename must fail here.
 				resource: {
 					'Fn::Join': [
 						'',
