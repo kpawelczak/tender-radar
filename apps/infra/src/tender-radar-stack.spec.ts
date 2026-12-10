@@ -43,7 +43,6 @@ function roleId(template: Template, functionName: string): string {
 	return Properties.Role['Fn::GetAtt'][0];
 }
 
-/** The ID of the one resource of `type` in the template. */
 function onlyId(template: Template, type: string): string {
 	const ids = Object.keys(template.findResources(type));
 	if (ids.length !== 1) throw new Error(`${ids.length} resources of the type ${type}`);

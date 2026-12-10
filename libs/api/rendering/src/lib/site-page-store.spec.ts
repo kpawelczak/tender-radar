@@ -14,7 +14,6 @@ const SETTINGS = {
 	keyValueStore: 'arn:aws:cloudfront::123456789012:key-value-store/ready-pages',
 };
 
-/** Keeps the command in `sent`, and gives what `answer` returns as the response. */
 function reply(sent: Sent[], answer: Answer, command: string | undefined, input: object) {
 	const entry = { command: command ?? '', input: input as Record<string, unknown> };
 	sent.push(entry);
