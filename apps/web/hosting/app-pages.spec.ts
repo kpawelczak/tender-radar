@@ -1,15 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { loadAppPages } from './load-app-pages.mjs';
 
-interface PageRequest {
-	uri: string;
-}
-
-type Handler = (event: { request: PageRequest }) => PageRequest;
-
-// CloudFront needs a file without exports, so it can't be imported.
-const appPages = readFileSync('apps/web/hosting/app-pages.js', 'utf8');
-const handler: Handler = runInNewContext(`${appPages}; handler`);
+const handler = loadAppPages({ exists: async () => false });
 
 describe('The CloudFront rule for the pages', () => {
 	it.each([
@@ -20,8 +11,8 @@ describe('The CloudFront rule for the pages', () => {
 		{ address: '/en/', file: '/en/index.csr.html' },
 		{ address: '/en/tenders/123', file: '/en/index.csr.html' },
 		{ address: '/en/tenders/123/', file: '/en/index.csr.html' },
-	])('sends $file for $address', ({ address, file }) => {
-		const request = handler({ request: { uri: address } });
+	])('sends $file for $address', async ({ address, file }) => {
+		const request = await handler({ request: { uri: address, querystring: {} } });
 
 		expect(request.uri).toBe(file);
 	});
@@ -35,8 +26,8 @@ describe('The CloudFront rule for the pages', () => {
 		'/en/tenders',
 		'/english',
 		'/de/tenders/123',
-	])('leaves %s as it is', (address) => {
-		const request = handler({ request: { uri: address } });
+	])('leaves %s as it is', async (address) => {
+		const request = await handler({ request: { uri: address, querystring: {} } });
 
 		expect(request.uri).toBe(address);
 	});

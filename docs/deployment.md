@@ -60,11 +60,17 @@ The free plan allows 100,000 requests a day, and one visit makes several. Above 
 
 ## The daily run
 
-`JOB_SCHEDULE` starts the fetch, and a fetch that worked starts the scoring. AWS tries a failed fetch two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
+`JOB_SCHEDULE` starts the fetch, a fetch that worked starts the scoring, and a scoring that worked renders the Polish pages with the saved tenders. AWS tries a failed fetch or rendering two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
+
+A deployment that changes the web app also renders the pages, once its files are uploaded. To render them by hand, which never calls Claude:
+
+```
+aws lambda invoke --function-name tender-radar-render-pages --invocation-type Event --region eu-central-1 dist/response.json
+```
 
 `ALERT_EMAIL` gets an email when:
 
-- the fetch fails, after the two repeats, or the scoring fails;
+- the fetch or the rendering fails, after the two repeats, or the scoring fails;
 - the scoring scored nothing because every score failed, such as after the credit ran out. One failed score doesn't stop the run, so the run fails at the end, once it has tried them all;
 - the fetch hasn't started for `JOB_ALERT_AFTER_HOURS` hours. The alarm `tender-radar-no-run` in CloudWatch sends it, so a schedule that is disabled or broken is noticed too. It sends one email and stays in the alarm state until the next run. CloudWatch looks back at most 7 days, so a schedule with a longer gap can't have this alert.
 

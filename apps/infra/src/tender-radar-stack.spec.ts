@@ -56,6 +56,7 @@ describe('TenderRadarStack', () => {
 		folder = mkdtempSync(join(tmpdir(), 'tender-radar-stack-'));
 		mkdirSync(join(folder, 'api'));
 		mkdirSync(join(folder, 'web'));
+		mkdirSync(join(folder, 'web-server'));
 	});
 
 	afterAll(() => rmSync(folder, { recursive: true, force: true }));
@@ -66,6 +67,7 @@ describe('TenderRadarStack', () => {
 			environment,
 			apiFolder: join(folder, 'api'),
 			webFolder: join(folder, 'web'),
+			webServerFolder: join(folder, 'web-server'),
 		});
 		return Template.fromStack(stack);
 	}

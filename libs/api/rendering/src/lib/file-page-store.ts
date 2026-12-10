@@ -21,4 +21,8 @@ export class FilePageStore implements PageStore {
 		await mkdir(dirname(file), { recursive: true });
 		await writeFile(file, html);
 	}
+
+	async publish(): Promise<void> {
+		// A saved file is already there.
+	}
 }
