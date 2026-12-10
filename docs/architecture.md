@@ -11,13 +11,17 @@ flowchart LR
     Job --> Storage[(Storage)]
     Storage --> API[Read-only REST API]
     API --> Web[Angular app]
+    Storage --> Render[Daily rendering]
+    Render --> Pages[(Ready pages)]
+    Pages --> Web
 ```
 
 1. The daily job fetches new Polish notices from TED and saves them as tenders. A correction updates the tender it belongs to.
 2. Claude compares each notice with the office profile and returns a score, a reason and the key requirements, the last two in Polish and in English. The job checks the response against a schema before saving it.
 3. The API serves the saved results, and the web app shows them. Its endpoints are described in `libs/api/tenders/openapi.json`.
+4. After scoring, the Polish list and the page of every listed tender are rendered with the saved results, so a visitor sees the tenders before the scripts load. `docs/ssg.md` explains it.
 
-On AWS, the job and the API run on Lambda, the data is in DynamoDB, and the web app is on S3 behind CloudFront. The daily job is two functions there: a schedule starts the fetch, and a fetch that worked starts the scoring. `docs/deployment.md` has the steps to deploy it.
+On AWS, the job and the API run on Lambda, the data is in DynamoDB, and the web app is on S3 behind CloudFront. The daily job is three functions there: a schedule starts the fetch, a fetch that worked starts the scoring, and a scoring that worked starts the rendering. A deployment starts the rendering too. `docs/deployment.md` has the steps to deploy it.
 
 ## Layout
 
@@ -105,6 +109,9 @@ Automated tests never call TED, Claude or AWS.
 | CSS shows what differs between the themes | Every visitor gets the same HTML, and only a script in the browser knows the theme |
 | A rule in CloudFront picks the HTML file for a page's address | Only the addresses of the pages are rewritten. An error page for the whole site would also replace the 404 responses of the API. The server for the Playwright tests runs the same file, `apps/web/hosting/app-pages.js` |
 | A free Cloudflare Pages address in front of CloudFront | CloudFront's own address is a random name, and a domain costs money every year. One script passes the requests on, so everything else stays on AWS, and a domain can replace it later |
+| The Polish pages are rendered again after each daily run | Visitors, search engines and link previews get the tenders before the scripts load. The pages are rendered once a day, not on each visit, so the cost doesn't depend on traffic. Only the pages that changed are uploaded |
+| CloudFront learns from a KeyValueStore which tenders have a ready page | A tender without one gets the empty details page instead of S3's error. The lookup runs in the rule that already picks the HTML. Lambda@Edge would be a second kind of code at the edge, in another region, and slow to change |
+| A deployment renders the pages again | The ready pages point to the app's scripts, so a new version reaches them at once, not after the next daily run |
 | A ready page carries its data in `TransferState`, under our own keys | Hydration keeps the rendered elements only when the browser's first render matches them, and carries no data. Angular's HTTP transfer cache saves only HTTP responses, and the server makes none. It would also answer the request for the current data with the old copy. [transfer-state.md](transfer-state.md) has the details |
 | The backend loads the web app's server build when it renders pages | The two sides never import each other's code. The build is the contract: `renderPage` in `main.server.ts` takes an address and the saved data, and gives the HTML |
 | Polish is at `/`, and English under `/en/` | The office is Polish, and English is there to show the app to others. The address decides the language, so no choice has to be saved |

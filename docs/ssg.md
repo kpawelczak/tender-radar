@@ -9,22 +9,24 @@ This doc says how Tender Radar uses it and why. The short version of each decisi
 | Page | Rendered | Tenders in the HTML | Status |
 |---|---|---|---|
 | Polish list and details | During the build | No, only the page around them while they load | Done in #28 |
-| Polish list and every listed tender | After each daily run | Yes | `npm run render-pages` renders them into a folder. Rendering on AWS and serving them is planned in #35 |
+| Polish list and every listed tender | After each daily run, and after a deployment | Yes | Done in #35 |
 | English pages | In the browser | No | Stays this way |
 
 ## From the address to a working page
 
-1. CloudFront gets a request, and `apps/web/hosting/app-pages.js` picks the file for its address.
+1. CloudFront gets a request, and `apps/web/hosting/app-pages.js` picks the file for its address. The ready pages are in the folder `ready`, and a KeyValueStore has the path of each one.
 
    | Address | File |
    |---|---|
-   | `/` | `index.html`, the Polish list page |
-   | `/tenders/<id>` | `tenders/any/index.html`, the Polish details page without a tender |
+   | `/` | `ready/index.html`, the Polish list with the open tenders |
+   | `/` with filters, or before the first rendering | `index.html`, the Polish list page from the build, without tenders |
+   | `/tenders/<id>` | `ready/tenders/<id>/index.html`, the Polish page of that tender |
+   | `/tenders/<id>` without a ready page | `tenders/any/index.html`, the Polish details page from the build, without a tender |
    | `/en/` and everything under it | `en/index.csr.html`, an empty page in which the browser renders the app |
 
 2. The browser shows the HTML. A short script in it sets the theme before anything is painted.
 3. The app's scripts load, and Angular takes over the elements that are already there instead of creating them again. This is called hydration.
-4. The app loads the tenders from the API.
+4. The app loads the tenders from the API, also when the page already has them, because they may have changed since.
 
 ## Why static pages
 
@@ -61,8 +63,6 @@ The scripts and the styles have a hash in their names, so they can be cached for
 
 ## Decisions for the tenders' pages (#35)
 
-The rendering is built. Running it on AWS and serving the pages are not yet.
-
 ### How a page is rendered with saved data
 The build keeps its server code (`outputMode: 'server'`), and `main.server.ts` exports `renderPage`. It renders an address with Angular's `renderApplication`, and gets the data through `PAGE_DATA`, which only it provides. On the server, `ReadyTendersInfra` takes the place of `TendersInfra`: it gives that data, and without any it never answers, as during the build.
 
@@ -89,13 +89,32 @@ The list leaves out the tenders that were closed when it was rendered, because t
 
 Both cost about the same, so the one with fewer parts wins. The build on GitHub is the fallback if rendering turns out too slow.
 
+The Polish server build is a layer of the function, so Lambda puts its files in `/opt`. It needs no packages besides itself.
+
+### A deployment renders them again
+The ready pages point to the scripts of the version they were rendered with. Those stay on S3, so the pages keep working, but without a new rendering they would run the old version until the next daily run. A CDK `Trigger` starts the function when its version changes, after the new files are uploaded. The server build is part of that version, because the stack turns on the flag that counts a function's layers in it.
+
+### The ready pages have their own folder
+A deployment uploads the pages of the build to the root of the bucket, and the function saves its pages in `ready`. So a deployment never replaces a ready page with an empty one.
+
+### CloudFront learns from a KeyValueStore which pages are ready
+A tender may have no ready page: it was fetched after the last rendering, a rendering failed, or the address is wrong. It has to get the empty details page, not S3's error. CloudFront's error pages apply to the whole site, so they would also replace the API's own 404 answers.
+
+| | KeyValueStore | Lambda@Edge |
+|---|---|---|
+| How | The function adds the path of every page it publishes, and `app-pages.js` looks it up | A function replaces S3's answer for a missing page with the empty page |
+| Where it runs | In the rule that already picks the HTML, in under a millisecond | A second kind of code at the edge, deployed in `us-east-1`, with cold starts |
+| Weakness | A second list next to the bucket | Slow to change or remove, and its logs are in every region that served a request |
+
+With the KeyValueStore, every decision about which HTML an address gets stays in one file, which the Playwright tests also run. The store never names a page that isn't there, because a page is uploaded before its path is added. Its value is the page's hash, so the next run knows what changed without reading the bucket.
+
 ### Every page is rendered, and only those that differ are uploaded
 A new tender, a moved deadline, a new score and a new version of the app all give a different page. Comparing the result needs no list of what changed, and uploads are what costs money. At up to 50 new tenders a day, it should stay at a few cents a month.
 
 This works only if the HTML holds nothing but saved data. "9 days left" would be wrong the next day, so the browser adds it, as well as marks and whether a tender has closed.
 
 ### Old pages are kept
-They cost almost nothing to store, and links to them keep working. Deleting them would need its own job.
+They cost almost nothing to store, and links to them keep working. Deleting them would need its own job. Their paths stay in the KeyValueStore too. It holds at most 5 MB, about 50,000 pages, so the job will be needed one day.
 
 ### The empty pages from the build stay in use
 A list address with filters gets the empty list page, because the full one would show the unfiltered list first. A tender without a page of its own gets the empty details page, and the browser loads it as it does now.
@@ -105,7 +124,7 @@ A list address with filters gets the empty list page, because the full one would
 - Code that runs while a page is created also runs in Node.js, where `localStorage` and other browser APIs don't exist.
 - The first render in the browser has to have the same elements as the rendered HTML. Otherwise hydration fails. Angular reports this in full only in a development build.
 - What depends on the time or the visitor waits for `HAS_STARTED`, because the pages rendered after the build have tenders in them.
-- To see the pages with tenders, run `npm run render-pages`. It renders the saved tenders into `PAGES_FOLDER`.
+- To see the pages with tenders, run `npm run render-pages`. It renders the saved tenders into `PAGES_FOLDER`. With `PAGES_FOLDER=dist/apps/web/browser/ready`, `npx nx run web:serve-static` serves them the way CloudFront does. Delete the folder before you run the Playwright tests.
 - CloudFront runs `app-pages.js` in its own JavaScript engine, which supports less syntax than Node.js. Lint finds destructuring, which has already broken the site once. Before you deploy a change of this file, run it with `aws cloudfront test-function`.
-- The folder name `any` is in three places: `app.routes.server.ts`, `app-pages.js` and `tender-radar-stack.ts`.
+- The folder name `any` is in three places: `app.routes.server.ts`, `app-pages.js` and `tender-radar-stack.ts`. The folder name `ready` is in `site-page-store.ts`, `app-pages.js` and `serve-static.mjs`.
 - To see a page as it is before the app starts, build the app, run `npx nx run web:serve-static`, and block `*.js` in the browser's developer tools.

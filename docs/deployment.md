@@ -60,7 +60,13 @@ The free plan allows 100,000 requests a day, and one visit makes several. Above 
 
 ## The daily run
 
-`JOB_SCHEDULE` starts the fetch, and a fetch that worked starts the scoring. AWS tries a failed fetch two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
+`JOB_SCHEDULE` starts the fetch, a fetch that worked starts the scoring, and a scoring that worked renders the Polish pages with the saved tenders. AWS tries a failed fetch or rendering two more times. It doesn't repeat a failed scoring run, because each one can use the whole limit of calls. Either way the next run catches up: it reads the last weeks again and scores what has no score yet.
+
+A deployment that changes the web app also renders the pages, once its files are uploaded. To render them by hand, which never calls Claude:
+
+```
+aws lambda invoke --function-name tender-radar-render-pages --invocation-type Event --region eu-central-1 dist/response.json
+```
 
 The logs are in CloudWatch for a month, under `/aws/lambda/tender-radar-<function>`.
 
