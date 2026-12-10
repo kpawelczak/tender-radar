@@ -16,15 +16,25 @@ const now = { date: '2026-12-08', time: '10:00:00' };
 const FIRST = '00000000-0000-4000-8000-000000000001';
 const SECOND = '00000000-0000-4000-8000-000000000002';
 
+/** Knows the hash of a page only once it's published, as the store on AWS does. */
 class MemoryPageStore implements PageStore {
 	readonly pages = new Map<string, string>();
+	/** What the store was asked to do, in order. */
+	readonly steps: string[] = [];
+	private readonly published = new Map<string, string>();
 
 	async hashes(): Promise<Map<string, string>> {
-		return new Map([...this.pages].map(([path, html]) => [path, pageHash(html)]));
+		return new Map(this.published);
 	}
 
 	async save(path: string, html: string): Promise<void> {
 		this.pages.set(path, html);
+		this.steps.push(`save ${path}`);
+	}
+
+	async publish(hashes: Map<string, string>): Promise<void> {
+		for (const [path, hash] of hashes) this.published.set(path, hash);
+		this.steps.push(`publish ${[...hashes.keys()].join(', ')}`);
 	}
 }
 
@@ -185,5 +195,91 @@ describe('renderPages', () => {
 		expect(logger.warn).toHaveBeenCalledExactlyOnceWith(
 			`Skipped the tender ${listed.id}, which has no page`,
 		);
+	});
+
+	it('publishes the saved pages once all of them are saved, with the list last', async () => {
+		const pages = new MemoryPageStore();
+
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage([tender({ id: FIRST }), tender({ id: SECOND })]),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+
+		expect(pages.steps).toEqual([
+			`save tenders/${FIRST}/index.html`,
+			`save tenders/${SECOND}/index.html`,
+			'save index.html',
+			`publish tenders/${FIRST}/index.html, tenders/${SECOND}/index.html, index.html`,
+		]);
+	});
+
+	it('publishes each page with the hash of its HTML', async () => {
+		const pages = new MemoryPageStore();
+		const publish = vi.spyOn(pages, 'publish');
+
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage([tender({ id: FIRST })]),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+
+		expect(publish).toHaveBeenCalledExactlyOnceWith(
+			new Map([...pages.pages].map(([path, html]) => [path, pageHash(html)])),
+		);
+	});
+
+	it('publishes only the pages that changed since the last run', async () => {
+		const pages = new MemoryPageStore();
+		const tenders = [tender({ id: FIRST }), tender({ id: SECOND })];
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage(tenders),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+		const publish = vi.spyOn(pages, 'publish');
+		const changed = [tender({ id: FIRST }), tender({ id: SECOND, title: 'Nowy tytuł' })];
+
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage(tenders, changed),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+
+		const path = `tenders/${SECOND}/index.html`;
+		expect(publish).toHaveBeenCalledExactlyOnceWith(
+			new Map([[path, pageHash(pages.pages.get(path) ?? '')]]),
+		);
+	});
+
+	it('publishes nothing when no page changed', async () => {
+		const pages = new MemoryPageStore();
+		const tenders = [tender({ id: FIRST })];
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage(tenders),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+		const publish = vi.spyOn(pages, 'publish');
+
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage(tenders),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+
+		expect(publish).not.toHaveBeenCalled();
 	});
 });
