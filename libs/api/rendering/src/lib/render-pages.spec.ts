@@ -117,6 +117,33 @@ describe('renderPages', () => {
 		expect(logger.info).toHaveBeenCalledWith('Rendered 3 pages, and saved the 1 that changed');
 	});
 
+	it('publishes only the pages that changed since the last run', async () => {
+		const pages = new MemoryPageStore();
+		const tenders = [tender({ id: FIRST }), tender({ id: SECOND })];
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage(tenders),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+		const publish = vi.spyOn(pages, 'publish');
+		const changed = [tender({ id: FIRST }), tender({ id: SECOND, title: 'Nowy tytuł' })];
+
+		await renderPages({
+			renderer: fakeRenderer(),
+			storage: fakeStorage(tenders, changed),
+			pages,
+			logger: fakeLogger(),
+			now,
+		});
+
+		const path = `tenders/${SECOND}/index.html`;
+		expect(publish).toHaveBeenCalledExactlyOnceWith(
+			new Map([[path, pageHash(pages.pages.get(path) ?? '')]]),
+		);
+	});
+
 	it('saves nothing when the storage gives the same tenders in another order', async () => {
 		const pages = new MemoryPageStore();
 		const first = tender({ id: FIRST });
