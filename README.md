@@ -2,7 +2,7 @@
 
 Helps a small environmental engineering office find the public tenders worth its time. Every working day it collects new Polish notices from [TED](https://ted.europa.eu), the EU's public procurement journal. Claude scores how well each one fits the office, and a web app shows the ranked list.
 
-**[Open the live app](https://przetargio.pages.dev/en/)** (also [in Polish](https://przetargio.pages.dev/))
+**[Open the live app](https://przetargio.pages.dev/en/)** (also [in Polish](https://przetargio.pages.dev/)). Its visitors know it as Przetargio, from *przetarg*, the Polish word for a tender.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/list-dark.png">

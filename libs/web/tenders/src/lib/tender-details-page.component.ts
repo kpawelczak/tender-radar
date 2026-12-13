@@ -12,7 +12,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BackIconComponent, ExternalLinkIconComponent } from '@tender-radar/web/components';
-import { LANGUAGE } from '@tender-radar/web/core';
+import { APP_NAME, LANGUAGE } from '@tender-radar/web/core';
 import { Subject } from 'rxjs';
 import { DeadlineTextComponent } from './deadline-text.component';
 import { load } from './load-state';
@@ -194,7 +194,7 @@ export class TenderDetailsPageComponent {
 		effect(() => {
 			const tender = this.vm().tender;
 			if (!tender) return;
-			pageTitle.setTitle(`${tender.title} - Tender Radar`);
+			pageTitle.setTitle(`${tender.title} - ${APP_NAME}`);
 			meta.updateTag({ name: 'description', content: tender.summary });
 			meta.updateTag({ property: 'og:title', content: tender.title });
 			meta.updateTag({ property: 'og:description', content: tender.summary });

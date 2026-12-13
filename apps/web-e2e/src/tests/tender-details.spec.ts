@@ -42,7 +42,7 @@ test.describe('Tender details', () => {
 		await expect(detailsPage.facts).toContainText('17 lis 2026');
 		await expect(detailsPage.facts).toContainText('claude-sonnet-5-5, wersja promptu 1');
 		await expect(detailsPage.notice).toHaveAttribute('href', STORM_DRAINS.link);
-		await expect(page).toHaveTitle(`${STORM_DRAINS.title} - Tender Radar`);
+		await expect(page).toHaveTitle(`${STORM_DRAINS.title} - Przetargio`);
 	});
 
 	test('open directly in English, with the notice as it was published', async ({ page }) => {
